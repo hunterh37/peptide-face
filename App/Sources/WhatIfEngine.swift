@@ -1,0 +1,141 @@
+import UIKit
+import CoreImage
+import CoreImage.CIFilterBuiltins
+import Vision
+
+struct WhatIfVariant: Identifiable {
+    let id = UUID()
+    let label: String
+    let probability: Int
+    let image: UIImage
+}
+
+struct WhatIfResult {
+    let original: UIImage
+    let variants: [WhatIfVariant]
+    let faceFound: Bool
+}
+
+enum WhatIfEngine {
+    private static let context = CIContext()
+
+    static func run(photo: UIImage, model: WhatIfModel) -> WhatIfResult {
+        let base = normalized(photo)
+        guard let cg = base.cgImage else { return WhatIfResult(original: photo, variants: [], faceFound: false) }
+        let mask = faceMask(for: cg)
+        let a = render(cg, effect: model.effect, strength: 1.0, mask: mask)
+        let b = render(cg, effect: model.effect, strength: model.unlikelyStrength, mask: mask)
+        return WhatIfResult(
+            original: base,
+            variants: [
+                WhatIfVariant(label: model.likelyLabel, probability: model.likelyPct, image: a),
+                WhatIfVariant(label: model.unlikelyLabel, probability: model.unlikelyPct, image: b)
+            ],
+            faceFound: mask != nil)
+    }
+
+    static func normalized(_ image: UIImage, maxSide: CGFloat = 1400) -> UIImage {
+        let scale = min(1, maxSide / max(image.size.width, image.size.height))
+        let size = CGSize(width: (image.size.width * scale).rounded(), height: (image.size.height * scale).rounded())
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: size))
+        }
+    }
+
+    /// White inside the face (minus eyes, brows, lips), black elsewhere, feathered.
+    static func faceMask(for cg: CGImage) -> CIImage? {
+        let request = VNDetectFaceLandmarksRequest()
+        try? VNImageRequestHandler(cgImage: cg).perform([request])
+        guard let face = request.results?.max(by: { $0.boundingBox.width < $1.boundingBox.width }),
+              let landmarks = face.landmarks,
+              let contour = landmarks.faceContour else { return nil }
+        let w = cg.width, h = cg.height
+        let size = CGSize(width: w, height: h)
+        let box = VNImageRectForNormalizedRect(face.boundingBox, w, h)
+        let outline = contour.pointsInImage(imageSize: size)
+        guard outline.count > 3, let first = outline.first, let last = outline.last,
+              let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0,
+                                  space: CGColorSpaceCreateDeviceGray(),
+                                  bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return nil }
+        ctx.setFillColor(gray: 0, alpha: 1)
+        ctx.fill(CGRect(origin: .zero, size: size))
+
+        let topY = min(box.maxY + box.height * 0.05, CGFloat(h))
+        ctx.setFillColor(gray: 1, alpha: 1)
+        ctx.beginPath()
+        ctx.addLines(between: outline + [CGPoint(x: last.x, y: topY), CGPoint(x: first.x, y: topY)])
+        ctx.closePath()
+        ctx.fillPath()
+
+        ctx.setFillColor(gray: 0, alpha: 1)
+        let holes: [VNFaceLandmarkRegion2D?] = [landmarks.leftEye, landmarks.rightEye, landmarks.outerLips,
+                                                landmarks.leftEyebrow, landmarks.rightEyebrow]
+        for region in holes.compactMap({ $0 }) {
+            let pts = region.pointsInImage(imageSize: size)
+            guard pts.count > 2 else { continue }
+            ctx.beginPath()
+            ctx.addLines(between: pts)
+            ctx.closePath()
+            ctx.fillPath()
+        }
+        guard let maskCG = ctx.makeImage() else { return nil }
+        let blur = CIFilter.gaussianBlur()
+        blur.inputImage = CIImage(cgImage: maskCG).clampedToExtent()
+        blur.radius = Float(box.width * 0.03)
+        return blur.outputImage?.cropped(to: CGRect(origin: .zero, size: size))
+    }
+
+    static func render(_ cg: CGImage, effect: PeptideEffect, strength: Double, mask: CIImage?) -> UIImage {
+        let input = CIImage(cgImage: cg)
+        let extent = input.extent
+        let s = max(0, min(1, strength))
+
+        let nr = CIFilter.noiseReduction()
+        nr.inputImage = input
+        nr.noiseLevel = Float(0.02 + 0.06 * effect.smoothing * s)
+        nr.sharpness = 0.3
+        var out = nr.outputImage ?? input
+
+        let blur = CIFilter.gaussianBlur()
+        blur.inputImage = out.clampedToExtent()
+        blur.radius = Float(extent.width / 200)
+        if let blurred = blur.outputImage?.cropped(to: extent) {
+            let mix = CIFilter.dissolveTransition()
+            mix.inputImage = out
+            mix.targetImage = blurred
+            mix.time = Float(0.6 * effect.smoothing * s)
+            out = mix.outputImage ?? out
+        }
+
+        let firm = CIFilter.unsharpMask()
+        firm.inputImage = out
+        firm.radius = Float(extent.width / 150)
+        firm.intensity = Float(0.5 * effect.firmness * s)
+        out = firm.outputImage ?? out
+
+        let bloom = CIFilter.bloom()
+        bloom.inputImage = out
+        bloom.radius = Float(extent.width / 60)
+        bloom.intensity = Float(0.35 * effect.glow * s)
+        out = bloom.outputImage?.cropped(to: extent) ?? out
+
+        let color = CIFilter.colorControls()
+        color.inputImage = out
+        color.brightness = Float(0.02 * effect.glow * s)
+        color.contrast = 1
+        color.saturation = 1
+        out = color.outputImage ?? out
+
+        if let mask {
+            let blend = CIFilter.blendWithMask()
+            blend.inputImage = out
+            blend.backgroundImage = input
+            blend.maskImage = mask
+            out = blend.outputImage ?? out
+        }
+        guard let result = context.createCGImage(out, from: extent) else { return UIImage(cgImage: cg) }
+        return UIImage(cgImage: result)
+    }
+}

@@ -1,0 +1,38 @@
+name: PeptideFace
+options:
+  bundleIdPrefix: org.dicyaninlabs
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  PeptideFace:
+    type: application
+    platform: iOS
+    sources:
+      - App/Sources
+      - App/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.dicyaninlabs.peptideface
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/PeptideFace.entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: PeptideFace
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: PeptideFace uses the camera to take check-in photos of your face.
+        NSPhotoLibraryUsageDescription: PeptideFace reads photos you choose to use as check-ins and what-if previews.
+        NSHealthShareUsageDescription: PeptideFace reads sleep, resting heart rate and steps to compare with your check-ins. Optional.
+    entitlements:
+      path: App/PeptideFace.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
