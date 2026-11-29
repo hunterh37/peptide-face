@@ -30,7 +30,12 @@ struct PeptidesView: View {
                     NavigationLink(value: peptide) {
                         HStack {
                             Text("\(index + 1)").monospacedDigit().foregroundStyle(.secondary).frame(width: 28)
-                            Text(peptide.name)
+                            VStack(alignment: .leading) {
+                                Text(peptide.name)
+                                if let route = peptide.route {
+                                    Text(route).font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
                             Spacer()
                             Text(sort == .popularity ? "\(peptide.popularity)"
                                  : "\(Int(peptide.recommendation(concern: concern)))")
@@ -52,6 +57,18 @@ struct PeptideDetailView: View {
     var body: some View {
         List {
             Section("Summary") { Text(peptide.summary) }
+            if peptide.route != nil {
+                Section("Evidence") {
+                    row("Route", peptide.route)
+                    row("Goal", peptide.goal)
+                    row("Evidence", peptide.evidenceLabel.map { l in peptide.evidenceScore.map { "\(l) (\($0)/5)" } ?? l })
+                    row("Typical use", peptide.dose)
+                    row("Time to assess", peptide.timeToAssess)
+                    row("Priority", peptide.priority)
+                    if let c = peptide.caution { Text(c).font(.footnote).foregroundStyle(.secondary) }
+                    if let s = peptide.source, let url = URL(string: s) { Link("Source", destination: url) }
+                }
+            }
             Section("Research") {
                 ForEach(peptide.studies, id: \.self) { Text($0) }
             }
@@ -69,5 +86,9 @@ struct PeptideDetailView: View {
         }
         .navigationTitle(peptide.name)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder private func row(_ label: String, _ value: String?) {
+        if let value { LabeledContent(label, value: value) }
     }
 }

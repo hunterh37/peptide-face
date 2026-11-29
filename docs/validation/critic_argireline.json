@@ -1,318 +1,318 @@
 {
  "venezuelan": {
-  "severity": 3.89,
+  "severity": 3.855,
   "scores": {
-   "wrinkle": 10.0,
+   "wrinkle": 9.7,
    "evenness": 10,
    "firmness": 10,
    "texture": 10,
-   "realism": 8.9,
-   "timeline": 6,
-   "score": 9.1
+   "realism": 9.9,
+   "timeline": 10,
+   "score": 9.9
   },
   "series": {
    "w2": {
-    "wrinkle": 60.02,
-    "texture": 41.61,
-    "evenness": 42.18,
-    "lift": -0.01,
-    "grain": 0.81,
+    "wrinkle": 25.03,
+    "texture": 16.5,
+    "evenness": 22.69,
+    "lift": -0.0,
+    "grain": 1.13,
     "ssim": 1.0,
     "bg": 0.0,
-    "tone": 1.0,
-    "shade": 0.84,
-    "halo": 0.02
+    "tone": 0.31,
+    "shade": 0.94,
+    "halo": 0.0
    },
    "w4": {
-    "wrinkle": 64.13,
-    "texture": 44.08,
-    "evenness": 45.68,
-    "lift": -0.01,
-    "grain": 0.79,
+    "wrinkle": 38.25,
+    "texture": 23.87,
+    "evenness": 33.9,
+    "lift": -0.0,
+    "grain": 1.17,
     "ssim": 1.0,
     "bg": 0.0,
-    "tone": 1.07,
-    "shade": 0.82,
-    "halo": 0.03
+    "tone": 0.47,
+    "shade": 0.91,
+    "halo": 0.01
    },
    "w13": {
-    "wrinkle": 64.58,
-    "texture": 44.55,
-    "evenness": 46.14,
+    "wrinkle": 43.57,
+    "texture": 26.74,
+    "evenness": 38.35,
     "lift": -0.01,
-    "grain": 0.79,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.08,
-    "shade": 0.81,
-    "halo": 0.03
-   },
-   "w26": {
-    "wrinkle": 64.58,
-    "texture": 44.56,
-    "evenness": 46.16,
-    "lift": -0.01,
-    "grain": 0.79,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.08,
-    "shade": 0.81,
-    "halo": 0.04
-   }
-  }
- },
- "gambian": {
-  "severity": 4.811,
-  "scores": {
-   "wrinkle": 7.4,
-   "evenness": 10,
-   "firmness": 10,
-   "texture": 10,
-   "realism": 8.7,
-   "timeline": 6,
-   "score": 8.7
-  },
-  "series": {
-   "w2": {
-    "wrinkle": 30.4,
-    "texture": 33.39,
-    "evenness": 16.45,
-    "lift": -0.0,
-    "grain": 0.74,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.3,
-    "shade": 0.97,
-    "halo": 0.03
-   },
-   "w4": {
-    "wrinkle": 32.96,
-    "texture": 36.46,
-    "evenness": 18.17,
-    "lift": -0.0,
-    "grain": 0.7,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.42,
-    "shade": 0.96,
-    "halo": 0.04
-   },
-   "w13": {
-    "wrinkle": 33.31,
-    "texture": 37.13,
-    "evenness": 18.46,
-    "lift": -0.0,
-    "grain": 0.7,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.44,
-    "shade": 0.96,
-    "halo": 0.04
-   },
-   "w26": {
-    "wrinkle": 33.31,
-    "texture": 37.14,
-    "evenness": 18.46,
-    "lift": -0.0,
-    "grain": 0.7,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.44,
-    "shade": 0.96,
-    "halo": 0.04
-   }
-  }
- },
- "oldman": {
-  "severity": 5.498,
-  "scores": {
-   "wrinkle": 10.0,
-   "evenness": 10,
-   "firmness": 10,
-   "texture": 10,
-   "realism": 9.0,
-   "timeline": 6,
-   "score": 9.2
-  },
-  "series": {
-   "w2": {
-    "wrinkle": 44.83,
-    "texture": 33.25,
-    "evenness": 30.92,
-    "lift": 0.0,
-    "grain": 0.81,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.63,
-    "shade": 0.86,
-    "halo": 0.03
-   },
-   "w4": {
-    "wrinkle": 49.16,
-    "texture": 36.37,
-    "evenness": 34.44,
-    "lift": 0.0,
-    "grain": 0.78,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.81,
-    "shade": 0.84,
-    "halo": 0.05
-   },
-   "w13": {
-    "wrinkle": 49.82,
-    "texture": 37.02,
-    "evenness": 35.1,
-    "lift": -0.0,
-    "grain": 0.78,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.83,
-    "shade": 0.84,
-    "halo": 0.05
-   },
-   "w26": {
-    "wrinkle": 49.84,
-    "texture": 37.03,
-    "evenness": 35.11,
-    "lift": -0.0,
-    "grain": 0.78,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 1.83,
-    "shade": 0.84,
-    "halo": 0.05
-   }
-  }
- },
- "grayman": {
-  "severity": 2.796,
-  "scores": {
-   "wrinkle": 8.5,
-   "evenness": 10,
-   "firmness": 10,
-   "texture": 10,
-   "realism": 9.8,
-   "timeline": 6,
-   "score": 9.1
-  },
-  "series": {
-   "w2": {
-    "wrinkle": 35.01,
-    "texture": 26.4,
-    "evenness": 21.48,
-    "lift": -0.1,
-    "grain": 0.97,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 0.48,
-    "shade": 0.9,
-    "halo": 0.02
-   },
-   "w4": {
-    "wrinkle": 37.92,
-    "texture": 27.89,
-    "evenness": 23.73,
-    "lift": -0.1,
-    "grain": 0.96,
+    "grain": 1.19,
     "ssim": 1.0,
     "bg": 0.0,
     "tone": 0.53,
     "shade": 0.89,
-    "halo": 0.02
-   },
-   "w13": {
-    "wrinkle": 38.23,
-    "texture": 28.18,
-    "evenness": 23.94,
-    "lift": -0.1,
-    "grain": 0.96,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 0.54,
-    "shade": 0.88,
-    "halo": 0.02
+    "halo": 0.01
    },
    "w26": {
-    "wrinkle": 38.23,
-    "texture": 28.18,
-    "evenness": 23.94,
-    "lift": -0.11,
-    "grain": 0.96,
+    "wrinkle": 43.65,
+    "texture": 26.8,
+    "evenness": 38.42,
+    "lift": -0.0,
+    "grain": 1.19,
     "ssim": 1.0,
     "bg": 0.0,
-    "tone": 0.54,
-    "shade": 0.88,
-    "halo": 0.02
+    "tone": 0.53,
+    "shade": 0.89,
+    "halo": 0.01
    }
   }
  },
- "woman": {
-  "severity": 1.474,
+ "gambian": {
+  "severity": 4.745,
   "scores": {
-   "wrinkle": 7.8,
+   "wrinkle": 6.4,
    "evenness": 10,
    "firmness": 10,
    "texture": 10,
    "realism": 10.0,
-   "timeline": 6,
-   "score": 9.0
+   "timeline": 10,
+   "score": 9.4
   },
   "series": {
    "w2": {
-    "wrinkle": 29.22,
-    "texture": 16.88,
-    "evenness": 16.88,
+    "wrinkle": 17.04,
+    "texture": 17.06,
+    "evenness": 13.68,
     "lift": -0.0,
-    "grain": 0.89,
+    "grain": 0.96,
     "ssim": 1.0,
     "bg": 0.0,
-    "tone": 0.2,
-    "shade": 0.95,
-    "halo": 0.05
+    "tone": 0.56,
+    "shade": 0.99,
+    "halo": 0.0
    },
    "w4": {
-    "wrinkle": 33.72,
-    "texture": 20.21,
-    "evenness": 19.65,
-    "lift": 0.0,
+    "wrinkle": 25.02,
+    "texture": 22.82,
+    "evenness": 19.05,
+    "lift": -0.0,
+    "grain": 0.91,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.86,
+    "shade": 0.98,
+    "halo": 0.0
+   },
+   "w13": {
+    "wrinkle": 28.93,
+    "texture": 27.71,
+    "evenness": 21.5,
+    "lift": -0.0,
     "grain": 0.87,
     "ssim": 1.0,
     "bg": 0.0,
-    "tone": 0.23,
-    "shade": 0.94,
-    "halo": 0.07
-   },
-   "w13": {
-    "wrinkle": 35.01,
-    "texture": 21.34,
-    "evenness": 20.32,
-    "lift": 0.0,
-    "grain": 0.86,
-    "ssim": 1.0,
-    "bg": 0.0,
-    "tone": 0.24,
-    "shade": 0.93,
-    "halo": 0.08
+    "tone": 1.05,
+    "shade": 0.97,
+    "halo": 0.0
    },
    "w26": {
-    "wrinkle": 35.03,
-    "texture": 21.34,
-    "evenness": 20.32,
+    "wrinkle": 28.97,
+    "texture": 27.74,
+    "evenness": 21.53,
+    "lift": -0.0,
+    "grain": 0.87,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 1.05,
+    "shade": 0.97,
+    "halo": 0.0
+   }
+  }
+ },
+ "oldman": {
+  "severity": 5.414,
+  "scores": {
+   "wrinkle": 9.6,
+   "evenness": 10,
+   "firmness": 10,
+   "texture": 10,
+   "realism": 9.5,
+   "timeline": 10,
+   "score": 9.8
+  },
+  "series": {
+   "w2": {
+    "wrinkle": 25.99,
+    "texture": 13.89,
+    "evenness": 23.69,
     "lift": 0.0,
-    "grain": 0.86,
+    "grain": 1.13,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.57,
+    "shade": 0.92,
+    "halo": 0.0
+   },
+   "w4": {
+    "wrinkle": 37.96,
+    "texture": 20.68,
+    "evenness": 33.66,
+    "lift": 0.01,
+    "grain": 1.12,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.98,
+    "shade": 0.88,
+    "halo": 0.01
+   },
+   "w13": {
+    "wrinkle": 43.35,
+    "texture": 23.32,
+    "evenness": 37.93,
+    "lift": 0.01,
+    "grain": 1.11,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 1.2,
+    "shade": 0.85,
+    "halo": 0.0
+   },
+   "w26": {
+    "wrinkle": 43.4,
+    "texture": 23.34,
+    "evenness": 37.96,
+    "lift": 0.01,
+    "grain": 1.11,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 1.21,
+    "shade": 0.85,
+    "halo": 0.0
+   }
+  }
+ },
+ "grayman": {
+  "severity": 2.745,
+  "scores": {
+   "wrinkle": 6.7,
+   "evenness": 10,
+   "firmness": 10,
+   "texture": 10,
+   "realism": 10.0,
+   "timeline": 10,
+   "score": 9.4
+  },
+  "series": {
+   "w2": {
+    "wrinkle": 17.91,
+    "texture": 13.32,
+    "evenness": 15.3,
+    "lift": -0.1,
+    "grain": 1.16,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.16,
+    "shade": 0.96,
+    "halo": 0.01
+   },
+   "w4": {
+    "wrinkle": 26.25,
+    "texture": 16.73,
+    "evenness": 22.0,
+    "lift": -0.1,
+    "grain": 1.24,
     "ssim": 1.0,
     "bg": 0.0,
     "tone": 0.24,
     "shade": 0.93,
-    "halo": 0.08
+    "halo": 0.01
+   },
+   "w13": {
+    "wrinkle": 30.06,
+    "texture": 17.11,
+    "evenness": 24.75,
+    "lift": -0.11,
+    "grain": 1.27,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.28,
+    "shade": 0.91,
+    "halo": 0.0
+   },
+   "w26": {
+    "wrinkle": 30.11,
+    "texture": 17.09,
+    "evenness": 24.79,
+    "lift": -0.1,
+    "grain": 1.27,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.28,
+    "shade": 0.91,
+    "halo": 0.0
+   }
+  }
+ },
+ "woman": {
+  "severity": 0.268,
+  "scores": {
+   "wrinkle": 9.4,
+   "evenness": 10,
+   "firmness": 10,
+   "texture": 10,
+   "realism": 10.0,
+   "timeline": 10,
+   "score": 9.9
+  },
+  "series": {
+   "w2": {
+    "wrinkle": 26.54,
+    "texture": 9.77,
+    "evenness": 12.05,
+    "lift": 0.0,
+    "grain": 0.98,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.13,
+    "shade": 0.98,
+    "halo": 0.0
+   },
+   "w4": {
+    "wrinkle": 37.54,
+    "texture": 14.09,
+    "evenness": 16.79,
+    "lift": 0.01,
+    "grain": 0.96,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.22,
+    "shade": 0.96,
+    "halo": 0.0
+   },
+   "w13": {
+    "wrinkle": 42.41,
+    "texture": 16.07,
+    "evenness": 18.99,
+    "lift": 0.01,
+    "grain": 0.95,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.26,
+    "shade": 0.95,
+    "halo": 0.0
+   },
+   "w26": {
+    "wrinkle": 42.41,
+    "texture": 16.09,
+    "evenness": 19.02,
+    "lift": 0.0,
+    "grain": 0.95,
+    "ssim": 1.0,
+    "bg": 0.0,
+    "tone": 0.26,
+    "shade": 0.95,
+    "halo": 0.0
    }
   }
  },
  "man": {
-  "severity": 3.881,
+  "severity": 3.588,
   "scores": {
-   "wrinkle": 5.2,
+   "wrinkle": 5.1,
    "evenness": 10,
    "firmness": 10,
    "texture": 10,
@@ -322,54 +322,54 @@
   },
   "series": {
    "w2": {
-    "wrinkle": 18.38,
-    "texture": 16.26,
-    "evenness": 12.84,
-    "lift": -0.0,
-    "grain": 0.91,
+    "wrinkle": 13.56,
+    "texture": 12.85,
+    "evenness": 12.78,
+    "lift": 0.0,
+    "grain": 1.04,
     "ssim": 1.0,
     "bg": 0.0,
-    "tone": 0.51,
-    "shade": 0.94,
-    "halo": 0.02
+    "tone": 0.41,
+    "shade": 0.96,
+    "halo": 0.0
    },
    "w4": {
-    "wrinkle": 22.31,
-    "texture": 19.09,
-    "evenness": 15.66,
+    "wrinkle": 19.96,
+    "texture": 15.62,
+    "evenness": 17.46,
     "lift": -0.0,
-    "grain": 0.89,
+    "grain": 1.05,
     "ssim": 1.0,
     "bg": 0.0,
     "tone": 0.64,
-    "shade": 0.92,
-    "halo": 0.03
+    "shade": 0.93,
+    "halo": 0.0
    },
    "w13": {
-    "wrinkle": 23.44,
-    "texture": 20.02,
-    "evenness": 16.48,
-    "lift": -0.0,
-    "grain": 0.88,
+    "wrinkle": 23.07,
+    "texture": 16.33,
+    "evenness": 19.44,
+    "lift": 0.0,
+    "grain": 1.05,
     "ssim": 1.0,
     "bg": 0.0,
-    "tone": 0.68,
+    "tone": 0.76,
     "shade": 0.91,
-    "halo": 0.03
+    "halo": 0.0
    },
    "w26": {
-    "wrinkle": 23.45,
-    "texture": 20.04,
-    "evenness": 16.48,
+    "wrinkle": 23.09,
+    "texture": 16.32,
+    "evenness": 19.44,
     "lift": -0.0,
-    "grain": 0.88,
+    "grain": 1.05,
     "ssim": 1.0,
     "bg": 0.0,
-    "tone": 0.68,
+    "tone": 0.76,
     "shade": 0.91,
-    "halo": 0.03
+    "halo": 0.0
    }
   }
  },
- "_mean": 9.05
+ "_mean": 9.6
 }

@@ -26,6 +26,15 @@ struct Peptide: Codable, Identifiable, Hashable {
     var sideEffectNotes: [String]
     var whatIf: WhatIfModel
     var profile: EffectProfile?
+    var route: String?
+    var goal: String?
+    var evidenceLabel: String?
+    var evidenceScore: Int?
+    var dose: String?
+    var timeToAssess: String?
+    var priority: String?
+    var caution: String?
+    var source: String?
 
     func recommendation(concern: String) -> Double {
         let match = tags.contains(concern.lowercased()) ? 1.0 : 0.0
