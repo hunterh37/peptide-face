@@ -48,7 +48,7 @@ Run and passing on this machine:
 |---|---|
 | `swift build` (library + CLI), `swift test` | 90 XCTest cases, 0 failures, 0 compiler warnings |
 | Package in Swift 6 language mode (`-swift-version 6`) | builds clean, so it is ready if the app moves to strict concurrency |
-| `uv run pytest` (pipeline) | 30 passed |
+| `uv run pytest` (pipeline) | 39 passed with the abstract text present; in a fresh checkout without it, 30 pass and the 9 real-curation tests skip until `fetch-sources` |
 | `pe-pipeline check` | 23 studies, 180 quotes and 70 numbers verified verbatim against the retrieval snapshot; committed bundle matches a fresh deterministic build |
 | Mutation checks (rule deliberately broken, suite must fail) | 10 of 10 caught: null counted as against; failed retrieval reported as no evidence; step sources summed; in-bed counted as sleep; coverage rule ignored; route mismatch allowed; replace window ignored; deletion guard removed; boundary never cleared; full read ignored |
 | Track 2 export | lines validated with the starter's own `VERDICTS` and `id_kind` (0 malformed ids) |
@@ -109,4 +109,4 @@ None of these could run in this sandbox (no macOS, Xcode, simulator or device). 
 
 - Extractions were proposed by an AI assistant from PubMed abstracts and open-access funding statements. Mechanical checks guarantee that quotes and numbers exist in the sources; they do not guarantee the interpretation is right. Each record has `humanReviewed: false`. A person should review `pipeline/data/curation/collagen-oral-skin-elasticity.json` before the assessment is presented as reviewed.
 - The curated set is a documented sample: 23 of 95 PubMed records. Uncurated trial and review records are listed in the bundle's `coverage`. Abstracts often omit funding and risk of bias; these stay "not reported" rather than guessed.
-- The snapshot stores retrieved PubMed abstracts so quotes can be re-verified offline. Abstracts can carry publisher copyright; keep the repository private, or drop the snapshot and re-run `pe-pipeline retrieve`.
+- The GitHub repository is public, although `notes/CONTEXT.md` calls it private. Full PubMed abstracts were therefore removed from the committed snapshot; the text is restored locally with `uv run pe-pipeline fetch-sources`. The abstracts remain in the history of `7543b90`; removing them would mean rewriting shared `main`, which was not done. The bundle and curation keep only short verbatim quotes with citations.

@@ -16,10 +16,16 @@ from pe_pipeline.validate import ValidationReport, number_in, validate_study
 CLAIM_ID = "collagen-oral-skin-elasticity"
 
 
+NEEDS_TEXT = ("abstract text is not committed (publisher copyright; public repository); "
+              "run `uv run pe-pipeline fetch-sources` to run the checks on the real curation")
+
+
 @pytest.fixture(scope="module")
 def snapshot():
     snap = load_snapshot(CLAIM_ID)
     assert snap is not None, "committed snapshot missing"
+    if not snap["sourceText"]["available"]:
+        pytest.skip(NEEDS_TEXT)
     return snap
 
 
@@ -107,6 +113,8 @@ def test_every_outcome_needs_a_passage(snapshot, curated):
 
 
 def test_committed_bundle_is_current_and_build_is_deterministic():
+    if not load_snapshot(CLAIM_ID)["sourceText"]["available"]:
+        pytest.skip(NEEDS_TEXT)
     first, report = build_bundle(write=False)
     assert report.ok, report.render()
     second, _ = build_bundle(write=False)
@@ -147,3 +155,23 @@ def test_failed_snapshot_flows_into_bundle_as_failed(tmp_path: Path):
     assert claim["retrieval"]["status"] == "failed"
     assert claim["retrieval"]["searches"][0]["error"] == "ConnectionError: offline"
     assert claim["studyIds"] == []
+
+
+def test_committed_snapshot_contains_no_abstract_text():
+    raw = json.loads((SNAPSHOT_DIR / f"{CLAIM_ID}.json").read_text())
+    for pmid, rec in raw["records"]["pubmed"].items():
+        assert "abstract" not in rec and "abstractSections" not in rec, pmid
+        if rec.get("abstractSectionLabels"):
+            assert len(rec["abstractSha256"]) == 64, pmid
+    assert "copyright" in raw["sourceTextPolicy"]
+
+
+def test_missing_abstract_text_is_an_error_not_a_pass(tmp_path: Path):
+    """Without the local text cache, quotes are unverifiable: validation must fail loudly."""
+    snap = load_snapshot(CLAIM_ID, sources_dir=tmp_path / "empty")
+    assert snap["sourceText"]["available"] is False
+    curated = json.loads((CURATION_DIR / f"{CLAIM_ID}.json").read_text())["studies"]
+    report = ValidationReport()
+    validate_study(copy.deepcopy(curated[0]), snap, report)
+    assert not report.ok
+    assert any("fetch-sources" in i.message for i in report.issues)

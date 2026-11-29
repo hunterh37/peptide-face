@@ -180,6 +180,13 @@ def validate_study(study: dict[str, Any], snapshot: dict[str, Any], report: Vali
             report.error(where, f"bad registry id {nct!r}")
 
     passages = _passages(study)
+    text_state = snapshot.get("sourceText", {"available": True})
+    if not text_state.get("available", True) and rec.get("abstractSha256") and "abstractSections" not in rec:
+        report.error(where, "abstract text is not available locally, so quotes cannot be verified; "
+                            "run `uv run pe-pipeline fetch-sources` (network) first")
+        return
+    if pmid in text_state.get("changed", []):
+        report.warn(where, f"PubMed abstract for {pmid} changed since retrieval; quotes are checked against the new text")
 
     # 1. every quote must exist verbatim in its source
     for fieldname, entries in passages.items():

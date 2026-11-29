@@ -1,12 +1,15 @@
 """pe-pipeline: retrieve public evidence, help screen it, validate curation, build the bundle.
 
     uv run pe-pipeline retrieve                 # network: refresh data/snapshots/*.json
+    uv run pe-pipeline fetch-sources            # network: restore abstract text to .cache/sources/
     uv run pe-pipeline screen --claim ID        # offline: one line per retrieved record
     uv run pe-pipeline show --claim ID PMID...  # offline: abstracts + funding text for curation
     uv run pe-pipeline check                    # offline: validate curation against snapshots
     uv run pe-pipeline build                    # offline: check, then write the evidence bundle
 
-Everything except `retrieve` works offline from the committed snapshots.
+`screen` works offline from the committed snapshots. `show`, `check` and `build` also need
+the abstract text, which is not committed (publisher copyright; the repository is public):
+run `fetch-sources` once per checkout.
 """
 from __future__ import annotations
 
@@ -49,6 +52,24 @@ def cmd_retrieve(args: argparse.Namespace) -> int:
     return exit_code
 
 
+def cmd_fetch_sources(args: argparse.Namespace) -> int:
+    from .retrieve import fetch_sources, load_raw_snapshot
+    exit_code = 0
+    for claim in _claims():
+        if args.claim and claim["id"] != args.claim:
+            continue
+        if load_raw_snapshot(claim["id"]) is None:
+            continue
+        r = fetch_sources(claim["id"])
+        print(f"{r['claimId']}: abstract text for {r['fetched']} of {r['requested']} records -> .cache/sources/")
+        if r["changedSinceRetrieval"]:
+            print(f"  changed since retrieval (quotes are re-checked by `check`): {r['changedSinceRetrieval']}")
+        for p in r["problems"]:
+            print(f"  problem: {p}")
+            exit_code = 1
+    return exit_code
+
+
 def cmd_screen(args: argparse.Namespace) -> int:
     from .retrieve import load_snapshot
     snap = load_snapshot(args.claim)
@@ -82,6 +103,8 @@ def cmd_show(args: argparse.Namespace) -> int:
         print(f"== PMID {pmid} | {rec.get('year')} | {rec.get('journal')} | doi {rec.get('doi')} | {rec.get('pmcid')}")
         print(f"   {rec.get('title')}")
         print(f"   types={rec.get('publication_types')} registry={rec.get('registryIds')} retracted={rec.get('retracted')}")
+        if "abstractSections" not in rec and rec.get("abstractSha256"):
+            print("   (abstract text not available locally: run `uv run pe-pipeline fetch-sources`)")
         for s in rec.get("abstractSections", []):
             label = f"[{s['label']}] " if s["label"] else ""
             print(textwrap.fill(label + s["text"], 160, initial_indent="   ", subsequent_indent="   "))
@@ -123,6 +146,9 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--claim")
     r.add_argument("--no-fulltext", action="store_true")
     r.set_defaults(fn=cmd_retrieve)
+    f = sub.add_parser("fetch-sources", help="re-fetch abstract text (network) into .cache/sources/")
+    f.add_argument("--claim")
+    f.set_defaults(fn=cmd_fetch_sources)
     s = sub.add_parser("screen", help="list retrieved PubMed records")
     s.add_argument("--claim", required=True)
     s.add_argument("--design", help="substring filter on the MeSH design, e.g. 'Randomized'")

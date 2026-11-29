@@ -13,12 +13,14 @@ assessment:
 """
 from __future__ import annotations
 
+import copy
 import datetime as dt
+import hashlib
 import json
 from pathlib import Path
 from typing import Any, Callable
 
-from . import SNAPSHOT_DIR, STARTER_COMMIT, __version__
+from . import SNAPSHOT_DIR, SOURCES_DIR, STARTER_COMMIT, __version__
 from . import sources
 
 SNAPSHOT_SCHEMA = "pe.retrieval-snapshot/1"
@@ -147,19 +149,120 @@ def retrieve_claim(claim: dict[str, Any], *, now: Callable[[], dt.datetime] | No
     }
 
 
+SOURCES_SCHEMA = "pe.sources/1"
+SOURCE_TEXT_POLICY = (
+    "Abstract text is not committed: abstracts can carry publisher copyright and the repository "
+    "is public. Each record keeps abstractSha256; `pe-pipeline fetch-sources` restores the text "
+    "to .cache/sources/ so quotes can be verified."
+)
+
+
 def snapshot_path(claim_id: str, directory: Path = SNAPSHOT_DIR) -> Path:
     return directory / f"{claim_id}.json"
 
 
-def write_snapshot(snapshot: dict[str, Any], directory: Path = SNAPSHOT_DIR) -> Path:
-    directory.mkdir(parents=True, exist_ok=True)
-    path = snapshot_path(snapshot["claimId"], directory)
-    path.write_text(json.dumps(snapshot, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+def abstract_text(rec: dict[str, Any]) -> str:
+    """The exact abstract text quotes are checked against (sections joined by a space)."""
+    return " ".join(s["text"] for s in rec.get("abstractSections", [])) or rec.get("abstract", "") or ""
+
+
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def split_sources(snapshot: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Separate abstract text (local cache) from everything else (committed)."""
+    public = copy.deepcopy(snapshot)
+    texts: dict[str, Any] = {}
+    for pmid, rec in public["records"]["pubmed"].items():
+        text = abstract_text(rec)
+        texts[pmid] = {"abstract": rec.get("abstract", ""), "abstractSections": rec.get("abstractSections", [])}
+        rec["abstractSha256"] = sha256(text) if text else None
+        rec["abstractSectionLabels"] = [s.get("label", "") for s in rec.get("abstractSections", [])]
+        rec.pop("abstract", None)
+        rec.pop("abstractSections", None)
+    public["sourceTextPolicy"] = SOURCE_TEXT_POLICY
+    public.pop("sourceText", None)
+    cache = {"schema": SOURCES_SCHEMA, "claimId": snapshot["claimId"],
+             "retrievedAt": snapshot.get("retrievedAt"), "abstracts": texts}
+    return public, cache
+
+
+def write_sources(cache: dict[str, Any], sources_dir: Path = SOURCES_DIR) -> Path:
+    sources_dir.mkdir(parents=True, exist_ok=True)
+    path = sources_dir / f"{cache['claimId']}.json"
+    path.write_text(json.dumps(cache, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
     return path
 
 
-def load_snapshot(claim_id: str, directory: Path = SNAPSHOT_DIR) -> dict[str, Any] | None:
+def write_snapshot(snapshot: dict[str, Any], directory: Path = SNAPSHOT_DIR,
+                   sources_dir: Path = SOURCES_DIR) -> Path:
+    """Commit-safe snapshot (no abstract text) plus the local abstract cache."""
+    public, cache = split_sources(snapshot)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = snapshot_path(snapshot["claimId"], directory)
+    path.write_text(json.dumps(public, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+    write_sources(cache, sources_dir)
+    return path
+
+
+def load_raw_snapshot(claim_id: str, directory: Path = SNAPSHOT_DIR) -> dict[str, Any] | None:
     path = snapshot_path(claim_id, directory)
     if not path.exists():
         return None
     return json.loads(path.read_text())
+
+
+def attach_sources(snapshot: dict[str, Any], sources_dir: Path = SOURCES_DIR) -> dict[str, Any]:
+    """Add cached abstract text back into the records. snapshot["sourceText"] says whether
+    text is available and which abstracts no longer match the hash recorded at retrieval."""
+    path = sources_dir / f"{snapshot['claimId']}.json"
+    records = snapshot["records"]["pubmed"]
+    if all("abstractSha256" not in r for r in records.values()):
+        snapshot["sourceText"] = {"available": True, "changed": [], "missing": []}  # legacy, text inline
+        return snapshot
+    if not path.exists():
+        snapshot["sourceText"] = {"available": False, "changed": [], "missing": sorted(records)}
+        return snapshot
+    texts = json.loads(path.read_text()).get("abstracts", {})
+    changed, missing = [], []
+    for pmid, rec in records.items():
+        t = texts.get(pmid)
+        if t is None:
+            missing.append(pmid)
+            continue
+        rec["abstract"] = t.get("abstract", "")
+        rec["abstractSections"] = t.get("abstractSections", [])
+        if rec.get("abstractSha256") and sha256(abstract_text(rec)) != rec["abstractSha256"]:
+            changed.append(pmid)
+    snapshot["sourceText"] = {"available": not missing, "changed": sorted(changed), "missing": sorted(missing)}
+    return snapshot
+
+
+def load_snapshot(claim_id: str, directory: Path = SNAPSHOT_DIR,
+                  sources_dir: Path = SOURCES_DIR) -> dict[str, Any] | None:
+    snapshot = load_raw_snapshot(claim_id, directory)
+    return None if snapshot is None else attach_sources(snapshot, sources_dir)
+
+
+def fetch_sources(claim_id: str, directory: Path = SNAPSHOT_DIR,
+                  sources_dir: Path = SOURCES_DIR) -> dict[str, Any]:
+    """Network: re-fetch the abstract text for every PubMed record in a committed snapshot."""
+    snapshot = load_raw_snapshot(claim_id, directory)
+    if snapshot is None:
+        raise FileNotFoundError(f"no snapshot for {claim_id}")
+    pmids = sorted(snapshot["records"]["pubmed"])
+    fetched = sources.pubmed_fetch(pmids)
+    texts, changed = {}, []
+    for pmid in pmids:
+        rec = fetched.records.get(pmid)
+        if rec is None:
+            continue
+        texts[pmid] = {"abstract": rec.get("abstract", ""), "abstractSections": rec.get("abstractSections", [])}
+        expected = snapshot["records"]["pubmed"][pmid].get("abstractSha256")
+        if expected and sha256(abstract_text(rec)) != expected:
+            changed.append(pmid)
+    write_sources({"schema": SOURCES_SCHEMA, "claimId": claim_id, "retrievedAt": snapshot.get("retrievedAt"),
+                   "abstracts": texts}, sources_dir)
+    return {"claimId": claim_id, "fetched": len(texts), "requested": len(pmids),
+            "changedSinceRetrieval": changed, "problems": fetched.problems}

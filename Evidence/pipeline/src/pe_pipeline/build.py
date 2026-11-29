@@ -317,7 +317,9 @@ def build_bundle(*, write: bool, bundle_version: str | None = None,
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(text)
     else:
-        if out_path.exists():
+        if not report.ok:
+            pass  # a staleness verdict needs a fully validated rebuild; the errors above come first
+        elif out_path.exists():
             committed = _load_json(out_path)
             if committed.get("contentHash") != bundle["contentHash"]:
                 report.error("bundle", f"{out_path.name} is stale (content hash differs); run `pe-pipeline build`")

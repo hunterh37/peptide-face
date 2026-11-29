@@ -40,8 +40,9 @@ swift run peptide-evidence validate-bundle
 
 cd pipeline
 uv sync                                     # pinned starter clients + pytest
-uv run pytest                               # 30 tests, offline
-uv run pe-pipeline check                    # offline: quotes and numbers vs snapshots; bundle up to date
+uv run pytest                               # 30 offline tests; 9 more need the abstract text (next line)
+uv run pe-pipeline fetch-sources            # NETWORK, once per checkout: abstract text -> .cache/sources/ (not committed)
+uv run pe-pipeline check                    # quotes and numbers vs source text; bundle up to date
 uv run pe-pipeline retrieve                 # NETWORK: re-run the claim searches (PubMed, Europe PMC, ClinicalTrials.gov)
 uv run pe-pipeline build                    # offline: validate curation and rewrite the bundle
 ```
@@ -241,6 +242,10 @@ The app does not yet store which peptide a person takes or since when. Until it 
 
 ## Evidence preparation (`pipeline/`)
 
+- **Abstract text is not committed.** The repository is public and abstracts can carry publisher copyright. Each snapshot keeps identifiers, titles, MeSH terms, publication types, registry links, funding and conflict-of-interest statements, and a SHA-256 of every abstract.
+  - The text itself lives in `.cache/sources/`, which is gitignored. `retrieve` writes it, and `fetch-sources` restores it in a fresh checkout and reports any abstract that changed since retrieval.
+  - Without it, `check`/`build` fail with an actionable error, and the real-curation tests are skipped rather than passed.
+  - Earlier commits (`7543b90`) still contain the full abstracts; removing them would mean rewriting shared history.
 - **Search.** `pe-pipeline retrieve` runs each claim's own searches (compound plus endpoint, not just the compound name), using the starter's clients pinned to commit `6db8967`: PubMed esearch/efetch, Europe PMC, and ClinicalTrials.gov (`query.intr` + `query.outc`). It captures DOIs, PMCIDs, registry links, grants, conflict-of-interest statements, retractions, and open-access funding sections. Snapshots record exact parameters, hit counts, truncation and per-source status (`completed` / `partial` / `failed`). Failures are recorded, never turned into empty results. The starter's offline mode (one fixture for every query) is refused.
 - **Dedup and registrations.** PubMed and Europe PMC records are collapsed by PMID/DOI/PMCID, and trial registrations are linked to publications by PubMed DataBank and NCT ids in abstracts. Registrations without results are listed, never counted.
 - **Curation.** `data/curation/<claim>.json` holds structured extractions **proposed by an AI assistant**. `pe-pipeline check` mechanically requires the following; it rejects fabricated quotes, wrong sample sizes, wrong effect sizes and unretrieved citations (tests prove each):
@@ -255,7 +260,7 @@ The app does not yet store which peptide a person takes or since when. Until it 
   1. Add it to `data/claims.json` with its searches.
   2. Run `retrieve`, then `screen`/`show` to read the records.
   3. Add extractions with quotes to `data/curation/<id>.json`.
-  4. Run `check`, then `build`, then commit the snapshot, curation and bundle.
+  4. Run `check`, then `build`, then commit the snapshot, curation and bundle. `.cache/` is never committed.
 
 ## Privacy summary
 

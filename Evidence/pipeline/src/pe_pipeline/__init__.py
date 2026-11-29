@@ -7,7 +7,8 @@ analysis happens on the phone in the Swift package (Evidence/Sources).
 Layout:
     data/claims.json        claim definitions and the claim-specific searches
     data/endpoints.json     endpoint catalogue (how each endpoint is measured)
-    data/snapshots/         what each retrieval run actually returned (committed)
+    data/snapshots/         what each retrieval run returned, minus abstract text (committed)
+    .cache/sources/         abstract text for quote verification (local only; fetch-sources)
     data/curation/          structured study extractions with verbatim quotes
     ../Sources/PeptideEvidence/Resources/evidence-bundle.json   built output
 """
@@ -23,6 +24,9 @@ DATA_DIR = PIPELINE_ROOT / "data"
 SNAPSHOT_DIR = DATA_DIR / "snapshots"
 CURATION_DIR = DATA_DIR / "curation"
 CACHE_ROOT = PIPELINE_ROOT / ".cache" / "http"
+# Full abstract text lives here, not in git: abstracts can carry publisher copyright and
+# the repository is public. `pe-pipeline fetch-sources` restores it for quote checks.
+SOURCES_DIR = PIPELINE_ROOT / ".cache" / "sources"
 BUNDLE_PATH = PIPELINE_ROOT.parent / "Sources" / "PeptideEvidence" / "Resources" / "evidence-bundle.json"
 
 # The starter decides its cache directory at import time. Point it at our own
