@@ -20,6 +20,8 @@ final class Face3DModel {
     var strength: Double = 1
     /// Bumped when a vial lands on the head; the view plays the absorb pulse.
     var pulse = 0
+    /// Peptide loaded in the draggable vial (visionOS).
+    var vial: Peptide?
     private var geometry: FaceGeometry?
     private var liveTask: Task<Void, Never>?
 
@@ -30,6 +32,7 @@ final class Face3DModel {
 
     func load(_ cg: CGImage, peptide: Peptide?) async {
         self.peptide = peptide
+        if vial == nil { vial = peptide }
         phase = .working("Finding face")
         let crop = await Task.detached(priority: .userInitiated) { FacePhotoImport.crop(cg) }.value
         guard let crop else { phase = .failed("No face found. Use a front-facing photo."); return }
@@ -81,7 +84,7 @@ final class Face3DModel {
         let key = 1000 + Int(w * 2) * 100 + Int(k * 10)
         guard w > 0, let profile = peptide?.profile else { Task { await stage.show(crop.image, key: 0) }; return }
         liveTask?.cancel()
-        let geo = geometry
+        nonisolated(unsafe) let geo = geometry
         liveTask = Task {
             if debounce { try? await Task.sleep(for: .milliseconds(120)) }
             guard !Task.isCancelled else { return }
