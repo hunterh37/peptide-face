@@ -12,12 +12,29 @@ struct WhatIfView: View {
     @State private var timeline: [TimelineFrame] = []
     @State private var frameIndex = 3
     @State private var upper = false
+    @State private var make3D = false
+    @State private var show3D = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                if let e = EvidenceBundle.forPeptide(peptide.id) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack { VerdictBadge(verdict: e.verdict); Spacer(); Text("Grade \(e.grade)/100").font(.caption.weight(.bold)).monospacedDigit() }
+                        Text(e.verdict == .rct
+                             ? "Full preview strength: \(e.claimCheck.human_rct) human randomized trials on PubMed."
+                             : "No human randomized trial on PubMed. Preview scaled to \(Int(e.verdict.renderScale * 100))% strength.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    .padding(12)
+                    .background(e.verdict.color.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+                }
                 PhotosPicker(selection: $pickerItem, matching: .images) {
                     Label("Choose photo", systemImage: "photo")
+                }
+                Toggle("Generate 3D model", isOn: $make3D)
+                if make3D, source?.cgImage != nil {
+                    Button("View in 3D", systemImage: "cube") { show3D = true }
                 }
                 if source == nil, photos.isEmpty {
                     Text("Choose a face photo or add one in the Library tab.").foregroundStyle(.secondary)
@@ -45,6 +62,9 @@ struct WhatIfView: View {
                 }
             }
             .padding()
+        }
+        .sheet(isPresented: $show3D) {
+            if let cg = source?.cgImage { Face3DView(initialImage: cg, peptide: peptide) }
         }
         .navigationTitle("What-if")
         .navigationBarTitleDisplayMode(.inline)
@@ -80,7 +100,8 @@ struct WhatIfView: View {
         result = nil
         let model = peptide.whatIf
         let profile = peptide.profile
-        let gain = upper ? 1.0 : (profile?.gain ?? 1.0)
+        let evidenceScale = EvidenceBundle.forPeptide(peptide.id)?.verdict.renderScale ?? 1.0
+        let gain = (upper ? 1.0 : (profile?.gain ?? 1.0)) * evidenceScale
         Task.detached(priority: .userInitiated) {
             let out = WhatIfEngine.run(photo: image, model: model)
             let frames = profile.map { WhatIfEngine.timeline(photo: image, profile: $0, gain: gain).frames } ?? []

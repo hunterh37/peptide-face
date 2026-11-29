@@ -1,0 +1,70 @@
+{
+  "age" : 70,
+  "bodyVertexCount" : 85586,
+  "camera" : {
+    "center" : [
+      0,
+      1.5677887201309204,
+      0.10022923350334167
+    ],
+    "dist" : 0.60000002384185791,
+    "fov" : 22
+  },
+  "expected" : {
+    "eyes" : [
+      [
+        380.9122314453125,
+        375.75814819335938
+      ],
+      [
+        643.0877685546875,
+        375.75814819335938
+      ]
+    ],
+    "mouth" : [
+      512,
+      723.5821533203125
+    ]
+  },
+  "male" : true,
+  "name" : "oldman",
+  "peptides" : [
+    "ghk-cu",
+    "matrixyl",
+    "argireline",
+    "bpc-157"
+  ],
+  "shell" : {
+    "anchorError" : 0.00031456799479201436,
+    "triangleCount" : 25993,
+    "vertexCount" : 13417
+  },
+  "side" : 1024,
+  "tone" : 0.099291518330574036,
+  "weekFiles" : {
+    "argireline" : [
+      "oldman_argireline_3d_w2.png",
+      "oldman_argireline_3d_w4.png",
+      "oldman_argireline_3d_w13.png",
+      "oldman_argireline_3d_w26.png"
+    ],
+    "bpc-157" : [
+      "oldman_bpc-157_3d_w2.png",
+      "oldman_bpc-157_3d_w4.png",
+      "oldman_bpc-157_3d_w13.png",
+      "oldman_bpc-157_3d_w26.png"
+    ],
+    "ghk-cu" : [
+      "oldman_ghk-cu_3d_w2.png",
+      "oldman_ghk-cu_3d_w4.png",
+      "oldman_ghk-cu_3d_w13.png",
+      "oldman_ghk-cu_3d_w26.png"
+    ],
+    "matrixyl" : [
+      "oldman_matrixyl_3d_w2.png",
+      "oldman_matrixyl_3d_w4.png",
+      "oldman_matrixyl_3d_w13.png",
+      "oldman_matrixyl_3d_w26.png"
+    ]
+  }
+}

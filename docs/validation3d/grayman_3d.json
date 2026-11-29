@@ -1,0 +1,70 @@
+{
+  "age" : 60,
+  "bodyVertexCount" : 85794,
+  "camera" : {
+    "center" : [
+      0,
+      1.5731589794158936,
+      0.10159717500209808
+    ],
+    "dist" : 0.60000002384185791,
+    "fov" : 22
+  },
+  "expected" : {
+    "eyes" : [
+      [
+        380.4144287109375,
+        375.75814819335938
+      ],
+      [
+        643.5855712890625,
+        375.75814819335938
+      ]
+    ],
+    "mouth" : [
+      512,
+      722.593994140625
+    ]
+  },
+  "male" : true,
+  "name" : "grayman",
+  "peptides" : [
+    "ghk-cu",
+    "matrixyl",
+    "argireline",
+    "bpc-157"
+  ],
+  "shell" : {
+    "anchorError" : 0.00030707719270139933,
+    "triangleCount" : 26163,
+    "vertexCount" : 13500
+  },
+  "side" : 1024,
+  "tone" : 0.40472668409347534,
+  "weekFiles" : {
+    "argireline" : [
+      "grayman_argireline_3d_w2.png",
+      "grayman_argireline_3d_w4.png",
+      "grayman_argireline_3d_w13.png",
+      "grayman_argireline_3d_w26.png"
+    ],
+    "bpc-157" : [
+      "grayman_bpc-157_3d_w2.png",
+      "grayman_bpc-157_3d_w4.png",
+      "grayman_bpc-157_3d_w13.png",
+      "grayman_bpc-157_3d_w26.png"
+    ],
+    "ghk-cu" : [
+      "grayman_ghk-cu_3d_w2.png",
+      "grayman_ghk-cu_3d_w4.png",
+      "grayman_ghk-cu_3d_w13.png",
+      "grayman_ghk-cu_3d_w26.png"
+    ],
+    "matrixyl" : [
+      "grayman_matrixyl_3d_w2.png",
+      "grayman_matrixyl_3d_w4.png",
+      "grayman_matrixyl_3d_w13.png",
+      "grayman_matrixyl_3d_w26.png"
+    ]
+  }
+}

@@ -1,0 +1,1296 @@
+{
+ "generatedAt": "2026-11-29T20:17Z",
+ "dataset": "github.com/sergeicu/peptide-evidence-hack",
+ "sources": [
+  {
+   "name": "PubMed",
+   "what": "~37M papers, MeSH species and design tags",
+   "url": "https://pubmed.ncbi.nlm.nih.gov"
+  },
+  {
+   "name": "ClinicalTrials.gov",
+   "what": "Registered human trials and posted results",
+   "url": "https://clinicaltrials.gov"
+  },
+  {
+   "name": "openFDA FAERS",
+   "what": "US adverse event reports and drug labels",
+   "url": "https://open.fda.gov"
+  },
+  {
+   "name": "Community wiki",
+   "what": "48 peptides rated by the California Peptide Club wiki",
+   "url": "https://californiapeptide.club/wiki"
+  }
+ ],
+ "skinTerms": "(skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\")",
+ "controls": [
+  {
+   "compound": "Semaglutide",
+   "claim": "Semaglutide produces clinically meaningful weight loss in adults with obesity.",
+   "expected": "rct_supported",
+   "got": "rct_supported",
+   "humanRCTs": 331,
+   "pass": true
+  },
+  {
+   "compound": "Tirzepatide",
+   "claim": "Tirzepatide lowers HbA1c in type 2 diabetes.",
+   "expected": "rct_supported",
+   "got": "rct_supported",
+   "humanRCTs": 138,
+   "pass": true
+  },
+  {
+   "compound": "Tesamorelin",
+   "claim": "Tesamorelin reduces visceral adipose tissue in people with HIV-associated lipodystrophy.",
+   "expected": "rct_supported",
+   "got": "rct_supported",
+   "humanRCTs": 26,
+   "pass": true
+  }
+ ],
+ "communityCitations": {
+  "socialOrVideo": 206,
+  "studyOrOther": 3
+ },
+ "peptides": [
+  {
+   "id": "collagen",
+   "claim": "Oral collagen peptides improve skin hydration, elasticity and wrinkles.",
+   "compoundQuery": "\"collagen hydrolysate\" OR \"hydrolyzed collagen\" OR \"collagen peptides\"",
+   "census": {
+    "total": 1390,
+    "human": 608,
+    "animal_only": 361,
+    "rct": 123,
+    "trials": 141,
+    "reviews": 142,
+    "meta_analyses": 15
+   },
+   "claimCheck": {
+    "query": "(\"collagen hydrolysate\" OR \"hydrolyzed collagen\" OR \"collagen peptides\") AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 500,
+    "human_rct": 42,
+    "human_trial": 46,
+    "human": 225,
+    "animal_only": 150,
+    "meta_analyses": 7,
+    "verdict": "rct_supported"
+   },
+   "keyPapers": [
+    {
+     "pmid": "41788055",
+     "title": "Low-Molecular-Weight Collagen Peptide Supplementation Improves Cellulite Severity, Skin Elasticity, and Hair Shaft Diameter: A Clinical Study with Pharmacokinetic Evaluation.",
+     "journal": "Journal of medicinal food",
+     "year": 2026,
+     "species": "both",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "41758763",
+     "title": "Oral Administration of Specific Bioactive Collagen Peptides in the Treatment of Moderate Forms of Atopic Dermatitis: A New Approach.",
+     "journal": "Skin pharmacology and physiology",
+     "year": 2026,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "41311286",
+     "title": "The Sustained Effects of Bioactive Collagen Peptides on Skin Health: A Randomized, Double-Blind, Placebo-Controlled Clinical Study.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2025,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "40935395",
+     "title": "Skin Anti-Aging and Moisturizing Effects of Low-Molecular-Weight Collagen Peptide Supplementation in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "journal": "Journal of microbiology and biotechnology",
+     "year": 2025,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "40586182",
+     "title": "Novel Cyclized Hexapeptide-9 Outperforms Retinol Against Skin Aging: A Randomized, Double-Blinded, Active- and Vehicle-Controlled Clinical Trial.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2025,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "40518844",
+     "title": "Oral Collagen Oligopeptides as a Modulator of Skin Health: A Comprehensive Evaluation of Clinical and Molecular Effects.",
+     "journal": "Journal of medicinal food",
+     "year": 2025,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "39143887",
+     "title": "Influence of collagen peptide supplementation on visible signs of skin and nail health and -aging in an East Asian population: A double blind, randomized, placebo-controlled trial.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2024,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "39075819",
+     "title": "The evidence from in vitro primary fibroblasts and a randomized, double-blind, placebo-controlled clinical trial of tuna collagen peptides intake on skin health.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2024,
+     "species": "both",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "38114377",
+     "title": "Effects of hydrolyzed collagen alone or in combination with fish oil on the gut microbiome in patients with major burns.",
+     "journal": "Burns : journal of the International Society for Burn Injuries",
+     "year": 2024,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "37822045",
+     "title": "Low-molecular-weight collagen peptides supplement promotes a healthy skin: A randomized, double-blinded, placebo-controlled study.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2024,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "37970760",
+     "title": "The effect of oral supplements containing collagen peptides rich in X-Hyp or X-Hyp-Gly compared with normal collagen hydrolysates on skin elasticity and collagen holes: a randomised double-blind clinical study.",
+     "journal": "Food & function",
+     "year": 2023,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "37357646",
+     "title": "Efficacy and tolerability of an oral supplement containing amino acids, iron, selenium, and marine hydrolyzed collagen in subjects with hair loss (androgenetic alopecia, AGA or FAGA or telogen effluvium). A prospective, randomized, 3-month, controlled, assessor-blinded study.",
+     "journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)",
+     "year": 2023,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    }
+   ],
+   "decades": {
+    "2020": 12,
+    "2025": 288
+   },
+   "concentration": {
+    "n_papers": 300,
+    "top_author": "Wang Y",
+    "top_author_share": 0.05,
+    "distinct_last_authors": 264,
+    "share_independent_of_top_author": 0.95,
+    "n_groups": 793,
+    "read": "diffuse: top author on 5% of papers"
+   },
+   "trials": {
+    "registered": 300,
+    "completed": 165,
+    "with_posted_results": 67,
+    "total_enrollment_registered": 50920,
+    "skin_registered": 13,
+    "examples": [
+     {
+      "nct": "NCT07473037",
+      "title": "Efficacy of a Combined Oral and Topical Collagen Regimen Compared to Topical Collagen or Oral Collagen Regimens in Women With Skin Ageing Signs",
+      "status": "NOT_YET_RECRUITING",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT06900660",
+      "title": "Evaluation of the Skin-Beautifying Effects of Collagen Drinks",
+      "status": "COMPLETED",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT06234813",
+      "title": "Targeting TFPI With Concizumab to Improve Haemostasis in Glanzmann Thrombasthenia Patients: an in Vitro Study",
+      "status": "COMPLETED",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT07300813",
+      "title": "Olistic_2025 for Hair Loss, Hair Growth, and Skin Improvement",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT07222176",
+      "title": "Effects of P-TIOX and Tixel Combined on Reducing Eye Wrinkles",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "hasResults": false
+     }
+    ]
+   },
+   "safety": {
+    "drug_queried": "COLLAGEN",
+    "faers_reports": 3916,
+    "top_reactions": [
+     {
+      "term": "FATIGUE",
+      "count": 471
+     },
+     {
+      "term": "HEADACHE",
+      "count": 353
+     },
+     {
+      "term": "NAUSEA",
+      "count": 326
+     },
+     {
+      "term": "ARTHRALGIA",
+      "count": 325
+     },
+     {
+      "term": "PAIN",
+      "count": 323
+     },
+     {
+      "term": "DIZZINESS",
+      "count": 285
+     }
+    ],
+    "has_fda_label": true,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": null,
+    "tier": null,
+    "references": null
+   },
+   "hackathon": {
+    "statusHypothesis": null,
+    "notes": null,
+    "goldClaims": []
+   }
+  },
+  {
+   "id": "ghk-cu",
+   "claim": "GHK-Cu repairs skin and reduces signs of ageing.",
+   "compoundQuery": "GHK-Cu OR \"copper tripeptide\" OR \"copper peptide\" OR \"glycyl-histidyl-lysine\"",
+   "census": {
+    "total": 248,
+    "human": 89,
+    "animal_only": 64,
+    "rct": 3,
+    "trials": 3,
+    "reviews": 22,
+    "meta_analyses": 1
+   },
+   "claimCheck": {
+    "query": "(GHK-Cu OR \"copper tripeptide\" OR \"copper peptide\" OR \"glycyl-histidyl-lysine\") AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 96,
+    "human_rct": 2,
+    "human_trial": 2,
+    "human": 40,
+    "animal_only": 24,
+    "meta_analyses": 0,
+    "verdict": "rct_supported"
+   },
+   "keyPapers": [
+    {
+     "pmid": "16847171",
+     "title": "Effects of topical copper tripeptide complex on CO2 laser-resurfaced skin.",
+     "journal": "Archives of facial plastic surgery",
+     "year": 2006,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "1495150",
+     "title": "A prospective randomized evaluator-blinded trial of two potential wound healing agents for the treatment of venous stasis ulcers.",
+     "journal": "Journal of vascular surgery",
+     "year": 1992,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    }
+   ],
+   "decades": {
+    "1975": 2,
+    "1980": 14,
+    "1985": 12,
+    "1990": 18,
+    "1995": 18,
+    "2000": 13,
+    "2005": 23,
+    "2010": 21,
+    "2015": 27,
+    "2020": 47,
+    "2025": 53
+   },
+   "concentration": {
+    "n_papers": 248,
+    "top_author": "Pickart L",
+    "top_author_share": 0.06,
+    "distinct_last_authors": 204,
+    "share_independent_of_top_author": 0.94,
+    "n_groups": 342,
+    "read": "diffuse: top author on 6% of papers"
+   },
+   "trials": {
+    "registered": 42,
+    "completed": 17,
+    "with_posted_results": 6,
+    "total_enrollment_registered": 3774,
+    "skin_registered": 3,
+    "examples": [
+     {
+      "nct": "NCT07437586",
+      "title": "Topical GHK-Cu Gel for Acute Skin Wound Healing",
+      "status": "RECRUITING",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT05932732",
+      "title": "Trial Assessing the Impact on Facial Skin Quality, Hydration, and Skin Barrier of Three (3) Hydrafacial Treatments in Adults of All Skin Types.",
+      "status": "COMPLETED",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT07879833",
+      "title": "AI-Personalized Skincare Regimen for Facial Photoaging in Women",
+      "status": "COMPLETED",
+      "hasResults": false
+     }
+    ]
+   },
+   "safety": {
+    "drug_queried": "GHK-CU",
+    "faers_reports": 2,
+    "top_reactions": [
+     {
+      "term": "ADVERSE DRUG REACTION",
+      "count": 1
+     },
+     {
+      "term": "ANAPHYLACTIC SHOCK",
+      "count": 1
+     },
+     {
+      "term": "BLOOD PRESSURE DECREASED",
+      "count": 1
+     },
+     {
+      "term": "FLUSHING",
+      "count": 1
+     },
+     {
+      "term": "HEART RATE DECREASED",
+      "count": 1
+     },
+     {
+      "term": "HYPERHIDROSIS",
+      "count": 1
+     }
+    ],
+    "has_fda_label": true,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": 4,
+    "tier": "A",
+    "references": 7
+   },
+   "hackathon": {
+    "statusHypothesis": "gray_market",
+    "notes": "Widely used topically in cosmetics; injectable use is the gray-market part",
+    "goldClaims": []
+   }
+  },
+  {
+   "id": "bpc-157",
+   "claim": "BPC-157 improves skin repair and appearance.",
+   "compoundQuery": "BPC-157 OR \"BPC 157\" OR PL-14736",
+   "census": {
+    "total": 239,
+    "human": 58,
+    "animal_only": 110,
+    "rct": 0,
+    "trials": 0,
+    "reviews": 54,
+    "meta_analyses": 1
+   },
+   "claimCheck": {
+    "query": "(BPC-157 OR \"BPC 157\" OR PL-14736) AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 59,
+    "human_rct": 0,
+    "human_trial": 0,
+    "human": 21,
+    "animal_only": 31,
+    "meta_analyses": 0,
+    "verdict": "human_uncontrolled"
+   },
+   "keyPapers": [
+    {
+     "pmid": "42123471",
+     "title": "Therapeutic Peptides in Aesthetic, Metabolic and Endocrine Conditions: Effects, Safety, Clinical Applications, and Future Perspectives.",
+     "journal": "International journal of molecular sciences",
+     "year": 2026,
+     "species": "both",
+     "design": "Review"
+    },
+    {
+     "pmid": "41898733",
+     "title": "From Regeneration to Analgesia: The Role of BPC-157 in Tissue Repair and Pain Management.",
+     "journal": "International journal of molecular sciences",
+     "year": 2026,
+     "species": "both",
+     "design": "Review"
+    },
+    {
+     "pmid": "41490200",
+     "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+     "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+     "year": 2026,
+     "species": "human",
+     "design": "Review"
+    },
+    {
+     "pmid": "41476424",
+     "title": "Injectable Peptide Therapy: A Primer for Orthopaedic and Sports Medicine Physicians.",
+     "journal": "The American journal of sports medicine",
+     "year": 2026,
+     "species": "both",
+     "design": "Review"
+    },
+    {
+     "pmid": "38980576",
+     "title": "New studies with stable gastric pentadecapeptide protecting gastrointestinal tract. significance of counteraction of vascular and multiorgan failure of occlusion/occlusion-like syndrome in cytoprotection/organoprotection.",
+     "journal": "Inflammopharmacology",
+     "year": 2024,
+     "species": "both",
+     "design": "Review"
+    },
+    {
+     "pmid": "32445447",
+     "title": "BPC 157 Rescued NSAID-cytotoxicity Via Stabilizing Intestinal Permeability and Enhancing Cytoprotection.",
+     "journal": "Current pharmaceutical design",
+     "year": 2020,
+     "species": "human",
+     "design": "Review"
+    }
+   ],
+   "decades": {
+    "1990": 4,
+    "1995": 23,
+    "2000": 19,
+    "2005": 23,
+    "2010": 22,
+    "2015": 39,
+    "2020": 57,
+    "2025": 52
+   },
+   "concentration": {
+    "n_papers": 239,
+    "top_author": "Seiwerth S",
+    "top_author_share": 0.686,
+    "distinct_last_authors": 94,
+    "share_independent_of_top_author": 0.314,
+    "n_groups": 222,
+    "read": "highly concentrated: one author appears on 69% of papers; only 31% of the literature is independent of them"
+   },
+   "trials": {
+    "registered": 4,
+    "completed": 1,
+    "with_posted_results": 0,
+    "total_enrollment_registered": 232,
+    "skin_registered": 0,
+    "examples": []
+   },
+   "safety": {
+    "drug_queried": "BPC-157",
+    "faers_reports": 24,
+    "top_reactions": [
+     {
+      "term": "DRUG INEFFECTIVE",
+      "count": 3
+     },
+     {
+      "term": "DYSPNOEA",
+      "count": 3
+     },
+     {
+      "term": "ERYTHEMA",
+      "count": 3
+     },
+     {
+      "term": "HEADACHE",
+      "count": 3
+     },
+     {
+      "term": "ABDOMINAL DISCOMFORT",
+      "count": 2
+     },
+     {
+      "term": "BALANCE DISORDER",
+      "count": 2
+     }
+    ],
+    "has_fda_label": false,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": 2,
+    "tier": "C",
+    "references": 12
+   },
+   "hackathon": {
+    "statusHypothesis": "gray_market",
+    "notes": "Reference case for the hack: large preclinical literature, almost no human data, heavy single-group concentration",
+    "goldClaims": [
+     {
+      "claim": "BPC-157 heals torn tendons and ligaments in humans.",
+      "verdict": "animal_only",
+      "rationale": "The tendon and ligament healing literature is rodent work. Verify whether any human tendon study exists before confirming this label."
+     },
+     {
+      "claim": "BPC-157 is safe and well tolerated in humans.",
+      "verdict": "human_uncontrolled",
+      "rationale": "Safety claims trace to early-2000s inflammatory bowel disease work and to review statements that assert human tolerability without an accompanying published dataset. Check what is actually published and registered before confirming."
+     },
+     {
+      "claim": "BPC-157 is a naturally occurring fragment of a protein found in human gastric juice.",
+      "verdict": "animal_only",
+      "rationale": "A provenance claim rather than an efficacy claim, and one that has been specifically questioned. Treat the origin story as a claim needing a source like any other."
+     },
+     {
+      "claim": "BPC-157 supports gut health and overall recovery.",
+      "verdict": "not_a_factual_claim",
+      "rationale": "\"Supports\" and \"overall recovery\" name no outcome, population or comparator, so no document can settle it. Included so systems are forced to have this category."
+     }
+    ]
+   }
+  },
+  {
+   "id": "matrixyl",
+   "claim": "Palmitoyl pentapeptide-4 reduces wrinkles.",
+   "compoundQuery": "\"palmitoyl pentapeptide\" OR Matrixyl OR \"pal-KTTKS\" OR \"palmitoyl-KTTKS\"",
+   "census": {
+    "total": 36,
+    "human": 20,
+    "animal_only": 2,
+    "rct": 2,
+    "trials": 2,
+    "reviews": 2,
+    "meta_analyses": 0
+   },
+   "claimCheck": {
+    "query": "(\"palmitoyl pentapeptide\" OR Matrixyl OR \"pal-KTTKS\" OR \"palmitoyl-KTTKS\") AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 32,
+    "human_rct": 2,
+    "human_trial": 2,
+    "human": 17,
+    "animal_only": 2,
+    "meta_analyses": 0,
+    "verdict": "rct_supported"
+   },
+   "keyPapers": [
+    {
+     "pmid": "19735523",
+     "title": "Efficacy of anti-aging products for periorbital wrinkles as measured by 3-D imaging.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2009,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "15127162",
+     "title": "Thêta-Cream versus Bepanthol lotion in breast cancer patients under radiotherapy. A new prophylactic agent in skin care?",
+     "journal": "Strahlentherapie und Onkologie : Organ der Deutschen Rontgengesellschaft ... [et al]",
+     "year": 2004,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    }
+   ],
+   "decades": {
+    "2000": 1,
+    "2005": 4,
+    "2010": 5,
+    "2015": 8,
+    "2020": 8,
+    "2025": 10
+   },
+   "concentration": {
+    "n_papers": 36,
+    "top_author": "Hamley IW",
+    "top_author_share": 0.139,
+    "distinct_last_authors": 32,
+    "share_independent_of_top_author": 0.861,
+    "n_groups": 65,
+    "read": "diffuse: top author on 14% of papers"
+   },
+   "trials": {
+    "registered": 0,
+    "completed": 0,
+    "with_posted_results": 0,
+    "total_enrollment_registered": 0,
+    "skin_registered": 0,
+    "examples": []
+   },
+   "safety": {
+    "drug_queried": "PALMITOYL PENTAPEPTIDE-4",
+    "faers_reports": 0,
+    "top_reactions": [],
+    "has_fda_label": true,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": null,
+    "tier": null,
+    "references": null
+   },
+   "hackathon": {
+    "statusHypothesis": null,
+    "notes": null,
+    "goldClaims": []
+   }
+  },
+  {
+   "id": "argireline",
+   "claim": "Argireline reduces expression wrinkles.",
+   "compoundQuery": "argireline OR \"acetyl hexapeptide-8\" OR \"acetyl hexapeptide-3\"",
+   "census": {
+    "total": 51,
+    "human": 32,
+    "animal_only": 3,
+    "rct": 3,
+    "trials": 3,
+    "reviews": 4,
+    "meta_analyses": 1
+   },
+   "claimCheck": {
+    "query": "(argireline OR \"acetyl hexapeptide-8\" OR \"acetyl hexapeptide-3\") AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 45,
+    "human_rct": 2,
+    "human_trial": 2,
+    "human": 28,
+    "animal_only": 3,
+    "meta_analyses": 1,
+    "verdict": "rct_supported"
+   },
+   "keyPapers": [
+    {
+     "pmid": "28150423",
+     "title": "The efficacy study of the combination of tripeptide-10-citrulline and acetyl hexapeptide-3. A prospective, randomized controlled study.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2017,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "23417317",
+     "title": "The anti-wrinkle efficacy of argireline, a synthetic hexapeptide, in Chinese subjects: a randomized, placebo-controlled study.",
+     "journal": "American journal of clinical dermatology",
+     "year": 2013,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    }
+   ],
+   "decades": {
+    "2000": 1,
+    "2005": 1,
+    "2010": 8,
+    "2015": 5,
+    "2020": 17,
+    "2025": 19
+   },
+   "concentration": {
+    "n_papers": 51,
+    "top_author": "Wang M",
+    "top_author_share": 0.137,
+    "distinct_last_authors": 46,
+    "share_independent_of_top_author": 0.863,
+    "n_groups": 104,
+    "read": "diffuse: top author on 14% of papers"
+   },
+   "trials": {
+    "registered": 7,
+    "completed": 6,
+    "with_posted_results": 2,
+    "total_enrollment_registered": 204,
+    "skin_registered": 4,
+    "examples": [
+     {
+      "nct": "NCT01381484",
+      "title": "Argireline in Treatment of Periorbital Wrinkles",
+      "status": "COMPLETED",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT02597777",
+      "title": "Topical Acetyl Hexapeptide-8 and the Cosmetic Appearance of Oily Skin",
+      "status": "COMPLETED",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT03878381",
+      "title": "Investigating the Wrinkle Reduction Potential of a Novel Compounded Skin Care Cream",
+      "status": "COMPLETED",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT07879833",
+      "title": "AI-Personalized Skincare Regimen for Facial Photoaging in Women",
+      "status": "COMPLETED",
+      "hasResults": false
+     }
+    ]
+   },
+   "safety": {
+    "drug_queried": "ACETYL HEXAPEPTIDE-8",
+    "faers_reports": 0,
+    "top_reactions": [],
+    "has_fda_label": true,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": null,
+    "tier": null,
+    "references": null
+   },
+   "hackathon": {
+    "statusHypothesis": null,
+    "notes": null,
+    "goldClaims": []
+   }
+  },
+  {
+   "id": "epitalon",
+   "claim": "Epitalon reverses skin ageing.",
+   "compoundQuery": "epitalon OR epithalon OR epithalamin",
+   "census": {
+    "total": 222,
+    "human": 79,
+    "animal_only": 137,
+    "rct": 6,
+    "trials": 9,
+    "reviews": 24,
+    "meta_analyses": 0
+   },
+   "claimCheck": {
+    "query": "(epitalon OR epithalon OR epithalamin) AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 5,
+    "human_rct": 0,
+    "human_trial": 0,
+    "human": 3,
+    "animal_only": 2,
+    "meta_analyses": 0,
+    "verdict": "human_uncontrolled"
+   },
+   "keyPapers": [
+    {
+     "pmid": "41490200",
+     "title": "Therapeutic Peptides in Orthopaedics: Applications, Challenges, and Future Directions.",
+     "journal": "Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+     "year": 2026,
+     "species": "human",
+     "design": "Review"
+    },
+    {
+     "pmid": "40493162",
+     "title": "The Antioxidant Tetrapeptide Epitalon Enhances Delayed Wound Healing in an in Vitro Model of Diabetic Retinopathy.",
+     "journal": "Stem cell reviews and reports",
+     "year": 2025,
+     "species": "human",
+     "design": "Journal Article"
+    },
+    {
+     "pmid": "303411",
+     "title": "[Improvement of the indicators of cellular immunity under the effect of polypeptide epiphyseal extract (epithalamine)].",
+     "journal": "Voprosy onkologii",
+     "year": 1977,
+     "species": "both",
+     "design": "Journal Article"
+    }
+   ],
+   "decades": {
+    "1975": 3,
+    "1980": 7,
+    "1985": 6,
+    "1990": 16,
+    "1995": 15,
+    "2000": 83,
+    "2005": 41,
+    "2010": 25,
+    "2015": 9,
+    "2020": 7,
+    "2025": 10
+   },
+   "concentration": {
+    "n_papers": 222,
+    "top_author": "Khavinson VKh",
+    "top_author_share": 0.441,
+    "distinct_last_authors": 128,
+    "share_independent_of_top_author": 0.559,
+    "n_groups": 99,
+    "read": "moderately concentrated: top author on 44% of papers"
+   },
+   "trials": {
+    "registered": 1,
+    "completed": 0,
+    "with_posted_results": 0,
+    "total_enrollment_registered": 48,
+    "skin_registered": 0,
+    "examples": []
+   },
+   "safety": {
+    "drug_queried": "EPITALON",
+    "faers_reports": 0,
+    "top_reactions": [],
+    "has_fda_label": false,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": 1,
+    "tier": "F",
+    "references": 7
+   },
+   "hackathon": {
+    "statusHypothesis": "gray_market",
+    "notes": "Khavinson bioregulator literature; near-total single-group concentration",
+    "goldClaims": [
+     {
+      "claim": "Epitalon lengthens telomeres and extends human lifespan.",
+      "verdict": "no_evidence_found",
+      "rationale": "Expect near-total single-group concentration and no independent human outcome data. Confirm by searching, including Russian-language sources."
+     }
+    ]
+   }
+  },
+  {
+   "id": "collagen-lmw",
+   "claim": "Low-molecular-weight collagen peptides improve skin hydration and elasticity.",
+   "compoundQuery": "\"low molecular weight collagen\"[tiab] OR \"collagen tripeptide\"[tiab] OR \"collagen dipeptide\"[tiab]",
+   "census": {
+    "total": 100,
+    "human": 42,
+    "animal_only": 39,
+    "rct": 11,
+    "trials": 12,
+    "reviews": 6,
+    "meta_analyses": 2
+   },
+   "claimCheck": {
+    "query": "(\"low molecular weight collagen\"[tiab] OR \"collagen tripeptide\"[tiab] OR \"collagen dipeptide\"[tiab]) AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 49,
+    "human_rct": 10,
+    "human_trial": 10,
+    "human": 27,
+    "animal_only": 13,
+    "meta_analyses": 1,
+    "verdict": "rct_supported"
+   },
+   "keyPapers": [
+    {
+     "pmid": "41918155",
+     "title": "Liposomal Delivery Enhances the Effects of a Collagen Tripeptide-Containing Formulation on Dermal Structure and Optical Skin Parameters: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2026,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "41788055",
+     "title": "Low-Molecular-Weight Collagen Peptide Supplementation Improves Cellulite Severity, Skin Elasticity, and Hair Shaft Diameter: A Clinical Study with Pharmacokinetic Evaluation.",
+     "journal": "Journal of medicinal food",
+     "year": 2026,
+     "species": "both",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "40935395",
+     "title": "Skin Anti-Aging and Moisturizing Effects of Low-Molecular-Weight Collagen Peptide Supplementation in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "journal": "Journal of microbiology and biotechnology",
+     "year": 2025,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "37822045",
+     "title": "Low-molecular-weight collagen peptides supplement promotes a healthy skin: A randomized, double-blinded, placebo-controlled study.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2024,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "36516059",
+     "title": "Oral Supplementation of Low-Molecular-Weight Collagen Peptides Reduces Skin Wrinkles and Improves Biophysical Properties of Skin: A Randomized, Double-Blinded, Placebo-Controlled Study.",
+     "journal": "Journal of medicinal food",
+     "year": 2022,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "29949889",
+     "title": "Oral Intake of Low-Molecular-Weight Collagen Peptide Improves Hydration, Elasticity, and Wrinkling in Human Skin: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "journal": "Nutrients",
+     "year": 2018,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "29017796",
+     "title": "Anti-inflammatory effect of collagen tripeptide in atopic dermatitis.",
+     "journal": "Journal of dermatological science",
+     "year": 2017,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "25283252",
+     "title": "Effect of high advanced-collagen tripeptide on wound healing and skin recovery after fractional photothermolysis treatment.",
+     "journal": "Clinical and experimental dermatology",
+     "year": 2014,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "24131075",
+     "title": "Effects of collagen tripeptide supplement on skin properties: a prospective, randomized, controlled study.",
+     "journal": "Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology",
+     "year": 2014,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "19496838",
+     "title": "Effects of topical gluco-oligosaccharide and collagen tripeptide F in the treatment of sensitive atopic skin.",
+     "journal": "International journal of cosmetic science",
+     "year": 2009,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    }
+   ],
+   "decades": {
+    "1965": 1,
+    "1980": 9,
+    "1985": 4,
+    "1995": 2,
+    "2000": 1,
+    "2005": 3,
+    "2010": 9,
+    "2015": 16,
+    "2020": 27,
+    "2025": 28
+   },
+   "concentration": {
+    "n_papers": 100,
+    "top_author": "Kim DU",
+    "top_author_share": 0.1,
+    "distinct_last_authors": 85,
+    "share_independent_of_top_author": 0.9,
+    "n_groups": 185,
+    "read": "diffuse: top author on 10% of papers"
+   },
+   "trials": {
+    "error": "400 from https://clinicaltrials.gov/api/v2/studies: Error parsing query in Other terms: no viable alternative at input 'molecular weight collagen['\nmismatched input '[' expecting {<EOF>, '(', ',', 'NOT', 'AND', 'OR', 'SEARCH', 'AREA', 'RANGE', 'DISTANCE', Coverage, Expansion, 'TILT', 'ALL', 'MISSING', 'MIN', 'MAX', EscapedKeyword, BooleanLiteral, Dec"
+   },
+   "safety": {
+    "drug_queried": "COLLAGEN",
+    "faers_reports": 3916,
+    "top_reactions": [
+     {
+      "term": "FATIGUE",
+      "count": 471
+     },
+     {
+      "term": "HEADACHE",
+      "count": 353
+     },
+     {
+      "term": "NAUSEA",
+      "count": 326
+     },
+     {
+      "term": "ARTHRALGIA",
+      "count": 325
+     },
+     {
+      "term": "PAIN",
+      "count": 323
+     },
+     {
+      "term": "DIZZINESS",
+      "count": 285
+     }
+    ],
+    "has_fda_label": true,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": null,
+    "tier": null,
+    "references": null
+   },
+   "hackathon": {
+    "statusHypothesis": null,
+    "notes": null,
+    "goldClaims": []
+   }
+  },
+  {
+   "id": "matrixyl-3000",
+   "claim": "Matrixyl 3000 reduces wrinkles and improves firmness.",
+   "compoundQuery": "\"palmitoyl tripeptide-1\" OR \"palmitoyl tetrapeptide-7\" OR \"Matrixyl 3000\" OR \"palmitoyl oligopeptide\"",
+   "census": {
+    "total": 312,
+    "human": 119,
+    "animal_only": 125,
+    "rct": 3,
+    "trials": 4,
+    "reviews": 6,
+    "meta_analyses": 0
+   },
+   "claimCheck": {
+    "query": "(\"palmitoyl tripeptide-1\" OR \"palmitoyl tetrapeptide-7\" OR \"Matrixyl 3000\" OR \"palmitoyl oligopeptide\") AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 26,
+    "human_rct": 3,
+    "human_trial": 4,
+    "human": 21,
+    "animal_only": 0,
+    "meta_analyses": 0,
+    "verdict": "rct_supported"
+   },
+   "keyPapers": [
+    {
+     "pmid": "38932444",
+     "title": "Comprehensive evaluation of the efficacy and safety of a new multi-component anti-aging topical eye cream.",
+     "journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)",
+     "year": 2024,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "30427231",
+     "title": "The effect of autophagy-enhancing peptide in moisturizer on atopic dermatitis: a randomized controlled trial.",
+     "journal": "The Journal of dermatological treatment",
+     "year": 2019,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "19735523",
+     "title": "Efficacy of anti-aging products for periorbital wrinkles as measured by 3-D imaging.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2009,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    }
+   ],
+   "decades": {
+    "1985": 24,
+    "1990": 24,
+    "1995": 38,
+    "2000": 47,
+    "2005": 46,
+    "2010": 38,
+    "2015": 40,
+    "2020": 25,
+    "2025": 18
+   },
+   "concentration": {
+    "n_papers": 300,
+    "top_author": "Bessler WG",
+    "top_author_share": 0.05,
+    "distinct_last_authors": 263,
+    "share_independent_of_top_author": 0.95,
+    "n_groups": 376,
+    "read": "diffuse: top author on 5% of papers"
+   },
+   "trials": {
+    "registered": 2,
+    "completed": 2,
+    "with_posted_results": 0,
+    "total_enrollment_registered": 70,
+    "skin_registered": 2,
+    "examples": [
+     {
+      "nct": "NCT05932732",
+      "title": "Trial Assessing the Impact on Facial Skin Quality, Hydration, and Skin Barrier of Three (3) Hydrafacial Treatments in Adults of All Skin Types.",
+      "status": "COMPLETED",
+      "hasResults": false
+     },
+     {
+      "nct": "NCT07879833",
+      "title": "AI-Personalized Skincare Regimen for Facial Photoaging in Women",
+      "status": "COMPLETED",
+      "hasResults": false
+     }
+    ]
+   },
+   "safety": {
+    "drug_queried": "PALMITOYL TRIPEPTIDE-1",
+    "faers_reports": 0,
+    "top_reactions": [],
+    "has_fda_label": true,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": null,
+    "tier": null,
+    "references": null
+   },
+   "hackathon": {
+    "statusHypothesis": null,
+    "notes": null,
+    "goldClaims": []
+   }
+  },
+  {
+   "id": "collagen-cream",
+   "claim": "Topical collagen cream rebuilds skin collagen.",
+   "compoundQuery": "\"topical collagen\"[tiab] OR \"collagen cream\"[tiab] OR \"collagen creams\"[tiab] OR \"collagen serum\"[tiab] OR \"collagen-containing cream\"[tiab]",
+   "census": {
+    "total": 93,
+    "human": 56,
+    "animal_only": 23,
+    "rct": 12,
+    "trials": 19,
+    "reviews": 4,
+    "meta_analyses": 0
+   },
+   "claimCheck": {
+    "query": "(\"topical collagen\"[tiab] OR \"collagen cream\"[tiab] OR \"collagen creams\"[tiab] OR \"collagen serum\"[tiab] OR \"collagen-containing cream\"[tiab]) AND ((skin OR wrinkle* OR \"skin aging\" OR photoaging OR elasticity OR dermis OR \"skin hydration\" OR \"wound healing\"))",
+    "total": 24,
+    "human_rct": 2,
+    "human_trial": 4,
+    "human": 10,
+    "animal_only": 7,
+    "meta_analyses": 0,
+    "verdict": "rct_supported"
+   },
+   "keyPapers": [
+    {
+     "pmid": "42454417",
+     "title": "Efficacy of recombinant human collagen serum for improving skin dryness and roughness in striae gravidarum: a clinical study.",
+     "journal": "African journal of reproductive health",
+     "year": 2026,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    },
+    {
+     "pmid": "42087486",
+     "title": "Effectiveness and Safety of Recombinant Type III Humanized Collagen Solution Injection Combined With Collagen-III Multi-Peptide Serum in Improving Signs of Photoaging: A Prospective, Split-Face Controlled Clinical Trial.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2026,
+     "species": "human",
+     "design": "Randomized Controlled Trial"
+    }
+   ],
+   "decades": {
+    "1955": 3,
+    "1960": 2,
+    "1965": 1,
+    "1975": 2,
+    "1980": 2,
+    "1985": 12,
+    "1990": 2,
+    "1995": 6,
+    "2000": 4,
+    "2005": 17,
+    "2010": 14,
+    "2015": 11,
+    "2020": 11,
+    "2025": 6
+   },
+   "concentration": {
+    "n_papers": 93,
+    "top_author": "WATSON RF",
+    "top_author_share": 0.054,
+    "distinct_last_authors": 84,
+    "share_independent_of_top_author": 0.946,
+    "n_groups": 122,
+    "read": "diffuse: top author on 5% of papers"
+   },
+   "trials": {
+    "error": "400 from https://clinicaltrials.gov/api/v2/studies: Error parsing query in Other terms: no viable alternative at input 'collagen['\nmismatched input '[' expecting {<EOF>, '(', ',', 'NOT', 'AND', 'OR', 'SEARCH', 'AREA', 'RANGE', 'DISTANCE', Coverage, Expansion, 'TILT', 'ALL', 'MISSING', 'MIN', 'MAX', EscapedKeyword, BooleanLiteral, DecimalLiteral, Date"
+   },
+   "safety": {
+    "drug_queried": "COLLAGEN",
+    "faers_reports": 3916,
+    "top_reactions": [
+     {
+      "term": "FATIGUE",
+      "count": 471
+     },
+     {
+      "term": "HEADACHE",
+      "count": 353
+     },
+     {
+      "term": "NAUSEA",
+      "count": 326
+     },
+     {
+      "term": "ARTHRALGIA",
+      "count": 325
+     },
+     {
+      "term": "PAIN",
+      "count": 323
+     },
+     {
+      "term": "DIZZINESS",
+      "count": 285
+     }
+    ],
+    "has_fda_label": true,
+    "interpretation_notes": [
+     "FAERS counts are reports, not confirmed causal events.",
+     "Counts are not rates: the exposed population is unknown.",
+     "Few or zero reports for an unapproved compound reflects a missing reporting pathway, not demonstrated safety."
+    ]
+   },
+   "community": {
+    "humanResearchScore": null,
+    "tier": null,
+    "references": null
+   },
+   "hackathon": {
+    "statusHypothesis": null,
+    "notes": null,
+    "goldClaims": []
+   }
+  }
+ ]
+}

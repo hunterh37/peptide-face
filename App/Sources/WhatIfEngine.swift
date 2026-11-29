@@ -25,7 +25,8 @@ struct TimelineFrame: Identifiable {
 enum WhatIfEngine {
     /// Evidence-calibrated frames at 2 weeks, 1 month, 3 months, 6 months.
     static func timeline(photo: UIImage, profile: EffectProfile, gain: Double = 1) -> (original: UIImage, frames: [TimelineFrame], faceFound: Bool) {
-        let base = normalized(photo)
+        FaceCore.solveIterations = 4   // device budget: 4 solve steps per frame keeps a timeline under ~10 s
+        let base = normalized(photo, maxSide: 1000)
         guard let cg = base.cgImage else { return (photo, [], false) }
         let geo = FaceCore.geometry(for: cg)
         let frames = Timepoint.standard.map { t in

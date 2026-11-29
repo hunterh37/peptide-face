@@ -35,6 +35,7 @@ struct PeptidesView: View {
                                 if let route = peptide.route {
                                     Text(route).font(.caption).foregroundStyle(.secondary)
                                 }
+                                EvidenceChip(peptideID: peptide.id)
                             }
                             Spacer()
                             Text(sort == .popularity ? "\(peptide.popularity)"
@@ -57,8 +58,24 @@ struct PeptideDetailView: View {
     var body: some View {
         List {
             Section("Summary") { Text(peptide.summary) }
+            if let e = EvidenceBundle.forPeptide(peptide.id) {
+                Section("Measured evidence") {
+                    NavigationLink { EvidenceDossierView(peptide: peptide, evidence: e) } label: {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(e.claim).font(.subheadline)
+                            HStack {
+                                VerdictBadge(verdict: e.verdict)
+                                Spacer()
+                                Text("Grade \(e.grade)/100").font(.caption.weight(.bold)).monospacedDigit()
+                            }
+                            Text("\(e.claimCheck.human_rct) human RCTs · \(e.census.total) PubMed papers · \(e.trials.registered ?? 0) registered trials")
+                                .font(.caption2).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
             if peptide.route != nil {
-                Section("Evidence") {
+                Section("Summary card") {
                     row("Route", peptide.route)
                     row("Goal", peptide.goal)
                     row("Evidence", peptide.evidenceLabel.map { l in peptide.evidenceScore.map { "\(l) (\($0)/5)" } ?? l })

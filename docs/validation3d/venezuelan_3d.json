@@ -1,0 +1,70 @@
+{
+  "age" : 30,
+  "bodyVertexCount" : 82966,
+  "camera" : {
+    "center" : [
+      0,
+      1.4550225734710693,
+      0.092274099588394165
+    ],
+    "dist" : 0.60000002384185791,
+    "fov" : 22
+  },
+  "expected" : {
+    "eyes" : [
+      [
+        382.93548583984375,
+        375.75814819335938
+      ],
+      [
+        641.06451416015625,
+        375.75814819335938
+      ]
+    ],
+    "mouth" : [
+      512,
+      666.71575927734375
+    ]
+  },
+  "male" : false,
+  "name" : "venezuelan",
+  "peptides" : [
+    "ghk-cu",
+    "matrixyl",
+    "argireline",
+    "bpc-157"
+  ],
+  "shell" : {
+    "anchorError" : 0.00027634843718260527,
+    "triangleCount" : 28714,
+    "vertexCount" : 14801
+  },
+  "side" : 1024,
+  "tone" : 0.40913531184196472,
+  "weekFiles" : {
+    "argireline" : [
+      "venezuelan_argireline_3d_w2.png",
+      "venezuelan_argireline_3d_w4.png",
+      "venezuelan_argireline_3d_w13.png",
+      "venezuelan_argireline_3d_w26.png"
+    ],
+    "bpc-157" : [
+      "venezuelan_bpc-157_3d_w2.png",
+      "venezuelan_bpc-157_3d_w4.png",
+      "venezuelan_bpc-157_3d_w13.png",
+      "venezuelan_bpc-157_3d_w26.png"
+    ],
+    "ghk-cu" : [
+      "venezuelan_ghk-cu_3d_w2.png",
+      "venezuelan_ghk-cu_3d_w4.png",
+      "venezuelan_ghk-cu_3d_w13.png",
+      "venezuelan_ghk-cu_3d_w26.png"
+    ],
+    "matrixyl" : [
+      "venezuelan_matrixyl_3d_w2.png",
+      "venezuelan_matrixyl_3d_w4.png",
+      "venezuelan_matrixyl_3d_w13.png",
+      "venezuelan_matrixyl_3d_w26.png"
+    ]
+  }
+}

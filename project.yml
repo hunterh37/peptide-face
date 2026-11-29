@@ -2,10 +2,12 @@ name: PeptideFace
 options:
   bundleIdPrefix: org.dicyaninlabs
   deploymentTarget:
-    iOS: "18.0"
+    iOS: "26.0"
 packages:
   PeptideEvidence:
     path: Evidence
+  HumanHD:
+    path: ../HumanHD
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -17,9 +19,12 @@ targets:
     platform: iOS
     sources:
       - App/Sources
+      - App/Face3D
       - App/Resources
     dependencies:
       - package: PeptideEvidence
+      - package: HumanHD
+        product: HumanHD
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.dicyaninlabs.peptideface
@@ -40,3 +45,24 @@ targets:
         NSHealthShareUsageDescription: "Optional. PeptideFace can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this iPhone and is never uploaded."
     entitlements:
       path: App/PeptideFace.entitlements
+  PeptideFaceVision:
+    type: application
+    platform: visionOS
+    deploymentTarget: "26.0"
+    sources:
+      - App/Face3D
+      - App/Vision
+      - App/Sources/FaceCore.swift
+      - App/Sources/Peptide.swift
+      - App/Resources/peptides.json
+    dependencies:
+      - package: HumanHD
+        product: HumanHD
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.dicyaninlabs.peptideface.vision
+        DEVELOPMENT_TEAM: NWR2UZ4V67
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: PeptideFace reads a face photo you choose to build a 3D preview.
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES

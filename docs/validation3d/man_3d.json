@@ -1,0 +1,70 @@
+{
+  "age" : 40,
+  "bodyVertexCount" : 86030,
+  "camera" : {
+    "center" : [
+      0,
+      1.5839000940322876,
+      0.10433307290077209
+    ],
+    "dist" : 0.60000002384185791,
+    "fov" : 22
+  },
+  "expected" : {
+    "eyes" : [
+      [
+        379.4188232421875,
+        375.75814819335938
+      ],
+      [
+        644.5811767578125,
+        375.75814819335938
+      ]
+    ],
+    "mouth" : [
+      512,
+      720.608642578125
+    ]
+  },
+  "male" : true,
+  "name" : "man",
+  "peptides" : [
+    "ghk-cu",
+    "matrixyl",
+    "argireline",
+    "bpc-157"
+  ],
+  "shell" : {
+    "anchorError" : 0.00025578390341252089,
+    "triangleCount" : 26589,
+    "vertexCount" : 13721
+  },
+  "side" : 1024,
+  "tone" : 0.019999999552965164,
+  "weekFiles" : {
+    "argireline" : [
+      "man_argireline_3d_w2.png",
+      "man_argireline_3d_w4.png",
+      "man_argireline_3d_w13.png",
+      "man_argireline_3d_w26.png"
+    ],
+    "bpc-157" : [
+      "man_bpc-157_3d_w2.png",
+      "man_bpc-157_3d_w4.png",
+      "man_bpc-157_3d_w13.png",
+      "man_bpc-157_3d_w26.png"
+    ],
+    "ghk-cu" : [
+      "man_ghk-cu_3d_w2.png",
+      "man_ghk-cu_3d_w4.png",
+      "man_ghk-cu_3d_w13.png",
+      "man_ghk-cu_3d_w26.png"
+    ],
+    "matrixyl" : [
+      "man_matrixyl_3d_w2.png",
+      "man_matrixyl_3d_w4.png",
+      "man_matrixyl_3d_w13.png",
+      "man_matrixyl_3d_w26.png"
+    ]
+  }
+}

@@ -14,6 +14,7 @@ struct RootView: View {
         TabView {
             LibraryView().tabItem { Label("Library", systemImage: "photo.on.rectangle") }
             PeptidesView().tabItem { Label("Peptides", systemImage: "list.number") }
+            EvidenceView().tabItem { Label("Evidence", systemImage: "checkmark.shield") }
             CheckInView().tabItem { Label("Check-in", systemImage: "checklist") }
         }
     }

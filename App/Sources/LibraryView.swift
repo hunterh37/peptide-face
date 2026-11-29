@@ -8,6 +8,9 @@ struct LibraryView: View {
     @State private var pickerItem: PhotosPickerItem?
     @State private var showCamera = false
     @State private var showCompare = false
+    @State private var make3D = false
+    @State private var model3D: CGImage?
+    @State private var show3D = false
 
     var body: some View {
         NavigationStack {
@@ -35,6 +38,7 @@ struct LibraryView: View {
                     if UIImagePickerController.isSourceTypeAvailable(.camera) {
                         Button("Camera", systemImage: "camera") { showCamera = true }
                     }
+                    Toggle("Generate 3D model", isOn: $make3D).labelsHidden()
                     PhotosPicker(selection: $pickerItem, matching: .images) {
                         Label("Add photo", systemImage: "photo.badge.plus")
                     }
@@ -43,7 +47,7 @@ struct LibraryView: View {
             .onChange(of: pickerItem) { _, item in
                 guard let item else { return }
                 Task {
-                    if let data = try? await item.loadTransferable(type: Data.self) { add(data) }
+                    if let data = try? await item.loadTransferable(type: Data.self) { add(data); if make3D, let cg = Face3DImage.cgImage(data) { model3D = cg; show3D = true } }
                     pickerItem = nil
                 }
             }
@@ -51,6 +55,9 @@ struct LibraryView: View {
                 CameraPicker { image in
                     if let data = image.jpegData(compressionQuality: 0.9) { add(data) }
                 }.ignoresSafeArea()
+            }
+            .sheet(isPresented: $show3D) {
+                if let model3D { Face3DView(initialImage: model3D, peptide: Peptide.all.first) }
             }
             .sheet(isPresented: $showCompare) { CompareView(photos: photos) }
         }

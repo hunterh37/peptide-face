@@ -1,0 +1,70 @@
+{
+  "age" : 30,
+  "bodyVertexCount" : 82934,
+  "camera" : {
+    "center" : [
+      0,
+      1.4550225734710693,
+      0.092274114489555359
+    ],
+    "dist" : 0.60000002384185791,
+    "fov" : 22
+  },
+  "expected" : {
+    "eyes" : [
+      [
+        382.93548583984375,
+        375.75814819335938
+      ],
+      [
+        641.06451416015625,
+        375.75814819335938
+      ]
+    ],
+    "mouth" : [
+      512,
+      666.71575927734375
+    ]
+  },
+  "male" : false,
+  "name" : "gambian",
+  "peptides" : [
+    "ghk-cu",
+    "matrixyl",
+    "argireline",
+    "bpc-157"
+  ],
+  "shell" : {
+    "anchorError" : 0.00012947511277161539,
+    "triangleCount" : 28446,
+    "vertexCount" : 14666
+  },
+  "side" : 1024,
+  "tone" : 0.83441805839538574,
+  "weekFiles" : {
+    "argireline" : [
+      "gambian_argireline_3d_w2.png",
+      "gambian_argireline_3d_w4.png",
+      "gambian_argireline_3d_w13.png",
+      "gambian_argireline_3d_w26.png"
+    ],
+    "bpc-157" : [
+      "gambian_bpc-157_3d_w2.png",
+      "gambian_bpc-157_3d_w4.png",
+      "gambian_bpc-157_3d_w13.png",
+      "gambian_bpc-157_3d_w26.png"
+    ],
+    "ghk-cu" : [
+      "gambian_ghk-cu_3d_w2.png",
+      "gambian_ghk-cu_3d_w4.png",
+      "gambian_ghk-cu_3d_w13.png",
+      "gambian_ghk-cu_3d_w26.png"
+    ],
+    "matrixyl" : [
+      "gambian_matrixyl_3d_w2.png",
+      "gambian_matrixyl_3d_w4.png",
+      "gambian_matrixyl_3d_w13.png",
+      "gambian_matrixyl_3d_w26.png"
+    ]
+  }
+}

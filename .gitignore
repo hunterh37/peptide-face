@@ -3,3 +3,9 @@ DerivedData/
 xcuserdata/
 build/
 .DS_Store
+tools/evidence/.venv/
+tools/evidence/cache/
+
+.build/
+**/.build/
+docs/validation3d/*.pdf
