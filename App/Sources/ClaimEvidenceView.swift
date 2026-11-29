@@ -1,9 +1,11 @@
 import SwiftUI
+import SwiftData
 import PeptideEvidence
 
 // Diagnostic screen for the evidence subsystem (Evidence/). It shows the three separate
 // results of PeptideEvidence for a peptide's checked claims. The product UI can restyle or
 // replace it using the same calls: ClaimComparisonEngine.compare(_:) and assessLiterature(claimId:).
+// Check-in photos are measured here, on the device (PhotoMeasurements below).
 
 enum EvidenceEngine {
     static let shared: Result<ClaimComparisonEngine, Error> = Result { try ClaimComparisonEngine.bundled() }
@@ -12,6 +14,7 @@ enum EvidenceEngine {
 struct ClaimEvidenceView: View {
     let peptide: Peptide
     @StateObject private var health = HealthStore()
+    @ObservedObject private var photoMeasurements = PhotoMeasurements.shared
     @State private var confirmDelete = false
 
     var body: some View {
@@ -51,13 +54,14 @@ struct ClaimEvidenceView: View {
                     Text("Invented data that shows how the numerical comparison works. It says nothing about any real compound.")
                 }
                 Section {
-                    Button("Delete imported Health data", role: .destructive) { confirmDelete = true }
-                        .disabled(health.isWorking)
+                    Button("Delete this app's copies of my data", role: .destructive) { confirmDelete = true }
+                        .disabled(health.isWorking || photoMeasurements.isMeasuring)
                     if let s = health.summary { Text(s).font(.footnote).foregroundStyle(.secondary) }
+                    if let s = photoMeasurements.message { Text(s).font(.footnote).foregroundStyle(.secondary) }
                 } header: {
                     Text("Your data on this device")
                 } footer: {
-                    Text("Health samples imported by this app are kept in a protected file on this iPhone and never sent anywhere. Deleting them does not remove anything from Apple Health.")
+                    Text("Health samples imported by this app and the measurements of your check-in photos are kept in protected files on this iPhone and never sent anywhere. Deleting them does not change your photos or Apple Health.")
                 }
                 Section {
                     Text(engine.bundle.notice).font(.footnote).foregroundStyle(.secondary)
@@ -68,11 +72,14 @@ struct ClaimEvidenceView: View {
         }
         .navigationTitle("Evidence check")
         .navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog("Delete the Health data this app imported?", isPresented: $confirmDelete,
+        .confirmationDialog("Delete this app's copies of your data?", isPresented: $confirmDelete,
                             titleVisibility: .visible) {
-            Button("Delete imported data", role: .destructive) { health.deleteImportedData() }
+            Button("Delete", role: .destructive) {
+                health.deleteImportedData()
+                photoMeasurements.deleteAll()
+            }
         } message: {
-            Text("Only this app's copy is deleted. Nothing is removed from Apple Health.")
+            Text("Deletes imported Health data and photo measurements stored by PeptideFace on this iPhone. Your photos and Apple Health are not changed.")
         }
     }
 }
@@ -85,6 +92,8 @@ struct ClaimDetailView: View {
     /// it is not assumed to equal the claim's compound.
     let exposureCompound: CompoundIdentity?
     @ObservedObject var health: HealthStore
+    @ObservedObject private var photoMeasurements = PhotoMeasurements.shared
+    @Environment(\.modelContext) private var modelContext
 
     @State private var report: ClaimComparisonReport?
     @State private var generation = 0
@@ -95,10 +104,18 @@ struct ClaimDetailView: View {
     @State private var endDate = Date()
     @State private var message: String?
 
-    /// Ask for start dates or Health access only when Health data can measure this claim.
-    private var healthCanMeasure: Bool {
-        report?.measurement.metrics.contains { $0.role == .direct || $0.role == .proxy } ?? false
+    /// True when a metric selected by `include` has a direct or proxy role for this claim's
+    /// outcome (context-only metrics never measure it).
+    private func hasMeasuringRole(_ include: (MetricID) -> Bool) -> Bool {
+        report?.measurement.metrics.contains { include($0.metric) && ($0.role == .direct || $0.role == .proxy) } ?? false
     }
+
+    /// Ask for a start date only when some data (Health or photos) can measure this claim.
+    private var canMeasure: Bool { hasMeasuringRole { _ in true } }
+    /// Ask for Health access only when an Apple Health type can measure it.
+    private var healthCanMeasure: Bool { hasMeasuringRole { MetricID.healthKitMetrics.contains($0) } }
+    /// Offer photo measurement only when a photo metric can measure it.
+    private var photosCanMeasure: Bool { hasMeasuringRole { $0.isFromPhotos } }
 
     var body: some View {
         List {
@@ -117,12 +134,13 @@ struct ClaimDetailView: View {
                 ProgressView()
             }
             if !claim.isSynthetic, peptideId != nil, report != nil {
-                if healthCanMeasure {
+                if canMeasure {
                     exposureSection
-                    healthSection
+                    if healthCanMeasure { healthSection }
+                    if photosCanMeasure { photoSection }
                 } else {
                     Section {
-                        Text("Apple Health data cannot measure this claim's outcome, so this screen does not ask for your start date or for Health access.")
+                        Text("Neither Apple Health data nor check-in photos can measure this claim's outcome, so this screen does not ask for your start date, Health access or photos.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
@@ -140,6 +158,7 @@ struct ClaimDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task {
             loadExposure()
+            if !claim.isSynthetic { photoMeasurements.load(existingPhotoIds: libraryPhotoIds()) }
             await recompute()
         }
     }
@@ -227,11 +246,17 @@ struct ClaimDetailView: View {
         } header: {
             Text("Your use")
         } footer: {
-            Text("Stored only on this device. Route and formulation come from the app's catalogue (\((exposureCompound ?? claim.compound).route.label)). After changing dates, refresh from Apple Health to include the matching days.")
+            Text(exposureFooter)
         }
         .onChange(of: startDate) { _, newStart in
             if endDate < newStart { endDate = newStart }
         }
+    }
+
+    private var exposureFooter: String {
+        let route = (exposureCompound ?? claim.compound).route.label
+        let refresh = healthCanMeasure ? " After changing dates, refresh from Apple Health to include the matching days." : ""
+        return "Stored only on this device. Route and formulation come from the app's catalogue (\(route)).\(refresh)"
     }
 
     private var healthSection: some View {
@@ -252,6 +277,40 @@ struct ClaimDetailView: View {
         }
     }
 
+    private var photoSection: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("How to take a check-in photo").font(.subheadline)
+                Text("Front camera at arm's length, held at eye height. Same place and soft, even light, for example facing a window. No flash. Neutral face with your mouth closed, glasses off and hair away from your face. Use the same setup every time.")
+                    .font(.footnote)
+            }
+            Button(photoMeasurements.isMeasuring ? "Measuring…" : "Measure my check-in photos") {
+                Task { await measurePhotos() }
+            }
+            .disabled(photoMeasurements.isMeasuring)
+            if let progress = photoMeasurements.progress {
+                Text(progress).font(.footnote).foregroundStyle(.secondary)
+            }
+            if let status = photoMeasurements.message {
+                Text(status).font(.footnote).foregroundStyle(.secondary)
+            }
+            if !photoMeasurements.records.isEmpty {
+                Text("\(photoMeasurements.usableCount) of \(photoMeasurements.records.count) photos usable; the comparison needs at least \(AnalysisPolicy.default.minPhotoDays) days with a usable photo in each period.")
+                    .font(.footnote)
+                ForEach(photoMeasurements.records) { PhotoMeasurementRow(record: $0) }
+            }
+        } header: {
+            Text("Your check-in photos")
+        } footer: {
+            Text(photoFooter)
+        }
+    }
+
+    private var photoFooter: String {
+        let health = healthCanMeasure ? "" : " Apple Health data cannot measure this outcome, so this screen does not ask for Health access."
+        return "Photos in the Library tab are measured on this iPhone; photos and measurements are never sent anywhere. Only photos from the camera you used on the most days are compared.\(health)"
+    }
+
     // MARK: Actions
 
     /// Builds the request and runs the comparison off the main thread. Only the newest
@@ -270,8 +329,11 @@ struct ClaimDetailView: View {
                 request = SyntheticDemo.request(scenario: .clearDecrease)
             } else {
                 let cache = (try? ObservationStore.appDefault().load()) ?? ObservationCache()
+                // Measurements of accepted check-in photos (none for rejected photos).
+                let photoObservations = (try? FacialMeasurementStore.appDefault().observations()) ?? []
                 request = ComparisonRequestBuilder.request(claimId: claimId, exposure: exposure, cache: cache,
-                                                           asOf: LocalDate(Date(), in: tz), timeZone: tz)
+                                                           asOf: LocalDate(Date(), in: tz), timeZone: tz,
+                                                           additional: photoObservations)
             }
             return engine.compare(request)
         }.value
@@ -281,6 +343,17 @@ struct ClaimDetailView: View {
     private func refreshHealth() async {
         await health.connect()
         await recompute()
+    }
+
+    private func measurePhotos() async {
+        await photoMeasurements.measure(in: modelContext)
+        await recompute()
+    }
+
+    /// Ids of the photos in the check-in library, or nil when they cannot be read.
+    private func libraryPhotoIds() -> Set<String>? {
+        guard let photos = try? modelContext.fetch(FetchDescriptor<CheckInPhoto>()) else { return nil }
+        return Set(photos.map { $0.id.uuidString })
     }
 
     private func loadExposure() {
@@ -330,13 +403,168 @@ struct ClaimDetailView: View {
         case .measurableDirect: return "Measurable with your data"
         case .measurableByProxyOnly: return "Only an indirect proxy is available"
         case .noAccessibleData: return "No accessible data"
-        case .notMeasurable: return "Cannot be measured with Apple Health data"
+        case .notMeasurable: return "Cannot be measured with Apple Health data or photos"
         case .endpointNotSpecified: return "The claim names no measurable outcome"
         case .endpointUnknown: return "Unknown outcome"
         }
     }
 
     private func format(_ x: Double) -> String { String(format: "%.1f", x) }
+}
+
+/// One measured check-in photo: when it was taken, then its wrinkle index or why it is not used.
+struct PhotoMeasurementRow: View {
+    let record: FacialMeasurementRecord
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(captureText).font(.subheadline)
+            if record.accepted, let metrics = record.metrics {
+                Text("Measured · wrinkle index \(String(format: "%.2f", metrics.wrinkleIndex))").font(.footnote)
+            } else {
+                Text("Not used: \(reasons)").font(.footnote)
+                if let first = record.issues.first {
+                    Text(first.code.guidance).font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+            Text(record.camera.description).font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var captureText: String {
+        let date = record.capture.date.formatted(date: .abbreviated, time: .shortened)
+        return record.capture.source == .appRecordDate ? "\(date) (time added to the app)" : date
+    }
+
+    private var reasons: String {
+        record.issues.isEmpty ? "it could not be measured" : record.issues.map(\.code.title).joined(separator: "; ")
+    }
+}
+
+/// Measures check-in photos on this iPhone, one at a time and off the main thread, and keeps
+/// the results for the Evidence screens. One shared instance, so a run keeps going (and cannot
+/// start twice) when the person leaves the screen, and deleting the data stops a running pass
+/// from writing anything afterwards. Measurements stay on the device and are never logged.
+@MainActor
+final class PhotoMeasurements: ObservableObject {
+    static let shared = PhotoMeasurements()
+
+    /// Newest capture first.
+    @Published private(set) var records: [FacialMeasurementRecord] = []
+    @Published private(set) var isMeasuring = false
+    /// "Measuring 3 of 12…" while a pass runs.
+    @Published private(set) var progress: String?
+    @Published private(set) var message: String?
+    /// Changed by `deleteAll()`; a pass that sees a new value stops without writing.
+    private var generation = 0
+
+    private init() {}
+
+    var usableCount: Int { records.filter(\.accepted).count }
+
+    /// Reloads the list. Given the library's photo ids, first drops the measurements of
+    /// photos that were deleted, so they no longer count in the comparison.
+    func load(existingPhotoIds: Set<String>?) {
+        do {
+            let store = try FacialMeasurementStore.appDefault()
+            if let ids = existingPhotoIds { try store.reconcile(existingPhotoIds: ids) }
+            records = try store.records().reversed()
+        } catch {
+            message = "Could not read the photo measurements: \(error.localizedDescription)"
+        }
+    }
+
+    /// Measures every library photo without a current measurement, newest first.
+    func measure(in context: ModelContext) async {
+        guard !isMeasuring else { return }
+        isMeasuring = true
+        message = nil
+        defer {
+            isMeasuring = false
+            progress = nil
+        }
+        let run = generation
+        let timeZone = TimeZone.current
+        let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+        do {
+            let store = try FacialMeasurementStore.appDefault()
+            // Ids only: holding the model objects would keep every image loaded for the whole pass.
+            let ids = try context.fetch(FetchDescriptor<CheckInPhoto>())
+                .sorted { $0.date > $1.date }
+                .map { $0.id.uuidString }
+            try store.reconcile(existingPhotoIds: Set(ids))
+            records = try store.records().reversed()
+            guard !ids.isEmpty else {
+                message = "No check-in photos yet. Add them in the Library tab."
+                return
+            }
+            let pending = try store.photosNeedingMeasurement(ids)
+            guard !pending.isEmpty else {
+                message = "All \(ids.count) photos are already measured."
+                return
+            }
+            let participantId = try store.participantId()
+            var measured = 0
+            for (index, photoId) in pending.enumerated() {
+                guard generation == run else { return }
+                progress = "Measuring \(index + 1) of \(pending.count)…"
+                // Look the photo up again: it may have been deleted while the previous one was measured.
+                guard let photo = try Self.imageAndDate(of: photoId, in: context) else { continue }
+                let data = photo.data
+                let added = photo.date
+                let record = await Task.detached(priority: .userInitiated) {
+                    Self.measureOne(data, photoId: photoId, participantId: participantId, appRecordDate: added,
+                                    timeZone: timeZone, appVersion: appVersion)
+                }.value
+                // The data was deleted while this photo was measured: write nothing.
+                guard generation == run else { return }
+                try store.upsert([record])
+                records = try store.records().reversed()
+                measured += 1
+            }
+            message = "Measured \(measured) photo\(measured == 1 ? "" : "s") on this iPhone."
+        } catch {
+            message = "Could not measure the photos: \(error.localizedDescription)"
+        }
+    }
+
+    /// Deletes every photo measurement and the participant id. The photos themselves are kept.
+    func deleteAll() {
+        generation += 1
+        do {
+            try FacialMeasurementStore.appDefault().removeAll()
+            records = []
+            message = "Photo measurements deleted from this app. Your photos are unchanged."
+        } catch {
+            message = "Could not delete the photo measurements: \(error.localizedDescription)"
+        }
+    }
+
+    /// The stored image and record date of one library photo, or nil when it no longer exists.
+    private static func imageAndDate(of photoId: String, in context: ModelContext) throws -> (data: Data, date: Date)? {
+        guard let photo = try context.fetch(FetchDescriptor<CheckInPhoto>()).first(where: { $0.id.uuidString == photoId })
+        else { return nil }
+        return (photo.imageData, photo.date)
+    }
+
+    /// Runs off the main actor (about a second per photo). A photo that cannot be decoded or
+    /// analysed is stored as unreadable, so one bad file never stops the pass.
+    nonisolated private static func measureOne(_ data: Data, photoId: String, participantId: String,
+                                               appRecordDate: Date, timeZone: TimeZone,
+                                               appVersion: String?) -> FacialMeasurementRecord {
+        do {
+            let result = try ApplePhotoReader.analyze(data)
+            return FacialMeasurementRecord.make(photoId: photoId, participantId: participantId,
+                                                analysis: result.analysis, metadata: result.metadata,
+                                                appRecordDate: appRecordDate, timeZone: timeZone,
+                                                appVersion: appVersion)
+        } catch {
+            return FacialMeasurementRecord.unreadable(photoId: photoId, participantId: participantId,
+                                                      appRecordDate: appRecordDate, timeZone: timeZone,
+                                                      appVersion: appVersion)
+        }
+    }
 }
 
 struct StudyRow: View {
