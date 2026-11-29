@@ -1,0 +1,6 @@
+OpenRouter generation (Nano Banana Pro) was unavailable: OPENROUTER_API_KEY not set.
+Fallback used: Pexels stock photos (Pexels License, free to use, no attribution required).
+  woman: https://www.pexels.com/photo/3762776/
+  man:   https://www.pexels.com/photo/10194769/
+Crops and "after" variants (and week 4/8 blends): docs/make_images.py (OpenCV bilateral skin smoothing, detail blend, soft glow).
+Page 1-7 layout: docs/concept.html, printed with headless Chrome.
