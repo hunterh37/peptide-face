@@ -9,6 +9,8 @@ import PeptideEvidence
 //   swift run peptide-evidence track2               JSONL for the starter's Track 2 scorer
 //   swift run peptide-evidence validate-bundle [PATH]
 //   swift run peptide-evidence fixtures DIR         write synthetic request fixtures
+//   swift run peptide-evidence facial-synthetic [key=value ...]   measure a SYNTHETIC rendered face
+//   swift run peptide-evidence facial-metrics IMAGE.ppm ZONES.pfm W  critic.py metrics on given zones
 
 let usage = """
     usage: peptide-evidence <command> [args]
@@ -19,6 +21,13 @@ let usage = """
       validate-bundle [path]
       fixtures <dir>            write synthetic ComparisonRequest JSON files
       claims                    list claim ids
+      facial-synthetic [k=v ...] render and measure a SYNTHETIC face (depth, rough, blotch, roll, face,
+                                std, blur, bright, gradient, open, mouth, smile, seed, dark=1,
+                                hair=crease_safe|critic|none, out=FILE.ppm)
+      facial-metrics <image.ppm> <zones.pfm> <W> [critic|crease_safe|none]
+                                critic.py metrics with the given zones (r = wrinkle weight, g = skin)
+      facial-lab <image.ppm> <out.pfm>
+                                OpenCV-scale 8-bit Lab planes (parity checks)
     """
 
 func fail(_ message: String) -> Never {
@@ -128,6 +137,58 @@ func writeFixtures(_ dir: String) {
     }
 }
 
+func runFacialSynthetic(_ pairs: [String]) {
+    var o = SyntheticFaceOptions()
+    var standard = FacialAnalyzer.standardFaceWidth
+    var hair = HairMaskMode.creaseSafe
+    var out: String?
+    for pair in pairs {
+        let kv = pair.split(separator: "=", maxSplits: 1).map(String.init)
+        guard kv.count == 2 else { fail("expected key=value, got \(pair)") }
+        let v = Double(kv[1])
+        switch kv[0] {
+        case "depth": o.creaseDepth = v ?? o.creaseDepth
+        case "rough": o.roughness = v ?? o.roughness
+        case "blotch": o.blotchiness = v ?? o.blotchiness
+        case "roll": o.rollDegrees = v ?? 0
+        case "face":
+            o.faceWidth = v ?? o.faceWidth
+            o.imageWidth = Int(o.faceWidth * 1.9); o.imageHeight = Int(o.faceWidth * 2.35)
+        case "std": standard = v ?? standard
+        case "blur": o.blurSigma = v ?? 0
+        case "bright": o.brightness = v ?? 1
+        case "gradient": o.lightingGradient = v ?? 0
+        case "open": o.eyeOpenness = v ?? o.eyeOpenness
+        case "mouth": o.mouthOpenness = v ?? 0
+        case "smile": o.smile = v ?? 0
+        case "seed": o.seed = UInt32(v ?? 1)
+        case "dark": if v == 1 { o.skin = (110, 72, 52) }
+        case "out": out = kv[1]
+        case "hair": hair = HairMaskMode(rawValue: kv[1]) ?? hair
+        default: fail("unknown key \(kv[0])")
+        }
+    }
+    let (image, face) = SyntheticFace.render(o)
+    if let out { try! Netpbm.ppmData(image).write(to: URL(fileURLWithPath: out)) }
+    let t0 = Date()
+    let a = FacialAnalyzer.analyze(image: image, faces: [face], options: FacialAnalysisOptions(faceWidth: standard, hairMask: hair))
+    let elapsed = Date().timeIntervalSince(t0)
+    struct Output: Encodable {
+        let synthetic = true
+        let accepted: Bool
+        let issues: [FacialQualityIssue]
+        let metrics: FacialMetricValues?
+        let quality: FacialQualityValues
+        let seconds: Double
+    }
+    printJSON(Output(accepted: a.accepted, issues: a.issues, metrics: a.metrics, quality: a.quality,
+                     seconds: (elapsed * 1000).rounded() / 1000))
+}
+
+func readFile(_ path: String) -> Data {
+    do { return try Data(contentsOf: URL(fileURLWithPath: path)) } catch { fail("cannot read \(path): \(error)") }
+}
+
 var args = Array(CommandLine.arguments.dropFirst())
 let json = args.contains("--json")
 args.removeAll { $0 == "--json" }
@@ -160,6 +221,26 @@ case "validate-bundle":
 case "fixtures":
     guard args.count >= 2 else { fail(usage) }
     writeFixtures(args[1])
+case "facial-synthetic":
+    runFacialSynthetic(Array(args.dropFirst()))
+case "facial-metrics":
+    guard args.count >= 4, let w = Double(args[3]) else { fail(usage) }
+    do {
+        let image = try Netpbm.readPPM(readFile(args[1]))
+        let zones = try Netpbm.readPFM(readFile(args[2]))
+        guard zones.count == 3, zones[0].width == image.width, zones[0].height == image.height else {
+            fail("zones must be a 3-channel PFM the size of the image")
+        }
+        let mode = args.count >= 5 ? (HairMaskMode(rawValue: args[4]) ?? .critic) : .critic
+        printJSON(FacialAnalyzer.criticMetrics(image: image, wrinkleWeight: zones[0], skin: zones[1], faceWidth: w,
+                                               hairMask: mode))
+    } catch { fail("\(error)") }
+case "facial-lab":
+    guard args.count >= 3 else { fail(usage) }
+    do {
+        let lab = ImageFilters.lab8(try Netpbm.readPPM(readFile(args[1])))
+        try Netpbm.pfmData([lab.L, lab.a, lab.b]).write(to: URL(fileURLWithPath: args[2]))
+    } catch { fail("\(error)") }
 default:
     fail(usage)
 }
