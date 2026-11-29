@@ -154,7 +154,6 @@ enum FaceCore {
 
         let n = outline.count
         let jowls = (outline[max(0, n / 4)], outline[min(n - 1, 3 * n / 4)])
-        if ProcessInfo.processInfo.environment["FACELAB_STAGE"] == "gate" { _ = skinShape }
         return FaceGeometry(width: W, mask: skinM, shape: skinShape, zones: zones, jowls: jowls)
     }
 
@@ -223,19 +222,23 @@ enum FaceCore {
         float den = dot(b3.rgb, W) + 0.03;                       // thresholds relative to local brightness
         float rf = fineL / den, rm = midL / den, rd = deepL / den;
         float hair = smoothstep(0.45, 0.8, abs(rf)) * step(1.5 * abs(rm), abs(rf)); // thin strands, not creases
+        float mx = max(img.r, max(img.g, img.b)), mn = min(img.r, min(img.g, img.b));
+        float sat = (mx - mn) / (mx + 0.001);
+        float ssk = (max(b2.r, max(b2.g, b2.b)) - min(b2.r, min(b2.g, b2.b))) / (max(b2.r, max(b2.g, b2.b)) + 0.001);
+        hair = max(hair, (1.0 - smoothstep(0.35, 0.7, sat / (ssk + 0.01))) * step(0.02, rf + rm)); // gray strands over skin
         float edge = 1.0 - smoothstep(0.7, 1.3, abs(rd));       // skin/hair/scarf boundaries stay
         float kMid = max(k, ke) * (1.0 - hair) * edge;
         float kd = clamp(wr * max(wz - 0.5, 0.0) / 0.5, 0.0, 0.95) * (1.0 - hair) * edge;
-        float crease = cw.r;                                      // spatially smoothed weights (no mottling)
-        float ridge  = cw.g;
+        float crease = min(1.0, cw.r * 1.8);                      // spatially smoothed weights (no mottling)
+        float ridge  = min(1.0, cw.g * 1.8);
         vec3 midA  = mid  * (1.0 - kMid * crease - 0.8 * kMid * ridge);
-        vec3 deepA = deep * (deepL < 0.0 ? (1.0 - 0.9 * kd * cw.b) : (1.0 - 0.15 * kd));
+        vec3 deepA = deep * (deepL < 0.0 ? (1.0 - 0.9 * kd * min(1.0, cw.b * 1.6)) : (1.0 - 0.15 * kd));
         float fl = smoothstep(0.03, 0.12, -rf) * (1.0 - hair);
         vec3 fineA = fine * (1.0 - max(0.55 * k, kt) * fl - 0.15 * kt);
         vec3 base = b3.rgb;
         float Lb = dot(base, W);
         vec3 chroma = (base - Lb);
-        float L = Lb + clamp(ue * eye, 0.0, 1.0) * max(-deepL, 0.0) * 0.9;
+        float L = Lb + clamp(ue * eye, 0.0, 1.0) * max(-deepL, 0.0) * 1.6;
         vec3 o = vec3(L) + chroma + deepA + midA + fineA;
         float g = clamp(hy * sk, 0.0, 1.0);
         float hl = smoothstep(0.3, 0.85, dot(b2.rgb, W));
@@ -278,15 +281,46 @@ enum FaceCore {
 
     // Grain restore: puts back low-amplitude pore texture (not lines) so skin keeps photographic grain.
     private static let grainKernel: CIColorKernel? = CIColorKernel(source: """
-    kernel vec4 pfGrain(__sample o, __sample o1, __sample s, __sample b1, __sample m, __sample n, float amt, float synth) {
+    kernel vec4 pfGrain(__sample o, __sample o1, __sample s, __sample b1, __sample m, __sample n, __sample lm, float amt, float synth) {
         vec3 f = s.rgb - b1.rgb;
         float fl = dot(f, vec3(0.299, 0.587, 0.114)) / (dot(b1.rgb, vec3(0.299, 0.587, 0.114)) + 0.03);
         float keep = 1.0 - smoothstep(0.03, 0.07, abs(fl));
-        vec3 og = o.rgb - (o.rgb - s.rgb) * 0.0;
+        vec3 og = o.rgb;
         vec3 Wl = vec3(0.299, 0.587, 0.114);
         float lost = max(0.0, abs(dot(f, Wl)) - abs(dot(o.rgb - o1.rgb, Wl)));   // fine energy the passes removed
-        float pores = (n.r - n.g) * synth * lost * m.r;          // synthetic pore grain replaces it
+        float den = dot(b1.rgb, Wl) + 0.03;
+        float den = dot(b1.rgb, Wl) + 0.03;
+        float amp = min(sqrt(max(lm.r, 0.0)), 0.07 * den);       // capped: no speckles where hair or creases were removed
+        float pores = (n.r - n.g) * synth * amp * m.r;            // grain rms matched to the texture removed
         return vec4(og + f * amt * keep * m.r + vec3(pores), o.a);
+    }
+    """)
+
+    // Radiance and tone evenness, applied after the tone restore so it is not cancelled:
+    // highlight sheen scaled by hydration, blotch chroma pulled toward the regional skin chroma by evenness.
+    private static let glowKernel: CIColorKernel? = CIColorKernel(source: """
+    kernel vec4 pfGlow(__sample o, __sample b2, __sample b3, __sample m, float hy, float ev) {
+        vec3 Wl = vec3(0.299, 0.587, 0.114);
+        float sk = m.r;
+        float L = dot(o.rgb, Wl), L2 = dot(b2.rgb, Wl), L3 = dot(b3.rgb, Wl);
+        vec3 chroma = o.rgb - L;
+        vec3 c3 = b3.rgb - L3;
+        float ke = clamp(ev * sk, 0.0, 0.85);
+        chroma = mix(chroma, c3 * (L / max(L3, 0.002)), ke * 0.4);
+        float g = clamp(hy * sk, 0.0, 1.0);
+        float hl = smoothstep(0.85, 1.3, L2 / max(L3, 0.002));    // local highlights: cheekbones, nose bridge, forehead
+        float Ln = L * (1.0 + 0.12 * g * hl);
+        return vec4(vec3(Ln) + chroma * (Ln / max(L, 0.002)), o.a);
+    }
+    """)
+
+    // Local energy of fine texture removed by the passes: |fine_src|^2 - |fine_out|^2.
+    private static let lostKernel: CIColorKernel? = CIColorKernel(source: """
+    kernel vec4 pfLost(__sample s, __sample b1, __sample o, __sample o1) {
+        vec3 Wl = vec3(0.299, 0.587, 0.114);
+        float fs = dot(s.rgb - b1.rgb, Wl), fo = dot(o.rgb - o1.rgb, Wl);
+        float l = max(0.0, fs * fs - fo * fo);
+        return vec4(l, l, l, 1.0);
     }
     """)
 
@@ -305,36 +339,26 @@ enum FaceCore {
                        gainOverride: Double? = nil) -> CGImage {
         let input = CIImage(cgImage: cg)
         let extent = input.extent
-        // calibration: k = 3.0 makes the image-metric change equal the trial endpoint at gain 1
-        // (docs/validation/metrics.py, zero-dose control baseline, 5 subjects)
+        // k = 3.0 scales trial percents to kernel strengths; display gain is profile.gain (2.5), 1 = calibrated view
         let gain = (gainOverride ?? profile.gain) * 3.0
         let m = profile.measured(weeks: weeks)
-        let wr = m.wrinkle / 100 * gain * 1.25
+        let wr = m.wrinkle / 100 * gain * 0.95    // 6 mo collagen at gain 2.5 lands near 1.0, below the clamps
         let tx = m.texture / 100 * gain
         let hy = m.hydration / 100 * gain
         let ev = m.evenness / 100 * gain
         let el = m.elasticity / 100 * gain
         let W = geo?.width ?? extent.width * 0.6
 
-        var src = input
-        if let geo, el > 0, let lift = liftKernel, false {
-            let r = W * 0.22, amt = W * 0.06 * min(el, 1)
-            let (a, b) = geo.jowls
-            src = lift.apply(extent: extent, roiCallback: { _, rect in rect.insetBy(dx: -amt - 2, dy: -amt - 2) },
-                             image: input.clampedToExtent(),
-                             arguments: [CIVector(x: a.x, y: a.y + W * 0.05), CIVector(x: b.x, y: b.y + W * 0.05), r, amt]) ?? input
-        }
+        let src = input
 
         let zones = geo?.zones ?? CIImage(color: CIColor(red: 0.5, green: 1, blue: 0)).cropped(to: extent)
-        let c = src.clampedToExtent()
-        _ = c
         let mk = geo?.mask
         let b1 = maskedBlur(src, mask: mk, sigma: W * 0.0035, extent: extent)
         let b2 = maskedBlur(src, mask: mk, sigma: W * 0.016, extent: extent)
         let b3 = maskedBlur(src, mask: mk, sigma: W * 0.045, extent: extent)
         var out = enhanceKernel?.apply(extent: extent, arguments: [src, b1, b2, b3, zones, creaseWeights(b1, b2, b3, W: W, extent: extent), wr, tx, hy, ev, wr * 0.9]) ?? src
         // Second pass on fresh bands for strong settings: residual creases get the same treatment again.
-        let wr2 = max(0, wr - 0.5) * 0.8
+        let wr2 = max(0, wr - 0.55) * 1.6
         if wr2 > 0.01 {
             let c1 = maskedBlur(out, mask: mk, sigma: W * 0.0035, extent: extent)
             let c2 = maskedBlur(out, mask: mk, sigma: W * 0.016, extent: extent)
@@ -345,20 +369,18 @@ enum FaceCore {
         let sb = maskedBlur(src, mask: mk, sigma: W * 0.05, extent: extent)
         if let geo, let gk = grainKernel {
             let o1 = maskedBlur(out, mask: mk, sigma: W * 0.0035, extent: extent)
-            let lost = 1.0 - 0.0
-            _ = lost
             // add back the share of pore texture the passes removed
+            let lostMap = (lostKernel?.apply(extent: extent, arguments: [src, b1, out, o1]) ?? out)
+                .clampedToExtent().applyingGaussianBlur(sigma: Double(W * 0.012)).cropped(to: extent)
             // zero-mean pore noise: difference of two independent random channels, pore-sized blur
             let noise = CIFilter.randomGenerator().outputImage!.cropped(to: extent)
                 .clampedToExtent().applyingGaussianBlur(sigma: Double(max(0.6, W * 0.0012))).cropped(to: extent)
-            out = gk.apply(extent: extent, arguments: [out, o1, src, b1, geo.mask, noise, 0.5, 14.0]) ?? out
-            _ = o1
+            out = gk.apply(extent: extent, arguments: [out, o1, src, b1, geo.mask, noise, lostMap, 0.0, 7.0]) ?? out
         }
-        let stage = ProcessInfo.processInfo.environment["FACELAB_STAGE"]
-        if stage == "enh" { return context.createCGImage(out, from: extent) ?? cg }
-        if stage == "b3" { return context.createCGImage(b3, from: extent) ?? cg }
+        if let geo, let gl = glowKernel {
+            out = gl.apply(extent: extent, arguments: [out, b2, b3, geo.mask, hy, ev]) ?? out
+        }
         out = toneKernel?.apply(extent: extent, arguments: [out, ob, sb]) ?? out
-        if stage == "tone" { return context.createCGImage(out, from: extent) ?? cg }
 
         if let geo {
             let blend = CIFilter.blendWithMask()
@@ -384,7 +406,7 @@ enum FaceCore {
             wb.inputImage = warped
             wb.backgroundImage = out
             wb.maskImage = weight
-            out = ProcessInfo.processInfo.environment["FACELAB_STAGE"] == "rawwarp" ? warped : (wb.outputImage ?? warped)
+            out = wb.outputImage ?? warped
         }
         return context.createCGImage(out, from: extent) ?? cg
     }

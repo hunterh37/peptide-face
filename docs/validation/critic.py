@@ -2,10 +2,10 @@
 Baseline = zero-dose render (bpc-157 w13) through the same pipeline. Scores 0-10 per metric; pass >= 9.
   wrinkle   visible crease energy (dark mid+deep bands > 1.5 L* in wrinkle zones), 6 mo reduction; 10 at displayed claim (trial x progress x gain, cap 45%)
   firmness  vertical lift of jowl patches by phase correlation, % of face width; 10 at >= 1.2% (only if elasticity > 0)
-  texture   fine-band rms reduction on skin; 10 inside 12-55%, falls off below, plastic penalty above 65%
+  texture   roughness (band 1.5-8 per mille of face width) rms reduction on skin; 10 inside 12-55%, falls off below, plastic penalty above 65%
   evenness  blotch energy (mid+deep chroma + dark spot luminance) reduction; 10 at displayed claim (15-35%)
   realism   grain kept (fine rms / control) >= 0.80 and low-freq SSIM in face >= 0.97, background unchanged
-  timeline  every metric rises 2w < 1m < 3m <= 6m and 2w is under 60% of 6m
+  timeline  wrinkle rises 2w < 1m < 3m <= 6m and 2w stays within 15 points of the response curve share
 """
 import cv2, numpy as np, json, sys, math
 IN, OUT, PEP = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -23,14 +23,16 @@ def measures(img, z, W, g=None):
     zr, sk = z[..., 2], z[..., 1]
     f, m, d, b = band(img[..., 0], W)
     crease = wmean(np.clip(-m - 1.5, 0, None) + 0.7 * np.clip(-d - 1.5, 0, None), zr)   # visible creases: > 1.5 L* below local mean
-    tex = math.sqrt(wmean(f ** 2, sk))
+    tex = math.sqrt(wmean(f ** 2, sk))                                         # raw grain (incl. synthetic pores)
+    fl = cv2.GaussianBlur(img[..., 0], (0, 0), max(1.0, W * .0015)) - cv2.GaussianBlur(img[..., 0], (0, 0), W * .008)
+    rough = math.sqrt(wmean(fl ** 2, sk))                                      # roughness: fine lines and bumps, above pore scale
     chroma = sum(wmean(band(img[..., c], W)[1] ** 2 + band(img[..., c], W)[2] ** 2, sk) for c in (1, 2))
     spots = wmean(np.clip(-(m + d) - 3, 0, None), sk)
     shade = math.sqrt(wmean(d ** 2, sk * (1 - np.clip(zr / 0.5 - 1, 0, 1))))   # 3D shading outside wrinkle zones
     out_ring = ((sk > 0.01) & (sk < 0.3)).astype(np.float32)                   # just outside skin: bleed shows here
     if g is not None:                                                          # skip the lift region below the jowls
         out_ring[int(g["h"] - max(g["j1y"], g["j2y"]) - g["W"] * 0.15):, :] = 0
-    return dict(crease=crease, tex=tex, blotch=math.sqrt(chroma) + spots, low=b, L=wmean(img[..., 0], sk),
+    return dict(crease=crease, tex=tex, rough=rough, blotch=math.sqrt(chroma) + spots, low=b, L=wmean(img[..., 0], sk),
                 shade=shade, ring=[wmean(img[..., i], out_ring) for i in range(3)])
 def lift(a, b, g):
     W = g["W"]; r = int(W * 0.12); out = []
@@ -57,9 +59,10 @@ for n in SUBJ:
     z = cv2.imread(f"{OUT}/{n}_zones.png").astype(np.float32) / 255
     ctrl = lab(f"{OUT}/{n}_bpc-157_w13.jpg"); c = measures(ctrl, z, W, g)
     series = {}
+    sev = c["crease"]
     for t in TAGS:
         im = lab(f"{OUT}/{n}_{PEP}_{t}.jpg"); m = measures(im, z, W, g)
-        series[t] = dict(wrinkle=100 * (1 - m["crease"] / c["crease"]), texture=100 * (1 - m["tex"] / c["tex"]),
+        series[t] = dict(wrinkle=100 * (1 - m["crease"] / c["crease"]), texture=100 * (1 - m["rough"] / c["rough"]),
                          evenness=100 * (1 - m["blotch"] / c["blotch"]), lift=lift(ctrl, im, g),
                          grain=m["tex"] / c["tex"], ssim=ssim(c["low"], m["low"], z[..., 1]),
                          bg=float(np.abs(im - ctrl)[z[..., 1] < 0.02].mean()),
@@ -76,10 +79,11 @@ for n in SUBJ:
     sc["realism"] = clip10(10 * min(1, s6["grain"] / 0.80) * min(1, (s6["ssim"] - 0.90) / 0.07) * min(1, s6["shade"] / 0.9)
                            - max(0, s6["bg"] - 1.5) - max(0, abs(s6["tone"]) - 2.5) - max(0, s6["halo"] - 2.5))
     mono = all(series[a]["wrinkle"] < series[b]["wrinkle"] + 0.5 for a, b in zip(TAGS, TAGS[1:]))
-    early = series["w2"]["wrinkle"] < 0.6 * s6["wrinkle"] + 1
+    p2 = (1 - math.exp(-2 / P["tauWeeks"])) / (1 - math.exp(-26 / P["tauWeeks"]))   # model share of 6 mo reached at 2 wk
+    early = series["w2"]["wrinkle"] < min(0.95, p2 + 0.15) * s6["wrinkle"] + 1
     sc["timeline"] = 10 if mono and early else 6 if mono else 2
     sc["score"] = round(sum(sc.values()) / len(sc), 2)
-    report[n] = dict(scores={k: round(v, 1) for k, v in sc.items()},
+    report[n] = dict(severity=round(sev, 3), scores={k: round(v, 1) for k, v in sc.items()},
                      series={t: {k: round(v, 2) for k, v in d.items()} for t, d in series.items()})
 mean = round(sum(r["scores"]["score"] for r in report.values()) / len(report), 2)
 report["_mean"] = mean

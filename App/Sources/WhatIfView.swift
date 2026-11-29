@@ -35,8 +35,8 @@ struct WhatIfView: View {
                         }
                         .pickerStyle(.segmented)
                         tile(timeline[min(frameIndex, timeline.count - 1)].label, image: timeline[min(frameIndex, timeline.count - 1)].image, pct: nil)
-                        Toggle("Upper responder", isOn: $upper).onChange(of: upper) { _, _ in run() }
-                        Text("Calibrated to published trial endpoints. 6 months extrapolates past trial length.")
+                        Toggle("Evidence-calibrated view", isOn: $upper).onChange(of: upper) { _, _ in run() }
+                        Text("Display gain over published trial endpoints. 6 months extrapolates past trial length.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                     ForEach(result.variants) { v in tile(v.label, image: v.image, pct: v.probability) }
@@ -80,7 +80,7 @@ struct WhatIfView: View {
         result = nil
         let model = peptide.whatIf
         let profile = peptide.profile
-        let gain = upper ? 1.6 : 1.0
+        let gain = upper ? 1.0 : (profile?.gain ?? 1.0)
         Task.detached(priority: .userInitiated) {
             let out = WhatIfEngine.run(photo: image, model: model)
             let frames = profile.map { WhatIfEngine.timeline(photo: image, profile: $0, gain: gain).frames } ?? []
