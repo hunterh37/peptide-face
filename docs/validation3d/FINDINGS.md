@@ -1,5 +1,32 @@
 # 3D face lab findings
 
+## Round 2 (Nov 29): edge, tone, likeness, claim checks
+Result: 24 of 24 subject/peptide runs pass checks a-h. PDF docs/validation3d/PeptideFace-Validation3D.pdf (1.9 MB, JPEG renders),
+index.html, run with docs/validation3d/run_all.sh then critic3d.py <dir> <pid>, make_pdf.py, make_index.py.
+
+| peptide | venezuelan | gambian | oldman | grayman | woman | man | pass |
+|---|---|---|---|---|---|---|---|
+| GHK-Cu | pass | pass | pass | pass | pass | pass | 6/6 |
+| Matrixyl | pass | pass | pass | pass | pass | pass | 6/6 |
+| Argireline | pass | pass | pass | pass | pass | pass | 6/6 |
+| BPC-157 control | pass | pass | pass | pass | pass | pass | 6/6 |
+
+Changes:
+- HumanFaceStage.swift: age in years (lab copy deleted, symlink restored). Shell opacity = FaceTransfer.opacity(shell, matte, foreheadSkin).
+  Material emits 50 % of the photo (bakedLight 0.5, emissiveScale 1.8) so the generic head shading does not overwrite features.
+  Hair .buzz (scalp shell; cards broken, item 4). Iris preset from FacePhotoImport.irisColor (eyeLook(for:)).
+- FaceTransfer.swift: per-vertex edge fade over 2.8 cm from the outer boundary loop only (eye and mouth holes were boundary
+  edges and faded the eyes and lips out in the first try); opacity() rasterizes the shell by UV into a crop-space alpha.
+- FacePhotoImport.swift: matte rings were drawn inner-first then painted over by the larger ring (no feather at all); fixed,
+  feather 0.09. Forehead lift 0.55 -> 0.42. foreheadSkin(): CIELAB distance to cheek color above the brows, blurred and remapped
+  inward (removes gambian scarf, hair). Crop margin edge-clamped instead of black. skinTone(for:) fits tone and undertone in
+  CIELAB to 0.82 x the raw (not exposure-normalized) cheek color; 0.82 = measured lit-body vs shell brightness ratio.
+- critic3d.py: e monotone uses the bpc-157 noise floor; g likeness (aligned band-pass NCC rank 1 of 6, feature-print distance
+  reported); h claim visible (3D reduction >= 0.5 x 2D, same landmark ellipse, 3D divided by blurred shell-off luminance,
+  evenness on rg chromaticity; n/a under 3 % 2D change). Seam excess now -10 .. 4 (was 2.7 .. 14.5).
+
+## Round 1
+
 Lab: tools/face3dlab (release build 612 s cold behind the queue, 8 s incremental). Outputs in docs/validation3d.
 Critic: critic3d.py. Result: 20 of 24 subject/peptide runs pass; all 4 failures are check (d) seam on subject `man`
 (seam excess 14.5 against threshold 12). Checks a, b, c, e, f pass on all 6 subjects for all 4 peptides.

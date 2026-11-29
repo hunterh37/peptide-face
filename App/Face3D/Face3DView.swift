@@ -41,7 +41,13 @@ struct Face3DView: View {
                     model.stage.root.orientation = simd_quatf(angle: spin, axis: SIMD3(0, 1, 0))
                 }
                 .gesture(DragGesture().onChanged { spin = Float($0.translation.width) / 150 })
-                if case .working(let s) = model.phase { ProgressView(s).padding().background(.thinMaterial, in: .rect(cornerRadius: 12)) }
+                if case .working(let s) = model.phase {
+                    #if os(visionOS)
+                    ProgressView(s).padding().background(.thinMaterial, in: .rect(cornerRadius: 12))   // FaceBuildLoader is iOS-only (PeptideFaceApp.swift)
+                    #else
+                    FaceBuildLoader(stage: s).id(0)
+                    #endif
+                }
                 if case .failed(let s) = model.phase { Text(s).padding().background(.thinMaterial, in: .rect(cornerRadius: 12)) }
                 if model.phase == .empty { Text("Import a face photo") .foregroundStyle(.secondary) }
             }

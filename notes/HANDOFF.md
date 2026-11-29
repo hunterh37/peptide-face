@@ -56,3 +56,8 @@ Viewed (vision.json "peptides"): min 7 on every peptide. collagen: venezuelan re
 the wrinkle mid-band pass, not evenness). Others: woman visible 7 (sheen/lift not perceptible), man realism 8 (cheeks smooth at 100%),
 cream visible 7. Gate >= 9 not met.
 Open: exclude pigment spots (chroma-dark, round blobs) from the wrinkle mid-band pass; woman needs under-eye smoothing pass; man cheek detail.
+
+## 3D face round 2 (Nov 29)
+All critic3d checks a-h pass on 6 photos x ghk-cu, matrixyl, argireline, bpc-157 (24/24). See docs/validation3d/FINDINGS.md "Round 2".
+PDF docs/validation3d/PeptideFace-Validation3D.pdf. Lab: docs/validation3d/run_all.sh (subjects' sex/age inside).
+Open: HumanHD hair cards (buzz used); turned-head photos stretch on far cheek; iris preset heuristic.
