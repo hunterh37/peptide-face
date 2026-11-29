@@ -346,6 +346,8 @@ enum FaceCore {
     // MARK: Measurement (mirrors docs/validation/critic.py on 8-bit luma)
 
     static var poreKeep = 1.0
+    static var midKeep = env("PF_M", 0.0)
+    static var realism = env("PF_R", 0.45)
     static var grainSynth = 0.0
     // Beauty caps: strengths above these read as airbrushed, gray or waxy. Env PF_W/PF_T/PF_E/PF_H override for tuning.
     static var maxWrinkle = env("PF_W", 4.0)
@@ -623,6 +625,12 @@ enum FaceCore {
                 out = pk.apply(extent: extent, arguments: [out, maskedBlur(out, mask: mk, sigma: ps, extent: extent), src,
                                                             maskedBlur(src, mask: mk, sigma: ps, extent: extent), geo.mask, cw0, poreKeep]) ?? out
             }
+            // Mid-band keep: freckles, spots, pore clusters and under-eye tone partly return so skin reads photographic, not airbrushed.
+            if let geo, midKeep > 0, let pk = poreKernel {
+                let ms = W * 0.012
+                out = pk.apply(extent: extent, arguments: [out, maskedBlur(out, mask: mk, sigma: ms, extent: extent), src,
+                                                            maskedBlur(src, mask: mk, sigma: ms, extent: extent), geo.mask, cw0, midKeep]) ?? out
+            }
             // Hydration sheen after the tone restore so it is not cancelled; strength follows profile.hydration.
             if let geo, let gl = glowKernel {
                 out = gl.apply(extent: extent, arguments: [out, b2, b3, geo.mask, min(maxSheen, tg.hydration / 40) * max(1.0, 0.3 + 0.7 * sev), 0.0]) ?? out
@@ -705,7 +713,14 @@ enum FaceCore {
         if geo != nil {
             wr = min(wr, maxWrinkle); kt = min(kt, maxTexture); evk = min(evk, maxEvenness)
         }
-        let out = full(wr, kt, evk)
+        var out = full(wr, kt, evk)
+        // Realism blend after the solve: the measured metrics undercount visible airbrushing, so only part of the change is shown.
+        if geo != nil, realism < 1 {
+            let f = CIFilter.blendWithMask()
+            f.inputImage = out; f.backgroundImage = src
+            f.maskImage = CIImage(color: CIColor(red: realism, green: realism, blue: realism)).cropped(to: extent)
+            out = f.outputImage ?? out
+        }
         return context.createCGImage(out, from: extent) ?? cg
     }
 }

@@ -8,6 +8,8 @@ packages:
     path: Evidence
   HumanHD:
     path: ../HumanHD
+  DicyaninStageDirector:
+    path: ../DicyaninStageDirector
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -53,19 +55,24 @@ targets:
     platform: visionOS
     deploymentTarget: "26.0"
     sources:
+      - App/Sources
       - App/Face3D
       - App/Vision
-      - App/Sources/FaceCore.swift
-      - App/Sources/Peptide.swift
-      - App/Resources/peptides.json
+      - App/Resources
     dependencies:
+      - package: PeptideEvidence
       - package: HumanHD
         product: HumanHD
+      - package: DicyaninStageDirector
+        product: DicyaninStageDirector
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.dicyaninlabs.peptideface.vision
         DEVELOPMENT_TEAM: NWR2UZ4V67
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Pepsimulation reads a face photo you choose to build a 3D preview.
+        INFOPLIST_KEY_CFBundleDisplayName: Pepsimulation
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Pepsimulation reads photos you choose to use as check-ins, what-if previews and 3D previews.
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "Optional. Pepsimulation can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this device and is never uploaded."
+        CODE_SIGN_ENTITLEMENTS: App/PeptideFace.entitlements
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES

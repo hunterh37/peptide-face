@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>PeptideFace banner</title>
+<style>
+:root{--ink:#11110F;--paper:#FFFEFA;--wash:#F2F0EA;--rule:#D5D1C8;--muted:#625F58;--good:#2F6B3A;--beam:#8FC799}
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:var(--paper);font-family:-apple-system,"SF Pro Text",Helvetica,sans-serif;color:var(--ink);overflow:hidden;position:relative}
+.left{position:absolute;left:120px;top:110px;width:800px}
+.brand{display:flex;align-items:center;gap:22px;margin-bottom:48px}
+.brand img{width:84px;height:84px;border-radius:19px}
+.brand span{font:900 40px "New York",Georgia,serif;letter-spacing:-.5px}
+h1{font:900 92px/1.02 "New York",Georgia,serif;letter-spacing:-3px}
+p.lede{font-size:32px;line-height:1.38;color:var(--muted);margin-top:36px;width:700px}
+.glyphs{display:flex;gap:26px;margin-top:48px}
+.g{width:150px;text-align:center}
+.g .tile{width:150px;height:150px;border-radius:36px;background:var(--wash);border:1.5px solid var(--rule);display:flex;align-items:center;justify-content:center}
+.g b{display:block;font-size:19px;margin-top:14px}
+.g i{display:block;font-style:normal;font-size:16px;color:var(--muted);margin-top:3px}
+.right{position:absolute;right:120px;top:120px;width:760px;height:840px}
+.frame{position:absolute;inset:0;border-radius:48px;overflow:hidden;background:var(--wash);box-shadow:0 40px 90px rgba(17,17,15,.18)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.after{clip-path:inset(0 0 0 50%)}
+.beam{position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:#E6F5E8;box-shadow:0 0 28px 8px rgba(143,199,153,.85)}
+.knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--paper);box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.tag{position:absolute;top:30px;padding:10px 20px;border-radius:999px;background:rgba(17,17,15,.72);color:#fff;font-size:20px;font-weight:600}
+.timeline{position:absolute;left:28px;right:28px;bottom:28px;background:rgba(255,254,250,.94);border-radius:28px;padding:22px 28px;display:flex;justify-content:space-between;align-items:center}
+.wk{text-align:center;font-size:18px;color:var(--muted)}
+.wk b{display:block;font-size:24px;color:var(--ink)}
+.wk.on b{color:var(--good)}
+.prob{position:absolute;left:-110px;top:250px;width:340px;background:var(--paper);border-radius:28px;padding:24px 26px;box-shadow:0 24px 60px rgba(17,17,15,.16)}
+.prob small{font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px}
+.bar{height:12px;border-radius:6px;background:var(--wash);margin:12px 0 8px;overflow:hidden}
+.bar div{height:100%;background:var(--good)}
+.row{display:flex;justify-content:space-between;font-size:20px;font-weight:600}
+.row.u{color:var(--muted);font-weight:500;margin-top:14px}
+.ev{position:absolute;right:-60px;top:500px;background:var(--ink);color:var(--paper);border-radius:24px;padding:20px 26px;font-size:20px}
+.ev b{font-size:34px;display:block;font-family:"New York",Georgia,serif}
+.foot{position:absolute;left:120px;bottom:44px;font-size:18px;color:var(--muted)}
+</style></head><body>
+<div class="left">
+  <div class="brand"><img src="../../App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" alt=""><span>PeptideFace</span></div>
+  <h1>See the peptide on your face first.</h1>
+  <p class="lede">Preview 6 months of a skin peptide on your own photo, read the evidence, then track what changes week by week.</p>
+  <div class="glyphs">
+    <div class="g"><div class="tile"><svg width="112" height="112" viewBox="0 0 112 112"><defs>
+      <radialGradient id="bl" cx=".35" cy=".3"><stop offset="0" stop-color="#6FA8F0"/><stop offset="1" stop-color="#1E55B8"/></radialGradient>
+      <radialGradient id="cu" cx=".35" cy=".3"><stop offset="0" stop-color="#F2A066"/><stop offset="1" stop-color="#A9501B"/></radialGradient></defs>
+      <path d="M30 46L56 26L82 46" stroke="#4A4A46" stroke-width="5" fill="none"/>
+      <circle cx="56" cy="70" r="30" fill="none" stroke="#F0D8C4" stroke-width="5"/>
+      <circle cx="56" cy="70" r="24" fill="url(#cu)"/><text x="56" y="79" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" font-family="Helvetica">Cu</text>
+      <circle cx="28" cy="46" r="15" fill="url(#bl)"/><text x="28" y="53" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" font-family="Helvetica">G</text>
+      <circle cx="56" cy="26" r="15" fill="url(#bl)"/><text x="56" y="33" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" font-family="Helvetica">H</text>
+      <circle cx="84" cy="46" r="15" fill="url(#bl)"/><text x="84" y="53" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" font-family="Helvetica">K</text></svg></div>
+      <b>GHK-Cu</b><i>Topical</i></div>
+    <div class="g"><div class="tile"><svg width="120" height="80" viewBox="0 0 120 80"><defs>
+      <radialGradient id="pu" cx=".35" cy=".3"><stop offset="0" stop-color="#A88BEA"/><stop offset="1" stop-color="#5A35B0"/></radialGradient></defs>
+      <path d="M6 44l9-14 9 14 9-14 9 14" stroke="#D99A1E" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <g font-family="Helvetica" font-weight="800" font-size="13" fill="#fff" text-anchor="middle">
+      <circle cx="52" cy="44" r="11" fill="url(#pu)"/><text x="52" y="49">K</text>
+      <circle cx="68" cy="52" r="11" fill="url(#pu)"/><text x="68" y="57">T</text>
+      <circle cx="84" cy="44" r="11" fill="url(#pu)"/><text x="84" y="49">T</text>
+      <circle cx="98" cy="32" r="11" fill="url(#pu)"/><text x="98" y="37">K</text>
+      <circle cx="110" cy="44" r="9" fill="url(#pu)"/><text x="110" y="48" font-size="11">S</text></g></svg></div>
+      <b>Matrixyl</b><i>Topical</i></div>
+    <div class="g"><div class="tile"><svg width="120" height="100" viewBox="0 0 120 100"><defs>
+      <radialGradient id="te" cx=".35" cy=".3"><stop offset="0" stop-color="#4FC0AE"/><stop offset="1" stop-color="#11705F"/></radialGradient></defs>
+      <g font-family="Helvetica" font-weight="800" font-size="12" fill="#fff" text-anchor="middle">
+      <circle cx="14" cy="30" r="10" fill="url(#te)"/><text x="14" y="34">E</text>
+      <circle cx="32" cy="35" r="10" fill="url(#te)"/><text x="32" y="39">E</text>
+      <circle cx="50" cy="30" r="10" fill="url(#te)"/><text x="50" y="34">M</text>
+      <circle cx="68" cy="24" r="10" fill="url(#te)"/><text x="68" y="28">Q</text>
+      <circle cx="86" cy="22" r="10" fill="url(#te)"/><text x="86" y="26">R</text>
+      <circle cx="104" cy="26" r="10" fill="url(#te)"/><text x="104" y="30">R</text></g>
+      <path d="M8 72c6 0 6-14 12-14s6 26 12 26 6-26 12-26 6 22 12 18c6-4 10-4 16-4h40" stroke="#1E7F70" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="54" y="52" width="6" height="40" rx="3" fill="#11110F"/></svg></div>
+      <b>Argireline</b><i>Topical</i></div>
+    <div class="g"><div class="tile"><svg width="120" height="80" viewBox="0 0 120 80"><g fill="none" stroke-width="8" stroke-linecap="round">
+      <path d="M6 40c14-30 28 30 42 0s28 30 42 0 22 18 24 10" stroke="#8C3A4E"/>
+      <path d="M6 40c14 30 28-30 42 0s28-30 42 0 22-18 24-10" stroke="#E9B98A"/>
+      <path d="M6 40c14-30 28 30 42 0" stroke="#C8443C" stroke-dasharray="1 12"/></g></svg></div>
+      <b>Collagen</b><i>Oral</i></div>
+  </div>
+</div>
+<div class="right">
+  <div class="frame">
+    <img src="../../web/img/oldman_before.jpg" alt="">
+    <img class="after" src="../../web/img/oldman_ghk-cu_w26.jpg" alt="">
+    <div class="beam"></div>
+    <div class="knob"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M10 3L3 10l7 7M20 3l7 7-7 7" stroke="#11110F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="tag" style="left:30px">Week 0</div>
+    <div class="tag" style="right:30px">Month 6 preview</div>
+    <div class="timeline">
+      <div class="wk"><b>0</b>Today</div><div class="wk"><b>2 wk</b>Hydration</div><div class="wk"><b>1 mo</b>Texture</div><div class="wk"><b>3 mo</b>Lines</div><div class="wk on"><b>6 mo</b>Firmness</div>
+    </div>
+  </div>
+  <div class="prob"><small>GHK-Cu · 6 months</small>
+    <div class="row"><span>Softer texture, glow</span><span>80%</span></div><div class="bar"><div style="width:80%"></div></div>
+    <div class="row u"><span>Little visible change</span><span>20%</span></div><div class="bar"><div style="width:20%;background:#9A4A12"></div></div></div>
+  <div class="ev">Evidence<b>3 / 5</b>8–12+ wk to assess</div>
+</div>
+<div class="foot">Concept visualization, not a medical prediction. Photos stay on your iPhone.</div>
+</body></html>

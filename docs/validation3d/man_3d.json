@@ -1,6 +1,6 @@
 {
   "age" : 40,
-  "bodyVertexCount" : 86030,
+  "bodyVertexCount" : 65394,
   "camera" : {
     "center" : [
       0,
@@ -35,12 +35,13 @@
     "bpc-157"
   ],
   "shell" : {
-    "anchorError" : 0.00025578390341252089,
-    "triangleCount" : 26589,
-    "vertexCount" : 13721
+    "anchorError" : 0.00032440631184726954,
+    "triangleCount" : 26586,
+    "vertexCount" : 13720
   },
   "side" : 1024,
-  "tone" : 0.019999999552965164,
+  "tone" : 0.20999999344348907,
+  "undertone" : -0.89999997615814209,
   "weekFiles" : {
     "argireline" : [
       "man_argireline_3d_w2.png",

@@ -1,6 +1,6 @@
 {
   "age" : 28,
-  "bodyVertexCount" : 83134,
+  "bodyVertexCount" : 65394,
   "camera" : {
     "center" : [
       0,
@@ -35,12 +35,13 @@
     "bpc-157"
   ],
   "shell" : {
-    "anchorError" : 0.00045058663818053901,
+    "anchorError" : 0.00038602022686973214,
     "triangleCount" : 28800,
-    "vertexCount" : 14838
+    "vertexCount" : 14840
   },
   "side" : 1024,
-  "tone" : 0.019999999552965164,
+  "tone" : 0.029999999329447746,
+  "undertone" : -1,
   "weekFiles" : {
     "argireline" : [
       "woman_argireline_3d_w2.png",

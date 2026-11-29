@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pepsimulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#11110F;--paper:#FFFEFA;--wash:#F2F0EA;--rule:#D5D1C8;--muted:#625F58;--good:#2F6B3A;--warn:#9A4A12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wash);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.serif{font-family:"Playfair Display",Georgia,serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 40px}
+header b{font:900 22px "Playfair Display",serif}
+header nav button{background:none;border:0;font:500 13px Inter;color:var(--muted);margin-left:18px;cursor:pointer}
+header nav button.on{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+main{display:grid;grid-template-columns:1fr 420px;gap:60px;max-width:1180px;margin:0 auto;padding:10px 40px 40px;align-items:center;min-height:calc(100vh - 150px)}
+.copy .step{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.copy h1{font:900 56px/1.05 "Playfair Display",serif;margin:14px 0 18px}
+.copy p{font-size:18px;color:var(--muted);max-width:520px}
+.copy .facts{display:flex;gap:28px;margin-top:30px}
+.copy .facts div{border-top:2px solid var(--ink);padding-top:8px;min-width:110px}
+.copy .facts strong{display:block;font:900 30px "Playfair Display",serif}
+.copy .facts span{font-size:12px;color:var(--muted)}
+.ctl{display:flex;gap:10px;margin-top:34px;align-items:center}
+.btn{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:13px 24px;font:600 14px Inter;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.dots{display:flex;gap:6px;margin-left:12px}.dots i{width:8px;height:8px;border-radius:9px;background:var(--rule)}.dots i.on{background:var(--ink);width:22px}
+/* phone */
+.phone{width:390px;height:812px;border-radius:58px;background:#0b0b0a;padding:13px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 0 0 2px #2a2926 inset;position:relative;justify-self:center}
+.phone:before{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:5}
+.screen{width:100%;height:100%;border-radius:46px;background:var(--paper);overflow:hidden;position:relative}
+.status{height:52px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font:600 14px Inter}
+.view{position:absolute;inset:52px 0 82px;overflow:hidden;padding:6px 20px;opacity:0;transform:translateX(30px);transition:.45s;pointer-events:none}
+.view.on{opacity:1;transform:none;pointer-events:auto}
+.tabs{position:absolute;bottom:0;left:0;right:0;height:82px;border-top:1px solid var(--rule);display:flex;justify-content:space-around;padding-top:10px;background:var(--paper)}
+.tabs span{font:500 10px Inter;color:var(--muted);text-align:center}.tabs span.on{color:var(--ink)}
+.tabs span:before{content:"";display:block;width:22px;height:22px;margin:0 auto 4px;border:1.6px solid currentColor;border-radius:7px}
+.st{font:900 26px "Playfair Display",serif;margin:4px 0 12px}
+.lbl{font:600 10px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.face{position:relative;width:100%;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#ddd}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.face .aft{transition:opacity .25s}
+.chip{display:inline-block;font:600 11px Inter;padding:4px 10px;border-radius:999px;background:var(--wash);margin:0 4px 4px 0}
+.ev3{color:var(--good)}.ev2{color:var(--warn)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.row img{width:54px;height:54px;border-radius:14px;object-fit:cover}
+.row b{font:700 16px "Playfair Display",serif;display:block}
+.row small{color:var(--muted);font-size:12px}
+.row .pct{margin-left:auto;font:900 18px "Playfair Display",serif}
+.row.sel{background:var(--wash);margin:0 -20px;padding:12px 20px}
+.brk{position:absolute;inset:14%;pointer-events:none}
+.brk i{position:absolute;width:28px;height:28px;border:3px solid #fff}
+.brk i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.brk i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.brk i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.brk i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.sweep{position:absolute;left:14%;right:14%;height:2px;background:#fff;box-shadow:0 0 14px #fff;animation:sw 2.2s ease-in-out infinite}
+@keyframes sw{0%,100%{top:16%}50%{top:84%}}
+.cmp{cursor:ew-resize}.cmp .aft{clip-path:inset(0 0 0 50%)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff}
+.cmp .bar:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:15px}
+.tag{position:absolute;top:10px;font:600 10px Inter;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:9px}
+input[type=range]{width:100%;accent-color:var(--ink);margin:6px 0 0}
+.wk{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.bars div{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+.bars span:first-child{width:76px;color:var(--muted)}.bars em{flex:1;height:6px;background:var(--wash);border-radius:4px;overflow:hidden}
+.bars em i{display:block;height:100%;background:var(--ink);transition:width .3s}.bars b{width:36px;text-align:right}
+.odds{display:flex;gap:8px;margin-top:10px}.odds div{flex:1;border:1px solid var(--rule);border-radius:14px;padding:8px 10px}
+.odds strong{font:900 20px "Playfair Display",serif;display:block}.odds small{font-size:11px;color:var(--muted)}
+.card{border:1px solid var(--rule);border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:13px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tl figure{font-size:11px;color:var(--muted);text-align:center}
+.tl img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
+.subj{display:flex;gap:8px;margin-top:22px;align-items:center;font-size:12px;color:var(--muted)}
+.subj img{width:40px;height:40px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid transparent}
+.subj img.on{border-color:var(--ink)}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:0 20px 24px}
+@media(max-width:960px){main{grid-template-columns:1fr;gap:30px;padding:10px 16px}.copy h1{font-size:38px}.phone{transform:scale(.85);transform-origin:top center;margin-bottom:-120px}header{padding:16px}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><b>Pepsimulator</b><nav id="nav"></nav></header>
+<main>
+  <section class="copy">
+    <div class="step" id="step"></div>
+    <h1 id="h1"></h1>
+    <p id="p"></p>
+    <div class="facts" id="facts"></div>
+    <div class="subj">Demo face <span id="subj"></span></div>
+    <div class="ctl"><button class="btn ghost" id="prev">Back</button><button class="btn" id="next">Next</button><button class="btn ghost" id="auto">Autoplay</button><div class="dots" id="dots"></div></div>
+  </section>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+
+    <div class="view" data-v="home">
+      <div class="lbl">Today</div><div class="st">Your skin, simulated</div>
+      <div class="face"><img class="bef" data-img="before"><img class="aft" id="homeAft"><span class="tag" id="homeTag" style="left:10px">Now</span></div>
+      <div class="odds"><div><strong id="homePct"></strong><small id="homeLbl"></small></div><div><strong>On-device</strong><small>Photo never leaves the phone</small></div></div>
+    </div>
+
+    <div class="view" data-v="scan">
+      <div class="lbl">Step 1</div><div class="st">Add a photo</div>
+      <div class="face"><img data-img="before"><div class="brk"><i></i><i></i><i></i><i></i></div><div class="sweep"></div></div>
+      <div class="card" style="margin-top:12px">Face found. Eyes, nose and mouth aligned.<br><small style="color:var(--muted)">Wrinkle zones, tone and texture mapped</small></div>
+    </div>
+
+    <div class="view" data-v="list">
+      <div class="lbl">Step 2</div><div class="st">Peptides</div><div id="plist"></div>
+    </div>
+
+    <div class="view" data-v="sim">
+      <div class="lbl" id="simName"></div><div class="st" style="font-size:22px">What if</div>
+      <div class="face cmp" id="cmp"><img data-img="before"><img class="aft" id="simAft"><div class="bar" id="bar"></div><span class="tag" style="left:10px">Before</span><span class="tag" style="right:10px" id="simTag"></span></div>
+      <input type="range" id="wk" min="0" max="26" value="13"><div class="wk"><span>Now</span><span>4 wk</span><span>3 mo</span><span>6 mo</span></div>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="view" data-v="ev">
+      <div class="lbl">Evidence</div><div class="st" id="evName" style="font-size:22px"></div>
+      <div id="evBody"></div>
+    </div>
+
+    <div class="view" data-v="track">
+      <div class="lbl">Check-ins</div><div class="st">Track the real thing</div>
+      <div class="card">Weekly photo, same light. Week 0 against now shows what changed in fact, next to what was simulated.</div>
+      <div class="tl" id="tl"></div>
+      <div class="odds"><div><strong>3</strong><small>check-ins</small></div><div><strong>13</strong><small>weeks</small></div><div><strong>1/1</strong><small>this week</small></div></div>
+    </div>
+
+    <div class="tabs"><span class="on" id="t0">Home</span><span id="t1">Peptides</span><span id="t2">What if</span><span id="t3">Check-in</span></div>
+  </div></div>
+</main>
+<footer>Simulation, not a prediction or medical advice. Effect sizes come from published trial ranges; renders capped to those ranges.</footer>
+<script src="peptides.js"></script>
+<script>
+const P=window.PEPTIDES, SUBJ=['venezuelan','man','oldman'];
+let subj='venezuelan', pep=P[1], slide=0, timer=null;
+const $=id=>document.getElementById(id);
+const frames=[0,4,13,26];
+function img(w){return w===0?`img/${subj}_before.jpg`:`img/${subj}_${pep.id}_w${w}.jpg`}
+function curve(t){const p=pep.profile,f=x=>1-Math.exp(-x/p.tauWeeks);return Math.min(1.25,f(t)/f(p.refWeeks))}
+function setWeek(t){ // pick nearest frame at or above, fade proportional
+  let hi=frames.find(f=>f>=t)||26, lo=frames[Math.max(0,frames.indexOf(hi)-1)];
+  $('simAft').src=img(hi);
+  $('simTag').textContent=t===0?'Now':t<13?t+' wk':Math.round(t/4.33)+' mo';
+  const k=curve(t),p=pep.profile;
+  $('bars').innerHTML=[['Wrinkles',p.wrinkle],['Texture',p.texture],['Hydration',p.hydration],['Elasticity',p.elasticity],['Evenness',p.evenness]]
+   .filter(r=>r[1]>0).map(([n,v])=>`<div><span>${n}</span><em><i style="width:${Math.min(100,v*k/30*100)}%"></i></em><b>-${Math.round(v*k)}%</b></div>`).join('');
+  $('simAft').style.opacity=t===0?0:1;
+}
+function render(){
+  document.querySelectorAll('[data-img=before]').forEach(i=>i.src=img(0));
+  $('subj').innerHTML=SUBJ.map(s=>`<img src="img/${s}_before.jpg" class="${s===subj?'on':''}" onclick="subj='${s}';render()">`).join('');
+  $('plist').innerHTML=P.map(x=>`<div class="row ${x===pep?'sel':''}" onclick="pep=P[${P.indexOf(x)}];render()"><img src="img/${subj}_${x.id}_w13.jpg"><div><b>${x.name.replace(/ \(.*/,'')}</b><small>${x.route} · <span class="ev${x.evidenceScore}">${x.evidenceLabel}</span></small></div><span class="pct">-${x.profile.wrinkle}%</span></div>`).join('');
+  $('simName').textContent=pep.name.replace(/ \(.*/,'');
+  $('homePct').textContent=pep.likelyPct+'%'; $('homeLbl').textContent=pep.likely;
+  $('evName').textContent=pep.name;
+  $('evBody').innerHTML=`<span class="chip ev${pep.evidenceScore}">${pep.evidenceLabel} · ${pep.evidenceScore}/5</span><span class="chip">${pep.route}</span><span class="chip">${pep.timeToAssess}</span>
+   <div class="card" style="margin-top:8px">${pep.summary}</div>${pep.studies.map(s=>`<div class="card">${s}</div>`).join('')}
+   <div class="card"><b>Dose</b> ${pep.dose}<br><span style="color:var(--muted)">${pep.caution}</span></div>`;
+  $('tl').innerHTML=[[0,'Week 0'],[4,'Week 4'],[13,'Week 13']].map(([w,l])=>`<figure><img src="${img(w)}">${l}</figure>`).join('');
+  setWeek(+$('wk').value);
+}
+const S=[
+ {v:'home',tab:0,nav:'Idea',step:'Pepsimulator',h:'See what a peptide could do to your face, before you buy it.',p:'Take one photo. Pick a peptide. The app renders your own face at 4 weeks, 3 months and 6 months, scaled to what published trials report.',
+  facts:[['9','peptides scored'],['6 mo','simulated timeline'],['0','photos uploaded']]},
+ {v:'scan',tab:0,nav:'Photo',step:'Step 1 · Photo',h:'One selfie, mapped on the phone.',p:'Vision finds the face, aligns eyes, nose and mouth, and maps wrinkle zones, tone and texture. Nothing is sent to a server.'},
+ {v:'list',tab:1,nav:'Peptides',step:'Step 2 · Choose',h:'Every peptide shows its evidence.',p:'Collagen, GHK-Cu, Matrixyl 3000, Argireline and more. Each row lists route, evidence grade and the wrinkle change trials report. Tap one to simulate.'},
+ {v:'sim',tab:2,nav:'Simulate',step:'Step 3 · What if',h:'Drag through time on your own face.',p:'Slide the week to watch the change build; drag the divider to compare. The size of the change is capped to the trial range for that peptide, so a weak claim looks weak.',demo:true},
+ {v:'ev',tab:1,nav:'Evidence',step:'Step 4 · Evidence',h:'The studies behind the render.',p:'Grade, dose, time to assess and the caveats, including small and industry-funded trials. Links go to the PubMed source.'},
+ {v:'track',tab:3,nav:'Track',step:'Step 5 · Check in',h:'Then measure what happened.',p:'Weekly check-ins line up week 0 against now, next to the simulation, so results are judged on real photos.'}
+];
+function go(i){
+  slide=(i+S.length)%S.length; const s=S[slide];
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===s.v));
+  [0,1,2,3].forEach(t=>$('t'+t).classList.toggle('on',t===s.tab));
+  $('step').textContent=s.step;$('h1').textContent=s.h;$('p').textContent=s.p;
+  $('facts').innerHTML=(s.facts||[]).map(f=>`<div><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('');
+  $('dots').innerHTML=S.map((_,k)=>`<i class="${k===slide?'on':''}"></i>`).join('');
+  $('nav').innerHTML=S.map((x,k)=>`<button class="${k===slide?'on':''}" onclick="go(${k})">${x.nav}</button>`).join('');
+  if(s.demo) sweepWeeks();
+}
+let sweepId;
+function sweepWeeks(){clearInterval(sweepId);let t=0;$('wk').value=0;setWeek(0);sweepId=setInterval(()=>{t+=1;$('wk').value=t;setWeek(t);if(t>=26)clearInterval(sweepId)},120)}
+// home before/after loop
+let hs=0;setInterval(()=>{hs^=1;$('homeAft').src=img(26);$('homeAft').style.opacity=hs;$('homeTag').textContent=hs?'6 months, '+pep.name.replace(/ \(.*/,''):'Now'},2200);
+$('homeAft').style.opacity=0;
+// compare drag
+const cmp=$('cmp');function drag(e){const r=cmp.getBoundingClientRect(),x=Math.max(0,Math.min(1,((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width));
+ $('simAft').style.clipPath=`inset(0 0 0 ${x*100}%)`;$('bar').style.left=x*100+'%'}
+let dn=false;cmp.onpointerdown=e=>{dn=true;drag(e)};onpointerup=()=>dn=false;cmp.onpointermove=e=>dn&&drag(e);
+$('wk').oninput=e=>{clearInterval(sweepId);setWeek(+e.target.value)};
+$('next').onclick=()=>go(slide+1);$('prev').onclick=()=>go(slide-1);
+$('auto').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('auto').textContent='Autoplay'}else{timer=setInterval(()=>go(slide+1),6500);$('auto').textContent='Stop'}};
+onkeydown=e=>{if(e.key==='ArrowRight'||e.key===' ')go(slide+1);if(e.key==='ArrowLeft')go(slide-1)};
+render();go(0);
+</script>
+</body>
+</html>

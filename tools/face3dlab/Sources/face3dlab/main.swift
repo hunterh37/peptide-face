@@ -75,12 +75,12 @@ func run(_ a: [String]) async throws {
     func out(_ s: String) -> String { outdir + "/" + s }
     guard let src = loadCG(photo), let crop = FacePhotoImport.crop(src) else { print("no face"); exit(1) }
     save(crop.image, out("\(name)_crop.jpg"))
-    if let m = FacePhotoImport.matte(crop) { save(m, out("\(name)_matte.png")) }
-    let skin = FacePhotoImport.skinTone(for: FacePhotoImport.cheekColor(crop)), tone = skin.tone
+    let skin = FacePhotoImport.skinTone(for: FacePhotoImport.cheekColor(crop, normalize: false)), tone = skin.tone
     let stage = HumanFaceStage()
-    let ok = try await stage.build(crop: crop, options: .init(male: male, tone: tone, undertone: skin.undertone, age: age, hairColor: FacePhotoImport.hairColor(crop)))
+    let ok = try await stage.build(crop: crop, options: .init(male: male, tone: tone, undertone: skin.undertone, age: age, hairColor: FacePhotoImport.hairColor(crop), irisColor: FacePhotoImport.irisColor(crop)))
     guard ok, let shell = stage.shell, let ch = stage.character else { print("shell failed"); exit(1) }
     HumanSkinning.run([ch], dt: 0, wait: true)
+    if let m = stage.opacityImage { save(m, out("\(name)_matte.png")) }
 
     let env = try RealEnvironment(SunSky.afternoon, skybox: false)
     let preview = try RealPreview(environment: env)
@@ -117,7 +117,7 @@ func run(_ a: [String]) async throws {
     }
     guard let an = FaceTransfer.anchors(ch.body.skeleton) else { exit(1) }
     let j: [String: Any] = [
-        "name": name, "tone": tone, "male": male, "age": age,
+        "name": name, "tone": tone, "undertone": skin.undertone, "male": male, "age": age,
         "shell": ["anchorError": shell.anchorError, "triangleCount": shell.triangleCount, "vertexCount": shell.positions.count],
         "bodyVertexCount": ch.mesh.vertexCount, "side": side,
         "camera": ["fov": fov, "dist": dist, "center": [c.x, c.y, c.z]],
@@ -130,8 +130,31 @@ func run(_ a: [String]) async throws {
     print(name, "ok", "anchorErr", shell.anchorError, "tris", shell.triangleCount)
 }
 
+/// Vision feature-print distance between the face regions of two images (each cropped to the inner 84 % of its detected face box, so background and hair do not count).
+func likenessCommand(_ a: String, _ b: String) {
+    func facePrint(_ path: String) -> VNFeaturePrintObservation? {
+        guard let cg = loadCG(path) else { return nil }
+        let req = VNDetectFaceRectanglesRequest()
+        try? VNImageRequestHandler(cgImage: cg).perform([req])
+        var img = cg
+        if let f = req.results?.max(by: { $0.boundingBox.width < $1.boundingBox.width }) {
+            let W = CGFloat(cg.width), H = CGFloat(cg.height), bb = f.boundingBox
+            let r = CGRect(x: bb.minX * W, y: (1 - bb.maxY) * H, width: bb.width * W, height: bb.height * H).insetBy(dx: bb.width * W * 0.08, dy: bb.height * H * 0.08)
+            if let c = cg.cropping(to: r.intersection(CGRect(x: 0, y: 0, width: W, height: H))) { img = c }
+        }
+        let fp = VNGenerateImageFeaturePrintRequest()
+        try? VNImageRequestHandler(cgImage: img).perform([fp])
+        return fp.results?.first
+    }
+    guard let x = facePrint(a), let y = facePrint(b) else { print("{\"distance\":null}"); return }
+    var d: Float = 0
+    try? x.computeDistance(&d, to: y)
+    print("{\"distance\":\(d)}")
+}
+
 let args = CommandLine.arguments
 if args.count >= 3, args[1] == "detect" { detectCommand(args[2]); exit(0) }
+if args.count >= 4, args[1] == "likeness" { likenessCommand(args[2], args[3]); exit(0) }
 guard args.count >= 6 else { print("usage: face3dlab photo outdir name peptides.json id[,id] [male] [age] | detect png"); exit(2) }
 try await run(args)
 exit(0)

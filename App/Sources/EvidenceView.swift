@@ -25,7 +25,7 @@ struct EvidenceView: View {
                                 NavigationLink { EvidenceDossierView(peptide: p, evidence: e) } label: {
                                     VerdictRow(peptide: p, evidence: e)
                                 }
-                                .buttonStyle(.plain)
+                                .plainHover()
                             }
                         }
                         ControlsCard(controls: bundle.controls)
@@ -40,7 +40,7 @@ struct EvidenceView: View {
                                            description: Text("Run tools/evidence/build_evidence.py"))
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .screenBackground()
             .navigationTitle("Evidence")
         }
     }
@@ -121,6 +121,8 @@ struct VerdictBadge: View {
     var body: some View {
         Label(verdict.title, systemImage: verdict.symbol)
             .font(large ? .subheadline.weight(.semibold) : .caption.weight(.semibold))
+            .lineLimit(1)
+            .fixedSize()
             .padding(.horizontal, large ? 12 : 8).padding(.vertical, large ? 6 : 4)
             .background(verdict.color.opacity(0.18), in: Capsule())
             .foregroundStyle(verdict.color == .yellow ? Color.orange : verdict.color)
@@ -321,7 +323,7 @@ struct EvidenceDossierView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .screenBackground()
         .navigationTitle(peptide.name)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -512,6 +514,7 @@ struct EvidenceChip: View {
             HStack(spacing: 6) {
                 VerdictBadge(verdict: e.verdict)
                 Text("\(e.claimCheck.human_rct) RCT").font(.caption2).monospacedDigit().foregroundStyle(.secondary)
+                    .lineLimit(1).fixedSize()
             }
         }
     }

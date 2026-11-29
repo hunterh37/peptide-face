@@ -9,3 +9,5 @@ tools/evidence/cache/
 .build/
 **/.build/
 docs/validation3d/*.pdf
+!docs/validation3d/PeptideFace-Validation3D.pdf
+docs/validation3d/__pycache__/

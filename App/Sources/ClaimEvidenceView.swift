@@ -131,7 +131,7 @@ struct ClaimDetailView: View {
                 measurement(report.measurement)
                 personal(report.personal)
             } else {
-                ProgressView()
+                ScanLineLoader(label: "Reading evidence")
             }
             if !claim.isSynthetic, peptideId != nil, report != nil {
                 if canMeasure {

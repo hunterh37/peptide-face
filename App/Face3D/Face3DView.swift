@@ -41,7 +41,18 @@ struct Face3DView: View {
                     model.stage.root.orientation = simd_quatf(angle: spin, axis: SIMD3(0, 1, 0))
                 }
                 .gesture(DragGesture().onChanged { spin = Float($0.translation.width) / 150 })
-                if case .working(let s) = model.phase { ProgressView(s).padding().background(.thinMaterial, in: .rect(cornerRadius: 12)) }
+                if case .working(let s) = model.phase {
+                    #if os(visionOS)
+                    // Volume: no opaque plate at the front face; small, pushed back, see-through.
+                    FaceBuildLoader(stage: s, opaque: false).id(0)
+                        .frame(width: 320, height: 320)
+                        .frame(depth: 0)
+                        .offset(z: -200)
+                        .allowsHitTesting(false)
+                    #else
+                    FaceBuildLoader(stage: s).id(0)
+                    #endif
+                }
                 if case .failed(let s) = model.phase { Text(s).padding().background(.thinMaterial, in: .rect(cornerRadius: 12)) }
                 if model.phase == .empty { Text("Import a face photo") .foregroundStyle(.secondary) }
             }
@@ -85,5 +96,49 @@ enum Face3DImage {
         let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
                                      kCGImageSourceThumbnailMaxPixelSize: 2000]
         return CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary)
+    }
+}
+
+/// Image and peptide handed to the visionOS volumetric "face3d" window.
+@MainActor
+enum Face3DLaunch {
+    static var pending: [UUID: (image: CGImage, peptide: Peptide?)] = [:]
+    static var latest: (image: CGImage, peptide: Peptide?)?
+
+    static func stage(_ image: CGImage, peptide: Peptide?) -> UUID {
+        let id = UUID()
+        pending[id] = (image, peptide)
+        latest = (image, peptide)
+        return id
+    }
+}
+
+extension View {
+    /// iOS: sheet. visionOS: opens the volumetric face3d window with the image.
+    func face3D(isPresented: Binding<Bool>, image: CGImage?, peptide: Peptide?) -> some View {
+        modifier(Face3DPresenter(isPresented: isPresented, image: image, peptide: peptide))
+    }
+}
+
+private struct Face3DPresenter: ViewModifier {
+    @Binding var isPresented: Bool
+    var image: CGImage?
+    var peptide: Peptide?
+    #if os(visionOS)
+    @Environment(\.openWindow) private var openWindow
+    #endif
+
+    func body(content: Content) -> some View {
+        #if os(visionOS)
+        content.onChange(of: isPresented) { _, show in
+            guard show else { return }
+            isPresented = false
+            if let image { openWindow(id: "face3d", value: Face3DLaunch.stage(image, peptide: peptide)) }
+        }
+        #else
+        content.sheet(isPresented: $isPresented) {
+            if let image { Face3DView(initialImage: image, peptide: peptide) }
+        }
+        #endif
     }
 }

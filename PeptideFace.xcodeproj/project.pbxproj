@@ -10,52 +10,88 @@
 		02F08CEF877350DDD285E4DA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9AEF73AE123A2B5A22A115 /* Models.swift */; };
 		0A73F01103234E3863B94D5D /* HumanFaceStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7206BD6EDBC319286BADBA10 /* HumanFaceStage.swift */; };
 		0FBA8B2E3C8628CC65DC2898 /* PeptideFaceVisionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79736CB0C91B4011B3E40C69 /* PeptideFaceVisionApp.swift */; };
+		145808547C084DD09EAB1F86 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0DFACC73A7401361D59C26AD /* Assets.xcassets */; };
 		14FCE4D242ECDBF5B6495F89 /* FaceCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B383A33035E0F7E4EC6B953 /* FaceCore.swift */; };
 		16D1292BEDE5D0A21FF515AD /* ProofViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0C45D2D41BD22404B864ED8 /* ProofViews.swift */; };
 		172E57AC70E277EBCDC83066 /* Evidence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2051ABA39EF103DB82612E69 /* Evidence.swift */; };
 		1798E8913378722D5E6D88D1 /* FacePhotoImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF75E28EEF263C7133E9ACD /* FacePhotoImport.swift */; };
 		2255FA2537B2C969283A03FA /* Peptide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495F591E4702D7CEA3E9C0C9 /* Peptide.swift */; };
+		225AE4EA24FCFAD9B97163EE /* ProofViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0C45D2D41BD22404B864ED8 /* ProofViews.swift */; };
 		3015763A989EFD0358B95E3D /* FacePhotoImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF75E28EEF263C7133E9ACD /* FacePhotoImport.swift */; };
 		383F4617C4BFC0FE05EB02D4 /* Face3DModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F72334D1BEC1DD0C5B48234 /* Face3DModel.swift */; };
+		405617C0E44CF8FF6ACC4D35 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9AEF73AE123A2B5A22A115 /* Models.swift */; };
+		40A039F9854B4B38199BE456 /* EffectArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F1DFD2952CD21724F0E41B /* EffectArt.swift */; };
+		417C862B33416D7642D0EB95 /* PeptideFaceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */; };
 		43A507216C46B568198B0347 /* PeptideEvidence in Frameworks */ = {isa = PBXBuildFile; productRef = 7AE8ADBB1A7F74A19503AD3F /* PeptideEvidence */; };
 		446253729BCBEF21C7EC21E0 /* peptides.json in Resources */ = {isa = PBXBuildFile; fileRef = F471B51C78249D2A56BBDA71 /* peptides.json */; };
+		4594222689FF9ACB5721C5B9 /* sample_face.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 3A9DE10794770FD91D238DBA /* sample_face.jpg */; };
 		469AE9268E49B76015321167 /* ClaimEvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1E09596D5C873615B45323 /* ClaimEvidenceView.swift */; };
 		46E4C5824E1A05A320858A2E /* HumanFaceStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7206BD6EDBC319286BADBA10 /* HumanFaceStage.swift */; };
 		47EFCFF84FA7745CBC830EC6 /* FaceCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B383A33035E0F7E4EC6B953 /* FaceCore.swift */; };
+		48216ABE0B7B16163EA7C342 /* CheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C159CD7515E898F6EB4886 /* CheckInView.swift */; };
 		4950C91B605EA8005C2B2BB0 /* Peptide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495F591E4702D7CEA3E9C0C9 /* Peptide.swift */; };
 		4AB09A70E1AF85BD3365D681 /* evidence.json in Resources */ = {isa = PBXBuildFile; fileRef = 7DDBD7847861D6F38670DC5E /* evidence.json */; };
+		4DAE6FFECCBB6CFC5F027BD7 /* HumanHD in Frameworks */ = {isa = PBXBuildFile; productRef = 7C1CBE3A8D8BE4AF4991AB74 /* HumanHD */; };
 		543C4104E6080827192D02CB /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */; };
 		5C712B07BC9CDCCE8E9451C4 /* WhatIfEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */; };
 		5D4CA72EA616644127413D48 /* peptides.json in Resources */ = {isa = PBXBuildFile; fileRef = F471B51C78249D2A56BBDA71 /* peptides.json */; };
 		5D9B48A030A474F353D5EFBC /* FaceTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EADD89861CB4925C3D24826 /* FaceTransfer.swift */; };
+		5D9CCE956C27A5F28D46F27D /* sample_face.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 3A9DE10794770FD91D238DBA /* sample_face.jpg */; };
+		5E40E5B6D27E20A1D142130C /* StatArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48038584D05417A53A8C0904 /* StatArt.swift */; };
+		6185F1B5CD6E15007BD909BB /* ClaimEvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1E09596D5C873615B45323 /* ClaimEvidenceView.swift */; };
+		6494FFD86986BB3B2E98D1FB /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B485876AFA20405786701B /* LibraryView.swift */; };
 		7399A694221BB707E6E31895 /* Face3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B54BAD55442EEEA06D052CB2 /* Face3DView.swift */; };
 		750BAEC169043068B18524F4 /* WhatIfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559ED09427E7790B5D02C1A8 /* WhatIfView.swift */; };
 		7B7A09E0CB9E0233CDA17D80 /* PeptideFaceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */; };
+		82DC0C5672820CA6403EF616 /* evidence.json in Resources */ = {isa = PBXBuildFile; fileRef = 7DDBD7847861D6F38670DC5E /* evidence.json */; };
+		8431A104C76758B00C87D048 /* ResultsGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228224B7DD0C7ED3EC12D068 /* ResultsGallery.swift */; };
 		84D1D07427F0B0E824BA0B77 /* Face3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B54BAD55442EEEA06D052CB2 /* Face3DView.swift */; };
+		9D0BAC30A187139325EF594C /* ResultsGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228224B7DD0C7ED3EC12D068 /* ResultsGallery.swift */; };
 		A548611BD0F70DE1C93FF424 /* Face3DModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F72334D1BEC1DD0C5B48234 /* Face3DModel.swift */; };
 		AD533624E42A1B0FDF66ACFC /* FaceTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EADD89861CB4925C3D24826 /* FaceTransfer.swift */; };
 		B20A5BE6FB8D353DB10A0C5C /* EvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 379957465758BC45004AEF5F /* EvidenceView.swift */; };
 		B42290F9619F28BB946230C8 /* CheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C159CD7515E898F6EB4886 /* CheckInView.swift */; };
+		B7483D09B957D14E49E92801 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8975AA5F8E98201E85FDE8BE /* Theme.swift */; };
+		B7EEC5FD72096235DB6095E1 /* VisionRoutes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 441E7D253EF964ED543C8923 /* VisionRoutes.swift */; };
+		BC1DA5ECF3ED20156B7CB198 /* WhatIfEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */; };
+		BC2DCB7ACC52B123BBC28703 /* results_gallery.json in Resources */ = {isa = PBXBuildFile; fileRef = A9244134D4597135DC8B027A /* results_gallery.json */; };
+		C477F8031B61BED2462402E6 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */; };
+		C68271115639CD99809F002A /* EvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 379957465758BC45004AEF5F /* EvidenceView.swift */; };
 		C981FA1A6DD7B2BCBA9C03EC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B485876AFA20405786701B /* LibraryView.swift */; };
 		CE877444C905EA7D90AE8EBA /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E510E0F6848FF5D32BA11B67 /* HealthStore.swift */; };
+		CEC15CE8D95FDEB1FFE4FF4E /* DicyaninStageDirector in Frameworks */ = {isa = PBXBuildFile; productRef = 8018E12689DAABC749A6BDBD /* DicyaninStageDirector */; };
 		DE7ED13CAA0161B7F3DC3E0D /* HumanHD in Frameworks */ = {isa = PBXBuildFile; productRef = EC208D5397037604B558C684 /* HumanHD */; };
+		E12A9613CC5CF70BF1DE82AF /* Evidence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2051ABA39EF103DB82612E69 /* Evidence.swift */; };
+		E32D787E5AB9F102CF40E29C /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E510E0F6848FF5D32BA11B67 /* HealthStore.swift */; };
+		E50117243BC316570B420D56 /* EffectArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F1DFD2952CD21724F0E41B /* EffectArt.swift */; };
+		EE8E377DCE8C8A193AD2E6C0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0DFACC73A7401361D59C26AD /* Assets.xcassets */; };
+		F12868A0C8E87BEF0503A592 /* PeptidesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */; };
 		F1E0BC774D6CEC2EE7EEC2ED /* PeptidesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */; };
+		F7E70FE53CA9C04C0FA8F800 /* results_gallery.json in Resources */ = {isa = PBXBuildFile; fileRef = A9244134D4597135DC8B027A /* results_gallery.json */; };
+		F956C2A00293D565FB9EAC3F /* WhatIfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559ED09427E7790B5D02C1A8 /* WhatIfView.swift */; };
+		FB704E1864FF12918D32ED3F /* StatArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48038584D05417A53A8C0904 /* StatArt.swift */; };
 		FC55313CC4E4D01DAB450C46 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8975AA5F8E98201E85FDE8BE /* Theme.swift */; };
-		FDFD378107CF4EFA231A14AD /* HumanHD in Frameworks */ = {isa = PBXBuildFile; productRef = 7C1CBE3A8D8BE4AF4991AB74 /* HumanHD */; };
+		FDFD378107CF4EFA231A14AD /* PeptideEvidence in Frameworks */ = {isa = PBXBuildFile; productRef = CD69AAEC81B2AD420FE41B7A /* PeptideEvidence */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0DFACC73A7401361D59C26AD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0EADD89861CB4925C3D24826 /* FaceTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceTransfer.swift; sourceTree = "<group>"; };
 		128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptidesView.swift; sourceTree = "<group>"; };
 		14B485876AFA20405786701B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		1884F9BD68021A5638E5E1A0 /* Evidence */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Evidence; path = Evidence; sourceTree = SOURCE_ROOT; };
 		2051ABA39EF103DB82612E69 /* Evidence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Evidence.swift; sourceTree = "<group>"; };
+		228224B7DD0C7ED3EC12D068 /* ResultsGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsGallery.swift; sourceTree = "<group>"; };
 		2B383A33035E0F7E4EC6B953 /* FaceCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceCore.swift; sourceTree = "<group>"; };
 		2E1E09596D5C873615B45323 /* ClaimEvidenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimEvidenceView.swift; sourceTree = "<group>"; };
 		2F72334D1BEC1DD0C5B48234 /* Face3DModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Face3DModel.swift; sourceTree = "<group>"; };
+		334880636AE4A2B953B6415F /* DicyaninStageDirector */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DicyaninStageDirector; path = ../DicyaninStageDirector; sourceTree = SOURCE_ROOT; };
 		379957465758BC45004AEF5F /* EvidenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvidenceView.swift; sourceTree = "<group>"; };
+		3A9DE10794770FD91D238DBA /* sample_face.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = sample_face.jpg; sourceTree = "<group>"; };
+		441E7D253EF964ED543C8923 /* VisionRoutes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionRoutes.swift; sourceTree = "<group>"; };
 		44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfEngine.swift; sourceTree = "<group>"; };
 		45C9645BEFCCD2496CAFCF15 /* PeptideFaceVision.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PeptideFaceVision.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		48038584D05417A53A8C0904 /* StatArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatArt.swift; sourceTree = "<group>"; };
 		495F591E4702D7CEA3E9C0C9 /* Peptide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Peptide.swift; sourceTree = "<group>"; };
 		559ED09427E7790B5D02C1A8 /* WhatIfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfView.swift; sourceTree = "<group>"; };
 		6B4D11E53F1EDE0CCE6353AD /* HumanHD */ = {isa = PBXFileReference; lastKnownFileType = folder; name = HumanHD; path = ../HumanHD; sourceTree = SOURCE_ROOT; };
@@ -66,12 +102,14 @@
 		8975AA5F8E98201E85FDE8BE /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		9D1D39804D5AB9E980BA84E1 /* PeptideFace.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PeptideFace.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0C45D2D41BD22404B864ED8 /* ProofViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProofViews.swift; sourceTree = "<group>"; };
+		A9244134D4597135DC8B027A /* results_gallery.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = results_gallery.json; sourceTree = "<group>"; };
 		ABF75E28EEF263C7133E9ACD /* FacePhotoImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacePhotoImport.swift; sourceTree = "<group>"; };
 		B3C159CD7515E898F6EB4886 /* CheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInView.swift; sourceTree = "<group>"; };
 		B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptideFaceApp.swift; sourceTree = "<group>"; };
 		B54BAD55442EEEA06D052CB2 /* Face3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Face3DView.swift; sourceTree = "<group>"; };
 		CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
 		E510E0F6848FF5D32BA11B67 /* HealthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStore.swift; sourceTree = "<group>"; };
+		F2F1DFD2952CD21724F0E41B /* EffectArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectArt.swift; sourceTree = "<group>"; };
 		F471B51C78249D2A56BBDA71 /* peptides.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = peptides.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -80,7 +118,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FDFD378107CF4EFA231A14AD /* HumanHD in Frameworks */,
+				FDFD378107CF4EFA231A14AD /* PeptideEvidence in Frameworks */,
+				4DAE6FFECCBB6CFC5F027BD7 /* HumanHD in Frameworks */,
+				CEC15CE8D95FDEB1FFE4FF4E /* DicyaninStageDirector in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -111,6 +151,7 @@
 		133288F3EB148895316ACD81 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
+				334880636AE4A2B953B6415F /* DicyaninStageDirector */,
 				1884F9BD68021A5638E5E1A0 /* Evidence */,
 				6B4D11E53F1EDE0CCE6353AD /* HumanHD */,
 			);
@@ -134,6 +175,7 @@
 			isa = PBXGroup;
 			children = (
 				79736CB0C91B4011B3E40C69 /* PeptideFaceVisionApp.swift */,
+				441E7D253EF964ED543C8923 /* VisionRoutes.swift */,
 			);
 			name = Vision;
 			path = App/Vision;
@@ -142,8 +184,11 @@
 		82F30B80810985044517F7B5 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				0DFACC73A7401361D59C26AD /* Assets.xcassets */,
 				7DDBD7847861D6F38670DC5E /* evidence.json */,
 				F471B51C78249D2A56BBDA71 /* peptides.json */,
+				A9244134D4597135DC8B027A /* results_gallery.json */,
+				ED0B18283A18D7418A874924 /* SampleFaces */,
 			);
 			name = Resources;
 			path = App/Resources;
@@ -155,6 +200,7 @@
 				CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */,
 				B3C159CD7515E898F6EB4886 /* CheckInView.swift */,
 				2E1E09596D5C873615B45323 /* ClaimEvidenceView.swift */,
+				F2F1DFD2952CD21724F0E41B /* EffectArt.swift */,
 				2051ABA39EF103DB82612E69 /* Evidence.swift */,
 				379957465758BC45004AEF5F /* EvidenceView.swift */,
 				2B383A33035E0F7E4EC6B953 /* FaceCore.swift */,
@@ -165,6 +211,8 @@
 				B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */,
 				128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */,
 				A0C45D2D41BD22404B864ED8 /* ProofViews.swift */,
+				228224B7DD0C7ED3EC12D068 /* ResultsGallery.swift */,
+				48038584D05417A53A8C0904 /* StatArt.swift */,
 				8975AA5F8E98201E85FDE8BE /* Theme.swift */,
 				44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */,
 				559ED09427E7790B5D02C1A8 /* WhatIfView.swift */,
@@ -180,6 +228,14 @@
 				45C9645BEFCCD2496CAFCF15 /* PeptideFaceVision.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		ED0B18283A18D7418A874924 /* SampleFaces */ = {
+			isa = PBXGroup;
+			children = (
+				3A9DE10794770FD91D238DBA /* sample_face.jpg */,
+			);
+			path = SampleFaces;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -199,7 +255,9 @@
 			);
 			name = PeptideFaceVision;
 			packageProductDependencies = (
+				CD69AAEC81B2AD420FE41B7A /* PeptideEvidence */,
 				7C1CBE3A8D8BE4AF4991AB74 /* HumanHD */,
+				8018E12689DAABC749A6BDBD /* DicyaninStageDirector */,
 			);
 			productName = PeptideFaceVision;
 			productReference = 45C9645BEFCCD2496CAFCF15 /* PeptideFaceVision.app */;
@@ -255,6 +313,7 @@
 			mainGroup = 0AB059D855AD75B08A0F6EBE;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				49EA3FD201DB454F8DDF6390 /* XCLocalSwiftPackageReference "../DicyaninStageDirector" */,
 				7D294DEEB98CBEEEBFC03967 /* XCLocalSwiftPackageReference "../HumanHD" */,
 				03D194A833C869D947403C4F /* XCLocalSwiftPackageReference "Evidence" */,
 			);
@@ -274,8 +333,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				145808547C084DD09EAB1F86 /* Assets.xcassets in Resources */,
 				4AB09A70E1AF85BD3365D681 /* evidence.json in Resources */,
 				5D4CA72EA616644127413D48 /* peptides.json in Resources */,
+				F7E70FE53CA9C04C0FA8F800 /* results_gallery.json in Resources */,
+				5D9CCE956C27A5F28D46F27D /* sample_face.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -283,7 +345,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EE8E377DCE8C8A193AD2E6C0 /* Assets.xcassets in Resources */,
+				82DC0C5672820CA6403EF616 /* evidence.json in Resources */,
 				446253729BCBEF21C7EC21E0 /* peptides.json in Resources */,
+				BC2DCB7ACC52B123BBC28703 /* results_gallery.json in Resources */,
+				4594222689FF9ACB5721C5B9 /* sample_face.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,6 +363,7 @@
 				543C4104E6080827192D02CB /* CameraPicker.swift in Sources */,
 				B42290F9619F28BB946230C8 /* CheckInView.swift in Sources */,
 				469AE9268E49B76015321167 /* ClaimEvidenceView.swift in Sources */,
+				E50117243BC316570B420D56 /* EffectArt.swift in Sources */,
 				172E57AC70E277EBCDC83066 /* Evidence.swift in Sources */,
 				B20A5BE6FB8D353DB10A0C5C /* EvidenceView.swift in Sources */,
 				A548611BD0F70DE1C93FF424 /* Face3DModel.swift in Sources */,
@@ -312,6 +379,8 @@
 				7B7A09E0CB9E0233CDA17D80 /* PeptideFaceApp.swift in Sources */,
 				F1E0BC774D6CEC2EE7EEC2ED /* PeptidesView.swift in Sources */,
 				16D1292BEDE5D0A21FF515AD /* ProofViews.swift in Sources */,
+				9D0BAC30A187139325EF594C /* ResultsGallery.swift in Sources */,
+				FB704E1864FF12918D32ED3F /* StatArt.swift in Sources */,
 				FC55313CC4E4D01DAB450C46 /* Theme.swift in Sources */,
 				5C712B07BC9CDCCE8E9451C4 /* WhatIfEngine.swift in Sources */,
 				750BAEC169043068B18524F4 /* WhatIfView.swift in Sources */,
@@ -322,14 +391,32 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C477F8031B61BED2462402E6 /* CameraPicker.swift in Sources */,
+				48216ABE0B7B16163EA7C342 /* CheckInView.swift in Sources */,
+				6185F1B5CD6E15007BD909BB /* ClaimEvidenceView.swift in Sources */,
+				40A039F9854B4B38199BE456 /* EffectArt.swift in Sources */,
+				E12A9613CC5CF70BF1DE82AF /* Evidence.swift in Sources */,
+				C68271115639CD99809F002A /* EvidenceView.swift in Sources */,
 				383F4617C4BFC0FE05EB02D4 /* Face3DModel.swift in Sources */,
 				84D1D07427F0B0E824BA0B77 /* Face3DView.swift in Sources */,
 				47EFCFF84FA7745CBC830EC6 /* FaceCore.swift in Sources */,
 				1798E8913378722D5E6D88D1 /* FacePhotoImport.swift in Sources */,
 				5D9B48A030A474F353D5EFBC /* FaceTransfer.swift in Sources */,
+				E32D787E5AB9F102CF40E29C /* HealthStore.swift in Sources */,
 				0A73F01103234E3863B94D5D /* HumanFaceStage.swift in Sources */,
+				6494FFD86986BB3B2E98D1FB /* LibraryView.swift in Sources */,
+				405617C0E44CF8FF6ACC4D35 /* Models.swift in Sources */,
 				2255FA2537B2C969283A03FA /* Peptide.swift in Sources */,
+				417C862B33416D7642D0EB95 /* PeptideFaceApp.swift in Sources */,
 				0FBA8B2E3C8628CC65DC2898 /* PeptideFaceVisionApp.swift in Sources */,
+				F12868A0C8E87BEF0503A592 /* PeptidesView.swift in Sources */,
+				225AE4EA24FCFAD9B97163EE /* ProofViews.swift in Sources */,
+				8431A104C76758B00C87D048 /* ResultsGallery.swift in Sources */,
+				5E40E5B6D27E20A1D142130C /* StatArt.swift in Sources */,
+				B7483D09B957D14E49E92801 /* Theme.swift in Sources */,
+				B7EEC5FD72096235DB6095E1 /* VisionRoutes.swift in Sources */,
+				BC1DA5ECF3ED20156B7CB198 /* WhatIfEngine.swift in Sources */,
+				F956C2A00293D565FB9EAC3F /* WhatIfView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -380,10 +467,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/PeptideFace.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = NWR2UZ4V67;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pepsimulation reads a face photo you choose to build a 3D preview.";
+				INFOPLIST_KEY_CFBundleDisplayName = Pepsimulation;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Optional. Pepsimulation can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this device and is never uploaded.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pepsimulation reads photos you choose to use as check-ins, what-if previews and 3D previews.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -400,10 +490,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/PeptideFace.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = NWR2UZ4V67;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pepsimulation reads a face photo you choose to build a 3D preview.";
+				INFOPLIST_KEY_CFBundleDisplayName = Pepsimulation;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Optional. Pepsimulation can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this device and is never uploaded.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pepsimulation reads photos you choose to use as check-ins, what-if previews and 3D previews.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -574,6 +667,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Evidence;
 		};
+		49EA3FD201DB454F8DDF6390 /* XCLocalSwiftPackageReference "../DicyaninStageDirector" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../DicyaninStageDirector;
+		};
 		7D294DEEB98CBEEEBFC03967 /* XCLocalSwiftPackageReference "../HumanHD" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../HumanHD;
@@ -588,6 +685,14 @@
 		7C1CBE3A8D8BE4AF4991AB74 /* HumanHD */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = HumanHD;
+		};
+		8018E12689DAABC749A6BDBD /* DicyaninStageDirector */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DicyaninStageDirector;
+		};
+		CD69AAEC81B2AD420FE41B7A /* PeptideEvidence */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PeptideEvidence;
 		};
 		EC208D5397037604B558C684 /* HumanHD */ = {
 			isa = XCSwiftPackageProductDependency;
