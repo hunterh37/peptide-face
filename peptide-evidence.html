@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="PeptideEvidence, the scientific evidence and personal observation engine for Pepsimulation.">
+<meta name="description" content="PeptideEvidence helps you turn a peptide claim into a measurement you can track over time.">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="data:,">
 <title>PeptideEvidence | Pepsimulation</title>
@@ -37,7 +37,7 @@ body::before {
   pointer-events: none;
 }
 a { color: inherit; }
-a:focus-visible, input:focus-visible + label, summary:focus-visible {
+a:focus-visible, summary:focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 4px;
 }
@@ -101,22 +101,7 @@ canvas { width: 100%; height: auto; display: block; }
 h2 { font-size: clamp(2.05rem, 4.2vw, 3.5rem); line-height: 1.07; letter-spacing: -.05em; font-weight: 460; }
 .intro { max-width: 68ch; margin-top: 14px; color: var(--muted); }
 .demo { background: #0b0d12; }
-.scenarios { border: 0; padding: 0; margin: 25px 0 0; min-width: 0; }
-.scenarios legend { padding: 0; margin-bottom: 10px; font: .83rem/1.5 var(--mono); color: var(--quiet); }
-.scenarios input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.scenarios label {
-  display: inline-block;
-  padding: 9px 12px;
-  margin: 0 5px 10px 0;
-  border: 1px solid var(--line);
-  cursor: pointer;
-  background: var(--panel);
-  font: .85rem/1.45 var(--mono);
-}
-.scenarios label:hover { border-color: #6a92a4; }
-.scenarios input:checked + label { background: #182830; color: var(--cyan); border-color: #558095; }
-.case { display: none; margin-top: 10px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
-#collagen:checked ~ #case-collagen, #wrinkles:checked ~ #case-wrinkles, #heart:checked ~ #case-heart { display: block; }
+.case { margin-top: 25px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
 .case-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; background: #141820; }
 .case-head h3 { font-size: 1.15rem; font-weight: 540; }
 .case-head .meta, .result .meta { color: var(--cyan); }
@@ -125,6 +110,7 @@ h2 { font-size: clamp(2.05rem, 4.2vw, 3.5rem); line-height: 1.07; letter-spacing
 .result:last-child, .stat:last-child { border-inline-end: 0; }
 .result .meta { margin: 0; letter-spacing: 0; text-transform: none; }
 .result strong { display: block; font-size: 1.15rem; font-weight: 560; margin: 7px 0; }
+.result .readout { color: var(--cyan); font: 400 clamp(1.65rem, 3.4vw, 2.85rem)/1.2 var(--mono); letter-spacing: -.05em; }
 .result p, .note { color: var(--muted); }
 .note { margin-top: 14px; max-width: 79ch; }
 .columns { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-top: 25px; }
@@ -171,16 +157,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span> peptide evidence <span class="brand-context">/ lab</span></a>
-<div class="nav-links"><a href="#demo">claim demo</a><a href="#methods">methods</a><a href="#verification">verification</a></div>
+<div class="nav-links"><a href="#demo">wrinkle demo</a><a href="#methods">methods</a><a href="#verification">verification</a></div>
 <a class="lab-link" href="https://albusxiao.dev/">albus xiao / lab</a>
 </nav></header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="headline">
 <div><p class="kicker">Pepsimulation / Project demo</p>
 <h1 id="headline">Peptide<span>Evidence</span></h1>
-<p class="lede">PeptideEvidence checks what studies support, what your data can measure, and what changed between baseline and follow-up.</p>
+<p class="lede">Turn a peptide claim into a measurement you can track over time.</p>
 <nav class="index" aria-label="Project sections">
-<a href="#demo"><span>claim demo</span><span class="leader" aria-hidden="true"></span><small>three assessments</small></a>
+<a href="#demo"><span>wrinkle demo</span><span class="leader" aria-hidden="true"></span><small>before &amp; after</small></a>
 <a href="#methods"><span>methods</span><span class="leader" aria-hidden="true"></span><small>photos &amp; health data</small></a>
 <a href="#verification"><span>verification</span><span class="leader" aria-hidden="true"></span><small>tests &amp; limits</small></a>
 </nav></div>
@@ -192,37 +178,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 </section>
 
 <section class="section demo" id="demo" aria-labelledby="demo-title"><div class="wrap">
-<p class="kicker">Interactive demo</p>
-<h2 id="demo-title">Three questions for every claim</h2>
-<p class="intro">Switch examples to see how literature, measurement fit, and personal observations can lead to different answers for the same claim.</p>
-<fieldset class="scenarios">
-<legend>Choose a claim</legend>
-<input type="radio" name="claim" id="collagen" aria-controls="case-collagen" checked><label for="collagen">Collagen &amp; elasticity</label>
-<input type="radio" name="claim" id="wrinkles" aria-controls="case-wrinkles"><label for="wrinkles">Facial wrinkles</label>
-<input type="radio" name="claim" id="heart" aria-controls="case-heart"><label for="heart">Resting heart rate</label>
-<article class="case" id="case-collagen" aria-labelledby="collagen-title">
-<div class="case-head"><h3 id="collagen-title">Does oral collagen improve skin elasticity?</h3><span class="meta">Literature example</span></div>
+<p class="kicker">Wrinkle demo</p>
+<h2 id="demo-title">Track a wrinkle index over time</h2>
+<article class="case" aria-labelledby="wrinkles-title">
+<div class="case-head"><h3 id="wrinkles-title">Did the wrinkle index change?</h3><span class="meta">Synthetic photo example</span></div>
 <div class="results">
-<div class="result"><h4 class="meta">What did studies find?</h4><strong>Mixed evidence</strong><p>Extracted findings were checked against source materials. Independent human review is pending.</p></div>
-<div class="result"><h4 class="meta">Can the data measure it?</h4><strong>No direct measurement</strong><p>Ordinary photos and Apple Health records do not directly measure skin elasticity.</p></div>
-<div class="result"><h4 class="meta">What changed?</h4><strong>Comparison unavailable</strong><p>A baseline and follow-up comparison requires a compatible elasticity measurement.</p></div>
+<div class="result"><h4 class="meta">What we track</h4><strong>Photo-derived wrinkle index</strong><p>The index gives us a numerical proxy to compare across photo sessions.</p></div>
+<div class="result"><h4 class="meta">How we compare</h4><strong>Baseline and follow-up</strong><p>PeptideEvidence checks photo quality and aligns usable images before comparing the two periods.</p></div>
+<div class="result"><h4 class="meta">Observed change</h4><strong class="readout">−28.8%</strong><p>Change in wrinkle index in the synthetic demo.</p></div>
 </div></article>
-<article class="case" id="case-wrinkles" aria-labelledby="wrinkles-title">
-<div class="case-head"><h3 id="wrinkles-title">Did facial wrinkle measurements change?</h3><span class="meta">Synthetic photo example</span></div>
-<div class="results">
-<div class="result"><h4 class="meta">What did studies find?</h4><strong>Not assessed</strong><p>Wrinkle literature was retrieved and still awaits curation.</p></div>
-<div class="result"><h4 class="meta">Can the data measure it?</h4><strong>Photo-derived proxy</strong><p>The wrinkle index is a computational proxy. The comparison uses photos that pass quality and compatibility checks.</p></div>
-<div class="result"><h4 class="meta">What changed?</h4><strong>−28.8% wrinkle index</strong><p>The synthetic demo measured 9 photos, rejected 2, and excluded 1.</p></div>
-</div></article>
-<article class="case" id="case-heart" aria-labelledby="heart-title">
-<div class="case-head"><h3 id="heart-title">Did resting heart rate change?</h3><span class="meta">Synthetic data · Fictional compound</span></div>
-<div class="results">
-<div class="result"><h4 class="meta">What did studies find?</h4><strong>Fictional claim</strong><p>This example demonstrates how a comparison is reported for an invented compound.</p></div>
-<div class="result"><h4 class="meta">Can the data measure it?</h4><strong>Direct measurement fit</strong><p>Resting heart rate records match the outcome being compared.</p></div>
-<div class="result"><h4 class="meta">What changed?</h4><strong>−8.1% in the median</strong><p>The synthetic median went from 62.1 bpm at baseline to 57.1 bpm at follow-up.</p></div>
-</div></article>
-</fieldset>
-<p class="note">The comparison considers coverage, variability, and measurement compatibility. An observed change leaves causation unresolved.</p>
 </div></section>
 
 <section class="section wrap" id="methods" aria-labelledby="methods-title">
@@ -250,7 +214,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <div class="stat"><strong>49</strong><span>Python tests passed with the research source cache</span></div>
 <div class="stat"><strong>0.44%</strong><span>Maximum parity deviation across 18 validation photos</span></div>
 </div>
-<p class="note">Parity measures agreement between implementations. Clinical validation of the facial indices, native iOS testing, and live HealthKit imports remain unverified in the project handoff.</p>
+<p class="note">Wrinkle literature awaits curation. Parity measures agreement between implementations. Clinical validation of the facial indices, native iOS testing, and live HealthKit imports remain unverified in the project handoff.</p>
 </div></section>
 </main>
 <footer><div class="wrap"><span>Albus Xiao / PeptideEvidence</span><a href="#top">Back to top</a></div></footer>
