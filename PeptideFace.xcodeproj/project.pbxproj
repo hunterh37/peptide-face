@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		02F08CEF877350DDD285E4DA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9AEF73AE123A2B5A22A115 /* Models.swift */; };
+		14FCE4D242ECDBF5B6495F89 /* FaceCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B383A33035E0F7E4EC6B953 /* FaceCore.swift */; };
 		4950C91B605EA8005C2B2BB0 /* Peptide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495F591E4702D7CEA3E9C0C9 /* Peptide.swift */; };
 		543C4104E6080827192D02CB /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */; };
 		5C712B07BC9CDCCE8E9451C4 /* WhatIfEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */; };
@@ -23,6 +24,7 @@
 /* Begin PBXFileReference section */
 		128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptidesView.swift; sourceTree = "<group>"; };
 		14B485876AFA20405786701B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		2B383A33035E0F7E4EC6B953 /* FaceCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceCore.swift; sourceTree = "<group>"; };
 		44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfEngine.swift; sourceTree = "<group>"; };
 		495F591E4702D7CEA3E9C0C9 /* Peptide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Peptide.swift; sourceTree = "<group>"; };
 		559ED09427E7790B5D02C1A8 /* WhatIfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfView.swift; sourceTree = "<group>"; };
@@ -59,6 +61,7 @@
 			children = (
 				CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */,
 				B3C159CD7515E898F6EB4886 /* CheckInView.swift */,
+				2B383A33035E0F7E4EC6B953 /* FaceCore.swift */,
 				E510E0F6848FF5D32BA11B67 /* HealthStore.swift */,
 				14B485876AFA20405786701B /* LibraryView.swift */,
 				7E9AEF73AE123A2B5A22A115 /* Models.swift */,
@@ -153,6 +156,7 @@
 			files = (
 				543C4104E6080827192D02CB /* CameraPicker.swift in Sources */,
 				B42290F9619F28BB946230C8 /* CheckInView.swift in Sources */,
+				14FCE4D242ECDBF5B6495F89 /* FaceCore.swift in Sources */,
 				CE877444C905EA7D90AE8EBA /* HealthStore.swift in Sources */,
 				C981FA1A6DD7B2BCBA9C03EC /* LibraryView.swift in Sources */,
 				02F08CEF877350DDD285E4DA /* Models.swift in Sources */,

@@ -9,6 +9,9 @@ struct WhatIfView: View {
     @State private var source: UIImage?
     @State private var result: WhatIfResult?
     @State private var working = false
+    @State private var timeline: [TimelineFrame] = []
+    @State private var frameIndex = 3
+    @State private var upper = false
 
     var body: some View {
         ScrollView {
@@ -26,6 +29,16 @@ struct WhatIfView: View {
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                     tile("Original", image: result.original, pct: nil)
+                    if !timeline.isEmpty {
+                        Picker("Time", selection: $frameIndex) {
+                            ForEach(timeline.indices, id: \.self) { Text(timeline[$0].label).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
+                        tile(timeline[min(frameIndex, timeline.count - 1)].label, image: timeline[min(frameIndex, timeline.count - 1)].image, pct: nil)
+                        Toggle("Upper responder", isOn: $upper).onChange(of: upper) { _, _ in run() }
+                        Text("Calibrated to published trial endpoints. 6 months extrapolates past trial length.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                     ForEach(result.variants) { v in tile(v.label, image: v.image, pct: v.probability) }
                     Text("Simulated edit. Probabilities are illustrative model outputs, not a medical prediction.")
                         .font(.footnote).foregroundStyle(.secondary)
@@ -66,9 +79,12 @@ struct WhatIfView: View {
         working = true
         result = nil
         let model = peptide.whatIf
+        let profile = peptide.profile
+        let gain = upper ? 1.6 : 1.0
         Task.detached(priority: .userInitiated) {
             let out = WhatIfEngine.run(photo: image, model: model)
-            await MainActor.run { result = out; working = false }
+            let frames = profile.map { WhatIfEngine.timeline(photo: image, profile: $0, gain: gain).frames } ?? []
+            await MainActor.run { result = out; timeline = frames; working = false }
         }
     }
 }

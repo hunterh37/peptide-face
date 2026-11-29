@@ -16,7 +16,24 @@ struct WhatIfResult {
     let faceFound: Bool
 }
 
+struct TimelineFrame: Identifiable {
+    let id = UUID()
+    let label: String
+    let image: UIImage
+}
+
 enum WhatIfEngine {
+    /// Evidence-calibrated frames at 2 weeks, 1 month, 3 months, 6 months.
+    static func timeline(photo: UIImage, profile: EffectProfile, gain: Double = 1) -> (original: UIImage, frames: [TimelineFrame], faceFound: Bool) {
+        let base = normalized(photo)
+        guard let cg = base.cgImage else { return (photo, [], false) }
+        let geo = FaceCore.geometry(for: cg)
+        let frames = Timepoint.standard.map { t in
+            TimelineFrame(label: t.label, image: UIImage(cgImage: FaceCore.render(cg, geometry: geo, profile: profile, weeks: t.weeks, gainOverride: gain)))
+        }
+        return (base, frames, geo != nil)
+    }
+
     private static let context = CIContext()
 
     static func run(photo: UIImage, model: WhatIfModel) -> WhatIfResult {

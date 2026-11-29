@@ -1,0 +1,712 @@
+{
+ "collagen": {
+  "venezuelan": {
+   "w2": {
+    "wrinkle": 9.4,
+    "texture": 7.6,
+    "evenness": 4.4
+   },
+   "w4": {
+    "wrinkle": 15.4,
+    "texture": 11.1,
+    "evenness": 7.3
+   },
+   "w13": {
+    "wrinkle": 21.9,
+    "texture": 14.7,
+    "evenness": 10.3
+   },
+   "w26": {
+    "wrinkle": 22.8,
+    "texture": 15.2,
+    "evenness": 10.6
+   },
+   "w13_hi": {
+    "wrinkle": 33.6,
+    "texture": 23.8,
+    "evenness": 15.6
+   }
+  },
+  "target_w13": {
+   "wrinkle": 22.2,
+   "texture": 11.1,
+   "evenness": 6.7
+  },
+  "gambian": {
+   "w2": {
+    "wrinkle": 9.0,
+    "texture": 9.4,
+    "evenness": 10.4
+   },
+   "w4": {
+    "wrinkle": 14.3,
+    "texture": 12.7,
+    "evenness": 16.0
+   },
+   "w13": {
+    "wrinkle": 19.9,
+    "texture": 16.0,
+    "evenness": 21.5
+   },
+   "w26": {
+    "wrinkle": 20.5,
+    "texture": 16.4,
+    "evenness": 22.1
+   },
+   "w13_hi": {
+    "wrinkle": 29.2,
+    "texture": 24.9,
+    "evenness": 29.9
+   }
+  },
+  "laughing": {
+   "w2": {
+    "wrinkle": 7.9,
+    "texture": 6.1,
+    "evenness": 4.0
+   },
+   "w4": {
+    "wrinkle": 12.8,
+    "texture": 9.1,
+    "evenness": 7.2
+   },
+   "w13": {
+    "wrinkle": 18.0,
+    "texture": 11.9,
+    "evenness": 10.6
+   },
+   "w26": {
+    "wrinkle": 18.7,
+    "texture": 12.3,
+    "evenness": 10.9
+   },
+   "w13_hi": {
+    "wrinkle": 27.3,
+    "texture": 18.5,
+    "evenness": 16.2
+   }
+  },
+  "woman": {
+   "w2": {
+    "wrinkle": 6.9,
+    "texture": 6.6,
+    "evenness": 3.2
+   },
+   "w4": {
+    "wrinkle": 11.0,
+    "texture": 9.7,
+    "evenness": 4.8
+   },
+   "w13": {
+    "wrinkle": 15.1,
+    "texture": 12.8,
+    "evenness": 6.3
+   },
+   "w26": {
+    "wrinkle": 15.6,
+    "texture": 13.2,
+    "evenness": 6.5
+   },
+   "w13_hi": {
+    "wrinkle": 22.0,
+    "texture": 18.4,
+    "evenness": 8.4
+   }
+  },
+  "man": {
+   "w2": {
+    "wrinkle": 6.8,
+    "texture": 7.3,
+    "evenness": 6.0
+   },
+   "w4": {
+    "wrinkle": 10.9,
+    "texture": 10.6,
+    "evenness": 9.5
+   },
+   "w13": {
+    "wrinkle": 15.3,
+    "texture": 13.8,
+    "evenness": 12.8
+   },
+   "w26": {
+    "wrinkle": 15.8,
+    "texture": 14.2,
+    "evenness": 13.2
+   },
+   "w13_hi": {
+    "wrinkle": 22.8,
+    "texture": 21.1,
+    "evenness": 17.9
+   }
+  }
+ },
+ "ghk-cu": {
+  "venezuelan": {
+   "w2": {
+    "wrinkle": 6.2,
+    "texture": 7.1,
+    "evenness": 5.9
+   },
+   "w4": {
+    "wrinkle": 11.0,
+    "texture": 10.9,
+    "evenness": 10.6
+   },
+   "w13": {
+    "wrinkle": 18.5,
+    "texture": 16.6,
+    "evenness": 17.3
+   },
+   "w26": {
+    "wrinkle": 20.6,
+    "texture": 18.3,
+    "evenness": 19.0
+   },
+   "w13_hi": {
+    "wrinkle": 30.4,
+    "texture": 28.4,
+    "evenness": 25.5
+   }
+  },
+  "target_w13": {
+   "wrinkle": 15.4,
+   "texture": 15.4,
+   "evenness": 15.4
+  },
+  "gambian": {
+   "w2": {
+    "wrinkle": 7.1,
+    "texture": 9.2,
+    "evenness": 15.3
+   },
+   "w4": {
+    "wrinkle": 12.1,
+    "texture": 13.0,
+    "evenness": 24.7
+   },
+   "w13": {
+    "wrinkle": 19.3,
+    "texture": 18.9,
+    "evenness": 36.3
+   },
+   "w26": {
+    "wrinkle": 21.1,
+    "texture": 20.5,
+    "evenness": 38.7
+   },
+   "w13_hi": {
+    "wrinkle": 28.6,
+    "texture": 30.4,
+    "evenness": 45.4
+   }
+  },
+  "laughing": {
+   "w2": {
+    "wrinkle": 5.7,
+    "texture": 6.1,
+    "evenness": 6.2
+   },
+   "w4": {
+    "wrinkle": 10.0,
+    "texture": 9.5,
+    "evenness": 11.9
+   },
+   "w13": {
+    "wrinkle": 16.5,
+    "texture": 14.3,
+    "evenness": 19.4
+   },
+   "w26": {
+    "wrinkle": 18.2,
+    "texture": 15.6,
+    "evenness": 21.2
+   },
+   "w13_hi": {
+    "wrinkle": 25.6,
+    "texture": 23.5,
+    "evenness": 27.7
+   }
+  },
+  "woman": {
+   "w2": {
+    "wrinkle": 5.7,
+    "texture": 6.6,
+    "evenness": 5.0
+   },
+   "w4": {
+    "wrinkle": 9.7,
+    "texture": 10.1,
+    "evenness": 8.1
+   },
+   "w13": {
+    "wrinkle": 15.2,
+    "texture": 15.1,
+    "evenness": 11.6
+   },
+   "w26": {
+    "wrinkle": 16.6,
+    "texture": 16.3,
+    "evenness": 12.3
+   },
+   "w13_hi": {
+    "wrinkle": 22.4,
+    "texture": 21.7,
+    "evenness": 14.9
+   }
+  },
+  "man": {
+   "w2": {
+    "wrinkle": 5.9,
+    "texture": 6.7,
+    "evenness": 8.7
+   },
+   "w4": {
+    "wrinkle": 10.2,
+    "texture": 10.2,
+    "evenness": 14.0
+   },
+   "w13": {
+    "wrinkle": 16.3,
+    "texture": 15.1,
+    "evenness": 20.3
+   },
+   "w26": {
+    "wrinkle": 17.9,
+    "texture": 16.6,
+    "evenness": 21.7
+   },
+   "w13_hi": {
+    "wrinkle": 24.4,
+    "texture": 24.3,
+    "evenness": 26.9
+   }
+  }
+ },
+ "argireline": {
+  "venezuelan": {
+   "w2": {
+    "wrinkle": 19.8,
+    "texture": 7.2,
+    "evenness": 4.0
+   },
+   "w4": {
+    "wrinkle": 26.7,
+    "texture": 9.7,
+    "evenness": 5.5
+   },
+   "w13": {
+    "wrinkle": 29.2,
+    "texture": 10.7,
+    "evenness": 6.0
+   },
+   "w26": {
+    "wrinkle": 29.3,
+    "texture": 10.7,
+    "evenness": 6.0
+   },
+   "w13_hi": {
+    "wrinkle": 38.8,
+    "texture": 15.2,
+    "evenness": 8.5
+   }
+  },
+  "target_w13": {
+   "wrinkle": 34.6,
+   "texture": 5.8,
+   "evenness": 0.0
+  },
+  "gambian": {
+   "w2": {
+    "wrinkle": 16.3,
+    "texture": 6.4,
+    "evenness": 5.4
+   },
+   "w4": {
+    "wrinkle": 21.5,
+    "texture": 8.5,
+    "evenness": 6.8
+   },
+   "w13": {
+    "wrinkle": 23.7,
+    "texture": 9.4,
+    "evenness": 7.3
+   },
+   "w26": {
+    "wrinkle": 23.7,
+    "texture": 9.4,
+    "evenness": 7.3
+   },
+   "w13_hi": {
+    "wrinkle": 31.5,
+    "texture": 13.5,
+    "evenness": 9.3
+   }
+  },
+  "laughing": {
+   "w2": {
+    "wrinkle": 15.5,
+    "texture": 4.9,
+    "evenness": 2.5
+   },
+   "w4": {
+    "wrinkle": 21.0,
+    "texture": 6.7,
+    "evenness": 3.5
+   },
+   "w13": {
+    "wrinkle": 23.2,
+    "texture": 7.4,
+    "evenness": 3.9
+   },
+   "w26": {
+    "wrinkle": 23.2,
+    "texture": 7.4,
+    "evenness": 3.9
+   },
+   "w13_hi": {
+    "wrinkle": 31.5,
+    "texture": 10.9,
+    "evenness": 5.7
+   }
+  },
+  "woman": {
+   "w2": {
+    "wrinkle": 12.3,
+    "texture": 6.0,
+    "evenness": 2.6
+   },
+   "w4": {
+    "wrinkle": 16.5,
+    "texture": 8.0,
+    "evenness": 3.5
+   },
+   "w13": {
+    "wrinkle": 18.3,
+    "texture": 8.8,
+    "evenness": 4.0
+   },
+   "w26": {
+    "wrinkle": 18.3,
+    "texture": 8.8,
+    "evenness": 4.0
+   },
+   "w13_hi": {
+    "wrinkle": 25.3,
+    "texture": 12.5,
+    "evenness": 5.6
+   }
+  },
+  "man": {
+   "w2": {
+    "wrinkle": 11.7,
+    "texture": 7.2,
+    "evenness": 4.2
+   },
+   "w4": {
+    "wrinkle": 15.8,
+    "texture": 9.6,
+    "evenness": 5.6
+   },
+   "w13": {
+    "wrinkle": 17.4,
+    "texture": 10.6,
+    "evenness": 6.2
+   },
+   "w26": {
+    "wrinkle": 17.4,
+    "texture": 10.6,
+    "evenness": 6.2
+   },
+   "w13_hi": {
+    "wrinkle": 24.0,
+    "texture": 15.2,
+    "evenness": 8.6
+   }
+  }
+ },
+ "matrixyl": {
+  "venezuelan": {
+   "w2": {
+    "wrinkle": 5.2,
+    "texture": 5.4,
+    "evenness": 2.2
+   },
+   "w4": {
+    "wrinkle": 9.3,
+    "texture": 8.4,
+    "evenness": 4.0
+   },
+   "w13": {
+    "wrinkle": 15.7,
+    "texture": 12.7,
+    "evenness": 6.9
+   },
+   "w26": {
+    "wrinkle": 17.4,
+    "texture": 13.8,
+    "evenness": 7.6
+   },
+   "w13_hi": {
+    "wrinkle": 24.7,
+    "texture": 18.9,
+    "evenness": 10.7
+   }
+  },
+  "target_w13": {
+   "wrinkle": 15.4,
+   "texture": 10.2,
+   "evenness": 4.1
+  },
+  "gambian": {
+   "w2": {
+    "wrinkle": 5.0,
+    "texture": 7.0,
+    "evenness": 5.5
+   },
+   "w4": {
+    "wrinkle": 8.8,
+    "texture": 10.2,
+    "evenness": 9.4
+   },
+   "w13": {
+    "wrinkle": 14.4,
+    "texture": 14.3,
+    "evenness": 15.0
+   },
+   "w26": {
+    "wrinkle": 15.8,
+    "texture": 15.3,
+    "evenness": 16.3
+   },
+   "w13_hi": {
+    "wrinkle": 21.7,
+    "texture": 20.1,
+    "evenness": 21.5
+   }
+  },
+  "laughing": {
+   "w2": {
+    "wrinkle": 4.3,
+    "texture": 4.4,
+    "evenness": 1.8
+   },
+   "w4": {
+    "wrinkle": 7.7,
+    "texture": 6.8,
+    "evenness": 3.5
+   },
+   "w13": {
+    "wrinkle": 13.0,
+    "texture": 10.4,
+    "evenness": 6.7
+   },
+   "w26": {
+    "wrinkle": 14.4,
+    "texture": 11.4,
+    "evenness": 7.5
+   },
+   "w13_hi": {
+    "wrinkle": 20.1,
+    "texture": 15.2,
+    "evenness": 11.0
+   }
+  },
+  "woman": {
+   "w2": {
+    "wrinkle": 3.9,
+    "texture": 4.3,
+    "evenness": 1.8
+   },
+   "w4": {
+    "wrinkle": 6.7,
+    "texture": 6.8,
+    "evenness": 3.2
+   },
+   "w13": {
+    "wrinkle": 11.0,
+    "texture": 10.2,
+    "evenness": 5.1
+   },
+   "w26": {
+    "wrinkle": 12.1,
+    "texture": 11.0,
+    "evenness": 5.7
+   },
+   "w13_hi": {
+    "wrinkle": 16.4,
+    "texture": 14.6,
+    "evenness": 7.7
+   }
+  },
+  "man": {
+   "w2": {
+    "wrinkle": 3.6,
+    "texture": 5.5,
+    "evenness": 3.0
+   },
+   "w4": {
+    "wrinkle": 6.5,
+    "texture": 7.7,
+    "evenness": 5.5
+   },
+   "w13": {
+    "wrinkle": 10.9,
+    "texture": 11.6,
+    "evenness": 9.1
+   },
+   "w26": {
+    "wrinkle": 12.0,
+    "texture": 12.5,
+    "evenness": 10.0
+   },
+   "w13_hi": {
+    "wrinkle": 16.7,
+    "texture": 17.0,
+    "evenness": 13.2
+   }
+  }
+ },
+ "bpc-157": {
+  "venezuelan": {
+   "w2": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w4": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w26": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13_hi": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   }
+  },
+  "target_w13": {
+   "wrinkle": 0.0,
+   "texture": 0.0,
+   "evenness": 0.0
+  },
+  "gambian": {
+   "w2": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w4": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w26": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13_hi": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   }
+  },
+  "laughing": {
+   "w2": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w4": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w26": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13_hi": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   }
+  },
+  "woman": {
+   "w2": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w4": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w26": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13_hi": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   }
+  },
+  "man": {
+   "w2": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w4": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w26": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   },
+   "w13_hi": {
+    "wrinkle": 0.0,
+    "texture": 0.0,
+    "evenness": 0.0
+   }
+  }
+ }
+}
