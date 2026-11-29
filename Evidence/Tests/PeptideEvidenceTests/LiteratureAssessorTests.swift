@@ -204,6 +204,52 @@ final class LiteratureAssessorTests: XCTestCase {
         XCTAssertEqual(a.status, .notAssessed)
     }
 
+    func testUncuratedClaimIsNotAssessedEvenAfterCompletedRetrieval() {
+        let wrinkles = collagenClaim(endpoint: "skin_wrinkles", direction: .decrease)
+        let a = assessor.assess(claim: wrinkles, retrieval: completedRetrieval, studies: [], curation: .notStarted)
+        XCTAssertEqual(a.status, .notAssessed)
+        XCTAssertNotEqual(a.status, .noRelevantEvidenceFound)
+        XCTAssertEqual(a.headline,
+                       "Not assessed. 1 record was retrieved for this claim but has not been extracted and reviewed yet.")
+        XCTAssertEqual(a.retrieval, completedRetrieval)
+        XCTAssertTrue(a.operationalErrors.isEmpty, "not curated is not a retrieval problem")
+        XCTAssertTrue(a.qualifiers.contains { $0.code == "not_curated" && $0.text.contains("pubmed 1") })
+        XCTAssertNil(a.track2.verdict, "an uncurated claim is never exported as no_evidence_found")
+        // The same empty study list after curation is a finding.
+        XCTAssertEqual(assessor.assess(claim: wrinkles, retrieval: completedRetrieval, studies: []).status,
+                       .noRelevantEvidenceFound)
+        // An unknown curation state is not curated, whatever studies are passed.
+        XCTAssertEqual(assessor.assess(claim: wrinkles, retrieval: completedRetrieval,
+                                       studies: [study("a", endpoint: "skin_wrinkles")], curation: .unknown).status,
+                       .notAssessed)
+        // A failed retrieval still reports the failure first.
+        let failed = RetrievalRecord(status: .failed, retrievedAt: nil, searches: [], problems: ["pubmed: offline"])
+        let f = assessor.assess(claim: wrinkles, retrieval: failed, studies: [], curation: .notStarted)
+        XCTAssertEqual(f.status, .notAssessed)
+        XCTAssertTrue(f.headline.contains("retrieval failed"))
+    }
+
+    func testBundledWrinkleClaimIsNotAssessedUntilCurated() throws {
+        let claim = try XCTUnwrap(bundle.claim("collagen-oral-facial-wrinkles"))
+        XCTAssertEqual(claim.curationStatus, .notStarted)
+        XCTAssertEqual(claim.retrieval.status, .completed)
+        let a = assessor.assess(claimId: claim.id)
+        XCTAssertEqual(a.status, .notAssessed)
+        XCTAssertNotEqual(a.status, .noRelevantEvidenceFound)
+        XCTAssertEqual(a.retrieval, claim.retrieval)
+        let n = claim.retrieval.searches.reduce(0) { $0 + $1.retrievedCount }
+        XCTAssertGreaterThan(n, 0)
+        XCTAssertEqual(a.headline,
+                       "Not assessed. \(n) records were retrieved for this claim but have not been extracted and reviewed yet.")
+        XCTAssertTrue(a.appraisals.isEmpty)
+        XCTAssertTrue(a.operationalErrors.isEmpty)
+        XCTAssertEqual(a.coverage?.curatedStudies, 0)
+        XCTAssertNil(a.track2.verdict)
+        XCTAssertTrue(a.track2.note.contains("status=not_assessed"))
+        // The comparison engine reports the same.
+        XCTAssertEqual(ClaimComparisonEngine(bundle: bundle).assessLiterature(claimId: claim.id).status, .notAssessed)
+    }
+
     func testVagueClaimIsTooVague() {
         let a = assessor.assess(claimId: "collagen-vague-skin-health")
         XCTAssertEqual(a.status, .claimTooVague)

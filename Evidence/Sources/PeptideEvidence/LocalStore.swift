@@ -35,12 +35,14 @@ public enum LocalPersonalData {
     }
 
     /// Deletes this subsystem's copies of personal data (imported observations, exposure
-    /// records). It never deletes anything from Apple Health. An import running at the
-    /// same time writes nothing (see `ObservationStore.generation`).
+    /// records, facial measurements and the participant id). It never deletes anything from
+    /// Apple Health or the check-in photos themselves. An import running at the same time
+    /// writes nothing (see `ObservationStore.generation`).
     public static func removeAll(in directory: URL? = nil) throws {
         let dir = try directory ?? self.directory()
         try ObservationStore.shared(fileURL: dir.appendingPathComponent(ObservationStore.fileName)).removeAll()
         try ProtectedFile.remove(dir.appendingPathComponent(ExposureStore.fileName))
+        try FacialMeasurementStore.shared(fileURL: dir.appendingPathComponent(FacialMeasurementStore.fileName)).removeAll()
     }
 }
 

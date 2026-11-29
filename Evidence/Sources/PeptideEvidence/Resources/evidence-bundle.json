@@ -1,5 +1,5 @@
 {
- "bundleVersion": "2026-11-29.b0a88485",
+ "bundleVersion": "2026-11-29.22f90205",
  "claims": [
   {
    "assessable": true,
@@ -45,6 +45,7 @@
      "PMID:41918155"
     ]
    },
+   "curation": "curated",
    "endpoint": {
     "claimedDirection": "increase",
     "endpointId": "skin_elasticity"
@@ -323,6 +324,277 @@
    "vaguenessReasons": []
   },
   {
+   "assessable": true,
+   "compound": {
+    "formulation": "hydrolyzed_collagen_peptides",
+    "route": "oral",
+    "substanceId": "collagen_hydrolysate"
+   },
+   "coverage": {
+    "curatedStudies": 0,
+    "europePmcOnlyRecordsBySource": {
+     "AGR": 3,
+     "PAT": 12,
+     "PPR": 2
+    },
+    "humanTrialRecords": 18,
+    "note": "Curation has not started: none of the 85 retrieved PubMed records (18 trial records and 3 reviews among them) or the Europe PMC-only records has been extracted or reviewed, so no study result is reported for this claim yet.",
+    "pubmedRecords": 85,
+    "retrievedPublications": 102,
+    "screenedOut": 0,
+    "uncuratedSynthesisRecords": [
+     "PMID:33742704",
+     "PMID:41924746",
+     "PMID:42342959"
+    ],
+    "uncuratedTrialRecords": [
+     "PMID:24401291",
+     "PMID:26840887",
+     "PMID:29949889",
+     "PMID:31221944",
+     "PMID:31627309",
+     "PMID:32120787",
+     "PMID:32530124",
+     "PMID:32799362",
+     "PMID:34443468",
+     "PMID:36516059",
+     "PMID:36916504",
+     "PMID:37822045",
+     "PMID:38931263",
+     "PMID:39143887",
+     "PMID:40586182",
+     "PMID:40806423",
+     "PMID:40935395",
+     "PMID:41918155"
+    ]
+   },
+   "curation": "not_started",
+   "endpoint": {
+    "claimedDirection": "decrease",
+    "endpointId": "skin_wrinkles"
+   },
+   "excludedRecords": [],
+   "id": "collagen-oral-facial-wrinkles",
+   "isSynthetic": false,
+   "population": {
+    "ageMax": null,
+    "ageMin": 18,
+    "description": "Adults",
+    "sex": "any"
+   },
+   "registrations": {
+    "linkedToCuratedStudies": [],
+    "matched": 83,
+    "note": "Registrations are listed to show what was studied, not what was found. A registration without posted or published results is never counted as evidence.",
+    "possiblyRelevant": [
+     {
+      "hasResults": false,
+      "nctId": "NCT03811756",
+      "overallStatus": "COMPLETED",
+      "title": "The Effect of 12-week Dietary Intake of Syrup Containing CoQ10 and Collagen on Dermis Density and Other Skin Parameters"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT04249128",
+      "overallStatus": "COMPLETED",
+      "title": "Nourishing Hair, Skin & Nails Supplement Study (Derm Aid)"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT04266405",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy Testing of Collagen and Zhuyin Drinks"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT04449159",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy of Vinh Wellness Collagen on Skin Health"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT04709588",
+      "overallStatus": "COMPLETED",
+      "title": "Hydrolyzed Collagen Combined With Djulis and Green Caviar Improve Skin Condition"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT04878536",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy Testing of Collagen Elixir"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT04996043",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy Testing of Collagen Peptide Drink"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT05182814",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy Testing of Collagen Drink on Skin Beauty and Sleep Aid"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT05376657",
+      "overallStatus": "COMPLETED",
+      "title": "Evaluation of Antioxidant and Skin Beauty Effects of Cherry Collagen Drink"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT05613660",
+      "overallStatus": "COMPLETED",
+      "title": "A Proof of Science, Dose-Response Study to Evaluate the Safety, Efficacy of Different Dosages of Test Treatments"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT05670977",
+      "overallStatus": "COMPLETED",
+      "title": "Improved Skin Anti-aging Outcomes Associated With Collagen Fortified Consumption In 30 to 50-Year-old Women"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT05682092",
+      "overallStatus": "COMPLETED",
+      "title": "Study of Collagen Efficacy on Skin Anti-aging in 30 to 50-Year-Old Women"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT05789368",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy Testing of VeCollal Products"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT05988554",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy Testing of Hibiscus Sabdariffa Extract and Collagen Products"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT06194487",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy Evaluation of Collagen Drink Products"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT06306105",
+      "overallStatus": "COMPLETED",
+      "title": "Assessment of Anti-aging Efficacy of Marine Collagen Peptides"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT06321770",
+      "overallStatus": "COMPLETED",
+      "title": "Oral Supplementation With Active Collagen Peptides and Skin Health Improvement"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT06579742",
+      "overallStatus": "UNKNOWN",
+      "title": "A Clinical Trial to Examine the Efficacy of a Supplement to Support Healthy Hair and Skin"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT06603194",
+      "overallStatus": "UNKNOWN",
+      "title": "Benefit of Bovine or Marine Collagen Vs. Placebo on Skin, Hair, Nails and Whole Body Health in Healthy Adults"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT06771388",
+      "overallStatus": "COMPLETED",
+      "title": "Efficacy Evaluation of Avance QQ Collagen for Skin Beautification"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT06900660",
+      "overallStatus": "COMPLETED",
+      "title": "Evaluation of the Skin-Beautifying Effects of Collagen Drinks"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT07473037",
+      "overallStatus": "NOT_YET_RECRUITING",
+      "title": "Efficacy of a Combined Oral and Topical Collagen Regimen Compared to Topical Collagen or Oral Collagen Regimens in Women With Skin Ageing Signs"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT07516756",
+      "overallStatus": "COMPLETED",
+      "title": "Effect of Collagen Peptides on Skin Health: A Clinical Trial"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT07521423",
+      "overallStatus": "COMPLETED",
+      "title": "Effects of a Dietary Supplement on Collagen Production and Evaluation of Its Regenerative and Anti-Ageing Propertiess"
+     },
+     {
+      "hasResults": false,
+      "nctId": "NCT07746076",
+      "overallStatus": "NOT_YET_RECRUITING",
+      "title": "A Clinical Trial to Evaluate the Effects of Naila's Collagen Marine Plus Food Supplement on Skin Hydration, Elasticity, Fine Lines and Wrinkles, and Hair and Nail Health"
+     }
+    ],
+    "withPostedResults": 5
+   },
+   "retrieval": {
+    "problems": [],
+    "retrievedAt": "2026-11-29T22:01:51Z",
+    "searches": [
+     {
+      "error": null,
+      "hitCount": 85,
+      "parameters": {
+       "retmax": "200",
+       "term": "(\"collagen peptide\"[tiab] OR \"collagen peptides\"[tiab] OR \"collagen hydrolysate\"[tiab] OR \"collagen hydrolysates\"[tiab] OR \"hydrolyzed collagen\"[tiab] OR \"hydrolysed collagen\"[tiab] OR \"collagen tripeptide\"[tiab] OR \"collagen supplement\"[tiab] OR \"collagen supplementation\"[tiab] OR \"oral collagen\"[tiab]) AND (wrinkle[tiab] OR wrinkles[tiab] OR wrinkling[tiab] OR wrinkled[tiab])"
+      },
+      "retrievedCount": 85,
+      "source": "pubmed",
+      "status": "completed",
+      "truncated": false
+     },
+     {
+      "error": null,
+      "hitCount": 94,
+      "parameters": {
+       "maxResults": "200",
+       "query": "(TITLE_ABS:\"collagen peptide\" OR TITLE_ABS:\"collagen peptides\" OR TITLE_ABS:\"collagen hydrolysate\" OR TITLE_ABS:\"hydrolyzed collagen\" OR TITLE_ABS:\"hydrolysed collagen\" OR TITLE_ABS:\"collagen tripeptide\" OR TITLE_ABS:\"collagen supplementation\" OR TITLE_ABS:\"oral collagen\") AND (TITLE_ABS:wrinkle OR TITLE_ABS:wrinkles OR TITLE_ABS:wrinkling OR TITLE_ABS:wrinkled)",
+       "resultType": "core"
+      },
+      "retrievedCount": 94,
+      "source": "europepmc",
+      "status": "completed",
+      "truncated": false
+     },
+     {
+      "error": null,
+      "hitCount": 83,
+      "parameters": {
+       "maxResults": "200",
+       "query.intr": "collagen",
+       "query.outc": "wrinkles"
+      },
+      "retrievedCount": 83,
+      "source": "clinicaltrials.gov",
+      "status": "completed",
+      "truncated": false
+     }
+    ],
+    "status": "completed"
+   },
+   "studyIds": [],
+   "text": "Oral hydrolyzed collagen for 8–12 weeks reduces facial wrinkles in adults.",
+   "timeHorizon": {
+    "description": "8 to 12 weeks of oral intake",
+    "maxDays": 84,
+    "minDays": 56
+   },
+   "vaguenessReasons": []
+  },
+  {
    "assessable": false,
    "compound": {
     "formulation": "unspecified",
@@ -330,6 +602,7 @@
     "substanceId": "collagen_hydrolysate"
    },
    "coverage": null,
+   "curation": "not_started",
    "endpoint": null,
    "excludedRecords": [],
    "id": "collagen-vague-skin-health",
@@ -352,7 +625,7 @@
    ]
   }
  ],
- "contentHash": "sha256:b0a88485e5a02a7b448b7be373a6851d2f80337aab9098125cdb69614e461ec0",
+ "contentHash": "sha256:22f90205e56f847101ed520a76d47bff4aeef731305ea6549f47b9ec744d457c",
  "endpoints": [
   {
    "category": "skin_biomechanics",
@@ -364,7 +637,76 @@
     "Other instrument-based viscoelasticity measurements on facial or forearm skin"
    ],
    "metricRoles": [],
-   "notMeasurableExplanation": "Studies measure skin elasticity with an instrument applied to the skin, usually in a clinic. No Apple Health data type measures skin mechanics, so resting heart rate, sleep or step data cannot show whether skin elasticity changed.",
+   "notMeasurableExplanation": "Studies measure skin elasticity with a suction or torsion device applied to the skin, such as a Cutometer, usually in a clinic. No Apple Health data type measures skin mechanics, so resting heart rate, sleep or step data cannot show whether skin elasticity changed. Photos cannot measure it either: a photo shows the skin surface, not how the skin stretches and recoils.",
+   "unit": null
+  },
+  {
+   "category": "skin_topography",
+   "id": "skin_wrinkles",
+   "improvementDirection": "decrease",
+   "label": "Facial wrinkles",
+   "measurementMethods": [
+    "3D skin surface topography (fringe-projection or stereo imaging such as PRIMOS or Antera 3D, or Visioscan skin surface imaging), reporting wrinkle depth, volume or surface parameters",
+    "Standardised facial image analysis (for example VISIA), reporting wrinkle counts or scores",
+    "Expert visual grading of wrinkles against a photographic or descriptive scale"
+   ],
+   "metricRoles": [
+    {
+     "metricId": "facial_wrinkle_index",
+     "rationale": "Crease energy in the wrinkle zones of standardised iPhone photos taken with one camera setup. It is an index, not wrinkle depth or volume measured by 3D skin topography, so it stands in for the endpoint without measuring it.",
+     "role": "proxy"
+    },
+    {
+     "metricId": "facial_wrinkle_area",
+     "rationale": "Share of the wrinkle-zone area with visible creases in the same photos. Shown next to the result to explain it, never used as the result.",
+     "role": "context"
+    },
+    {
+     "metricId": "facial_roughness_index",
+     "rationale": "Fine surface texture in the same photos. Shown next to the result to explain it, never used as the result.",
+     "role": "context"
+    }
+   ],
+   "notMeasurableExplanation": null,
+   "unit": null
+  },
+  {
+   "category": "skin_topography",
+   "id": "skin_roughness",
+   "improvementDirection": "decrease",
+   "label": "Skin roughness",
+   "measurementMethods": [
+    "3D skin surface topography (PRIMOS, Antera 3D) or skin surface imaging (Visioscan), reporting roughness parameters such as Ra or Rz",
+    "Profilometry of silicone skin replicas"
+   ],
+   "metricRoles": [
+    {
+     "metricId": "facial_roughness_index",
+     "rationale": "Fine-texture energy in standardised iPhone photos taken with one camera setup. It is an index, not a roughness parameter measured by skin topography, so it stands in for the endpoint without measuring it.",
+     "role": "proxy"
+    }
+   ],
+   "notMeasurableExplanation": null,
+   "unit": null
+  },
+  {
+   "category": "skin_pigmentation",
+   "id": "skin_tone_unevenness",
+   "improvementDirection": "decrease",
+   "label": "Skin tone unevenness (blotches, spots, redness)",
+   "measurementMethods": [
+    "Standardised facial image analysis (for example VISIA spots, brown spots or red areas)",
+    "Colorimetry or spectrophotometry (for example melanin and erythema indices)",
+    "Expert visual grading of pigmentation or redness"
+   ],
+   "metricRoles": [
+    {
+     "metricId": "facial_blotchiness_index",
+     "rationale": "Colour blotchiness and dark spots in standardised iPhone photos taken with one camera setup; lower is more even, the same direction as this endpoint. It is an index, not a colorimeter or VISIA measurement, so it stands in for the endpoint without measuring it.",
+     "role": "proxy"
+    }
+   ],
+   "notMeasurableExplanation": null,
    "unit": null
   },
   {
@@ -448,7 +790,7 @@
    "unit": "count"
   }
  ],
- "generatedAt": "2026-11-29T18:34:25Z",
+ "generatedAt": "2026-11-29T22:01:51Z",
  "generator": {
   "name": "pe_pipeline",
   "starterCommit": "6db89675784e4aff02e4c6ada758a9070534c54c",

@@ -14,6 +14,9 @@ public enum SampleExclusion: String, Codable, Sendable, CaseIterable {
     case invalidInterval = "invalid_interval"
     /// Outside the plausible range (see AnalysisPolicy), or longer than 24 hours of sleep.
     case implausibleValue = "implausible_value"
+    /// A photo from a camera setup other than the main one. Photos from different cameras
+    /// (front/back, other phone) are never compared.
+    case otherCameraSetup = "other_camera_setup"
 }
 
 /// One value per calendar day, from exactly one source.
@@ -76,12 +79,16 @@ public enum DailyAggregator {
 
     public static func series(metric: MetricID, observations: [HealthObservation], timeZone: TimeZone,
                               policy: AnalysisPolicy = .default) -> DailySeries {
-        let (samples, excluded, names) = normalize(observations, metric: metric, policy: policy)
+        var (samples, excluded, names) = normalize(observations, metric: metric, policy: policy)
         let values: [LocalDate: DailyValue]
         switch metric {
         case .restingHeartRate: values = restingHeartRate(samples, timeZone)
         case .stepCount: values = steps(samples, timeZone)
         case .sleepAnalysis: values = sleep(samples, timeZone, boundaryHour: policy.sleepDayBoundaryHour)
+        default:
+            let (photoValues, otherSetups) = photos(samples, timeZone)
+            values = photoValues
+            if otherSetups > 0 { excluded[.otherCameraSetup, default: 0] += otherSetups }
         }
         return DailySeries(metric: metric, unit: MetricCatalog.definition(metric).dailyValueUnit,
                            values: values, excluded: excluded, sourceNames: names)
@@ -118,6 +125,11 @@ public enum DailyAggregator {
                 guard o.end > o.start else { drop(.invalidInterval); continue }
                 guard o.end.timeIntervalSince(o.start) <= 24 * 3600 else { drop(.implausibleValue); continue }
                 out.append(Sample(sourceId: o.source.sourceId, start: o.start, end: o.end, value: 0, sleep: category))
+            default: // photo metrics: one value per photo, in the metric's own unit
+                guard case let .quantity(raw, unit) = o.value else { drop(.wrongValueKind); continue }
+                guard unit == MetricCatalog.definition(metric).canonicalUnit else { drop(.incompatibleUnit); continue }
+                guard raw.isFinite, raw >= 0 else { drop(.implausibleValue); continue }
+                out.append(Sample(sourceId: o.source.sourceId, start: o.start, end: o.end, value: raw, sleep: nil))
             }
             names[o.source.sourceId] = o.source.name
         }
@@ -189,6 +201,22 @@ public enum DailyAggregator {
             out[night] = DailyValue(day: night, value: minutes, sourceId: source, sampleCount: intervals.count)
         }
         return out
+    }
+
+    /// Photo metrics. The main camera setup (the one with photos on the most days) is the only
+    /// one used; photos from other setups are counted as excluded. Day value = median of that
+    /// day's photos, so several photos at one check-in reduce noise without counting extra days.
+    static func photos(_ samples: [Sample], _ tz: TimeZone) -> ([LocalDate: DailyValue], Int) {
+        var perDay: [LocalDate: [String: [Double]]] = [:]
+        for s in samples { perDay[LocalDate(s.start, in: tz), default: [:]][s.sourceId, default: []].append(s.value) }
+        guard let main = ranking(perDay.mapValues { Set($0.keys) }).first else { return ([:], 0) }
+        var out: [LocalDate: DailyValue] = [:]
+        for (day, bySetup) in perDay {
+            if let vals = bySetup[main] {
+                out[day] = DailyValue(day: day, value: Stats.median(vals), sourceId: main, sampleCount: vals.count)
+            }
+        }
+        return (out, samples.filter { $0.sourceId != main }.count)
     }
 
     // MARK: Helpers

@@ -349,7 +349,7 @@ final class StoreAndImportTests: XCTestCase {
         let engine = ClaimComparisonEngine(bundle: try bundled())
         let lmw = try XCTUnwrap(AppCatalogAdapter.compound(forPeptideId: "collagen-lmw", catalogueRoute: "Oral"))
         XCTAssertEqual(engine.bundle.claims(forSubstance: lmw.substanceId).map(\.id),
-                       ["collagen-oral-skin-elasticity", "collagen-vague-skin-health"])
+                       ["collagen-oral-skin-elasticity", "collagen-oral-facial-wrinkles", "collagen-vague-skin-health"])
     }
 }
 

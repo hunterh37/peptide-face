@@ -45,6 +45,9 @@ targets:
         NSHealthShareUsageDescription: "Optional. Pepsimulation can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this iPhone and is never uploaded."
     entitlements:
       path: App/PeptideFace.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
   PeptideFaceVision:
     type: application
     platform: visionOS

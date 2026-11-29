@@ -20,6 +20,11 @@ from .validate import ValidationReport, validate_study
 BUNDLE_SCHEMA_VERSION = "1.0.0"
 TRIAL_TYPES = {"Randomized Controlled Trial", "Clinical Trial", "Controlled Clinical Trial"}
 UNIT_DAYS = {"day": 1, "week": 7, "month": 30}
+# Claim-level curation state, shipped in the bundle. "not_started": records were retrieved but
+# none has been extracted or reviewed, so the app reports "not assessed" (never "no evidence").
+# "curated": extractions exist and the assessment rules apply. Without an explicit value a claim
+# is "curated" only if data/curation/<id>.json exists.
+CURATION_STATES = ("not_started", "curated")
 
 NOTICE = (
     "Public research summaries prepared for a hackathon prototype. Not medical advice. "
@@ -170,7 +175,8 @@ def _retrieval_summary(snapshot: dict[str, Any] | None) -> dict[str, Any]:
 SYNTHESIS_TYPES = {"Meta-Analysis", "Systematic Review"}
 
 
-def _coverage(snapshot: dict[str, Any], curated: set[str], excluded: set[str]) -> dict[str, Any]:
+def _coverage(snapshot: dict[str, Any], curated: set[str], excluded: set[str],
+              curation_state: str = "curated") -> dict[str, Any]:
     pubmed = snapshot["records"]["pubmed"]
     trials = sorted(p for p, r in pubmed.items() if TRIAL_TYPES & set(r.get("publication_types", [])))
     syntheses = sorted(p for p, r in pubmed.items() if SYNTHESIS_TYPES & set(r.get("publication_types", [])))
@@ -181,6 +187,20 @@ def _coverage(snapshot: dict[str, Any], curated: set[str], excluded: set[str]) -
         if all(r.startswith("europepmc:") for r in pub["records"]):
             src = pub["records"][0].split(":")[1]
             epmc_only[src] = epmc_only.get(src, 0) + 1
+    note = (
+        f"{len(curated)} of {len(pubmed)} retrieved PubMed records were extracted in detail. "
+        f"{len(uncurated)} trial records and {len(uncurated_syn)} reviews were retrieved but not "
+        "extracted. The assessment covers the extracted studies only: a documented sample of the "
+        "literature, not a full systematic review. Europe PMC records not indexed in PubMed "
+        "(patents, agricultural records, preprints) were not extracted."
+    )
+    if curation_state == "not_started":
+        note = (
+            f"Curation has not started: none of the {len(pubmed)} retrieved PubMed records "
+            f"({len(uncurated)} trial records and {len(uncurated_syn)} reviews among them) or the "
+            "Europe PMC-only records has been extracted or reviewed, so no study result is reported "
+            "for this claim yet."
+        )
     return {
         "retrievedPublications": len(snapshot["publications"]),
         "pubmedRecords": len(pubmed),
@@ -190,13 +210,7 @@ def _coverage(snapshot: dict[str, Any], curated: set[str], excluded: set[str]) -
         "uncuratedTrialRecords": uncurated,
         "uncuratedSynthesisRecords": uncurated_syn,
         "europePmcOnlyRecordsBySource": dict(sorted(epmc_only.items())),
-        "note": (
-            f"{len(curated)} of {len(pubmed)} retrieved PubMed records were extracted in detail. "
-            f"{len(uncurated)} trial records and {len(uncurated_syn)} reviews were retrieved but not "
-            "extracted. The assessment covers the extracted studies only: a documented sample of the "
-            "literature, not a full systematic review. Europe PMC records not indexed in PubMed "
-            "(patents, agricultural records, preprints) were not extracted."
-        ),
+        "note": note,
     }
 
 
@@ -223,6 +237,22 @@ def _registrations(snapshot: dict[str, Any], studies: list[dict[str, Any]]) -> d
         "note": ("Registrations are listed to show what was studied, not what was found. A registration "
                  "without posted or published results is never counted as evidence."),
     }
+
+
+def _curation_state(claim: dict[str, Any], has_file: bool, curation: dict[str, Any],
+                    report: ValidationReport) -> str:
+    """The claim's curation state; contradictions between claims.json and data/curation/ are errors."""
+    cid = claim["id"]
+    state = claim.get("curation") or ("curated" if has_file else "not_started")
+    if state not in CURATION_STATES:
+        report.error(f"claim {cid}", f"unknown curation state {state!r} (expected one of {', '.join(CURATION_STATES)})")
+    elif state == "not_started" and (curation.get("studies") or curation.get("excluded")):
+        report.error(f"claim {cid}", f"curation is 'not_started' but data/curation/{cid}.json has extractions or "
+                                     "exclusions; set \"curation\": \"curated\"")
+    elif state == "curated" and not has_file:
+        # Zero studies would read as "no relevant evidence found" after a completed search.
+        report.error(f"claim {cid}", f"curation is 'curated' but data/curation/{cid}.json does not exist")
+    return state
 
 
 def canonical(obj: Any) -> str:
@@ -254,6 +284,10 @@ def build_bundle(*, write: bool, bundle_version: str | None = None,
             retrieved_dates.append(snapshot["retrievedAt"])
         curation_path = curation_dir / f"{cid}.json"
         curation = _load_json(curation_path) if curation_path.exists() else {"studies": [], "excluded": []}
+        curation_state = _curation_state(claim, curation_path.exists(), curation, report)
+        if curation_state == "not_started" and claim.get("assessable") and snapshot is not None:
+            report.warn(f"claim {cid}", f"curation not started ({len(snapshot['records']['pubmed'])} PubMed "
+                                        "records retrieved, none extracted); the app will report 'not assessed'")
         study_ids: list[str] = []
         for study in curation.get("studies", []):
             if snapshot is None:
@@ -285,6 +319,7 @@ def build_bundle(*, write: bool, bundle_version: str | None = None,
             "assessable": bool(claim.get("assessable")),
             "vaguenessReasons": claim.get("vaguenessReasons", []),
             "isSynthetic": bool(claim.get("isSynthetic")),
+            "curation": curation_state,
             "retrieval": _retrieval_summary(snapshot),
             "studyIds": study_ids,
             "excludedRecords": excluded,
@@ -293,7 +328,8 @@ def build_bundle(*, write: bool, bundle_version: str | None = None,
         }
         if snapshot:
             curated_pmids = {s["pmid"] for s in curation.get("studies", [])}
-            entry["coverage"] = _coverage(snapshot, curated_pmids, {x["pmid"] for x in curation.get("excluded", [])})
+            entry["coverage"] = _coverage(snapshot, curated_pmids, {x["pmid"] for x in curation.get("excluded", [])},
+                                          curation_state)
             entry["registrations"] = _registrations(snapshot, curation.get("studies", []))
         bundle_claims.append(entry)
 

@@ -1,8 +1,69 @@
-# Handoff: claim evidence, Apple Health, evidence-to-observation comparison
+# Handoff: claim evidence, Apple Health, photo measurements, evidence-to-observation comparison
 
-Branch `feature/claim-evidence-health`. Usage, contracts and rules are in [README.md](README.md).
+Usage, contracts and rules are in [README.md](README.md). The newest work comes first.
 
-## What was built
+## Branch `feature/facial-measurements` (2026-11-29): skin metrics from check-in photos
+
+Based on `main` at `5d50b19`; checked against `main` at `a33f37c` (2026-11-29): merges without conflicts (`project.yml` auto-merges the display-name change with the HealthKit entitlement), and the merged tree passes every check below. Fetch on the host: `git fetch sandbox-peptide.hack feature/facial-measurements`. Details are in README › "Facial measurements from check-in photos".
+
+### Commits
+
+| Commit | Step |
+|---|---|
+| `8e152a6` | Restore the HealthKit entitlement removed by accident in `5661d9e` (exactly what it removed; the project file is unchanged) |
+| `30b3ce0` | Facial measurement core: gates, standardisation, zones, critic.py metrics, EXIF time and camera; parity tool |
+| `04ea7cb` | iPhone photo reader (ImageIO + Vision) |
+| `5f39933` | Record store and comparison rules for photo metrics; CLI `facial-demo` |
+| `2650e46` | Collagen and facial wrinkles claim: retrieved, not curated; uncurated claims report "not assessed" |
+| `40287bb` | Evidence check screen: measure check-in photos, per-photo results, gating by data type |
+
+### What a demo can show
+
+1. **On the phone:** Peptides › Collagen › Evidence check › the wrinkle claim › "Measure my check-in photos". Each photo is measured on the device and listed as measured (with its wrinkle index) or not used (with the reason and how to retake it). With a start date and at least 3 photo days on each side, the personal result compares the two periods; otherwise it says what is missing.
+   - Quick setup for a live demo: photos imported from the Library keep their EXIF capture dates. Import 3 or more older selfies taken on different days and 3 or more recent ones, all from the same phone's front camera, and set the start date between them. In-app camera photos are dated when they are taken, so they can only build the period from today onwards.
+   - The elasticity claim still shows "cannot be measured" for photos and Health: that is the expected, honest result.
+2. **Offline fallback:** `swift run peptide-evidence facial-demo`: SYNTHETIC rendered faces through the whole chain (gates, metrics, camera-setup rule, comparison with the claim).
+3. **Parity:** `uv run tools/facial_parity.py parity`: Hunter's critic.py functions and the Swift metrics on the 18 validation photos.
+
+### Verification run here (Linux arm64, Swift 6.0.3)
+
+| Check | Result |
+|---|---|
+| `swift test` | 133 XCTest cases, 0 failures (36 of them new for photos: 23 core, 13 comparison and storage) |
+| Package in Swift 6 language mode | builds clean |
+| `uv run pytest` (pipeline) | 49 passed with the local abstract text; 40 passed and 9 skipped (they need `fetch-sources`) in a fresh clone without it |
+| critic.py parity (`tools/facial_parity.py parity`) | all four metrics within 0.5% on the 18 validation photos (worst 0.44% with critic.py round 7 from `a33f37c`; the wrinkle area follows its contrast-normalised threshold) |
+| Monotonicity (synthetic, 5 crease depths) | wrinkle index and area rise with every step under the crease-safe mask (critic's per-photo mask fails it) |
+| `facial-demo` (SYNTHETIC) | 12 photos: 9 measured, a smiling and a blurred photo rejected with reasons, a back-camera photo excluded; literature "not assessed: 262 records retrieved"; personal result −0.25 (−28.8%), clear, framed as a description not a cause |
+| App screen (`ClaimEvidenceView.swift`) | type-checked against SwiftUI/SwiftData/HealthKit stand-ins (an injected error is caught); not built with Xcode |
+| Photo reader (`ApplePhotoReader.swift`) | type-checked against ImageIO/Vision/CoreGraphics stand-ins written from Apple's documentation: 0 errors, 0 warnings; 16 deliberately broken copies all fail there. Review fixes applied: landmarks are matched to a face only within a quarter face width, pixel memory is read inside the context's lifetime, and the primary image index is used for HEIF. Later: `CGContext(...bitmapInfo: UInt32)` is deprecated from iOS 27.3; switch to `CGBitmapInfo` once the minimum Xcode has that overload |
+| Merged with `main` `a33f37c` (scratch copy) | 133 Swift tests pass; pipeline 49 passed and `check` OK; parity as above; XcodeGen 2.46.0 regenerates the merged project, Info.plist and entitlements byte for byte; the app screen type-checks against the merged sources |
+| Fresh clone of the branch | `git clone` of the branch: 133 Swift tests pass, pipeline 40 passed / 9 skipped, `facial-demo` gives the same result |
+
+### Not verified here (needs the Mac)
+
+1. **Build the app.** `main` now depends on the local package `../HumanHD` (Hunter's Mac: `~/Dev/HumanHD`), which is not in the repository. Anyone without that folder cannot build `main` or this branch until it is committed, vendored or made optional. XcodeGen also refuses to generate without it. Then build per `notes/CONTEXT.md` (buildq, one build). First native compile of `ApplePhotoReader.swift` and the new `ClaimEvidenceView.swift` code.
+2. **Real photos:** take 3 or more check-in photos with the in-app camera following the on-screen guidance, measure them, and confirm they are accepted; take one smiling, one blurred and one with flash and confirm each is rejected with the right reason. Then check repeatability: 3 photos in a row should give wrinkle indices within a few percent of each other. The gate thresholds are provisional and should be tuned on these photos.
+3. **HealthKit in the Simulator:** add a few samples in the Simulator's Health app, then Check-in › Connect Apple Health.
+4. **Speed:** measuring takes roughly 0.5–1 s per photo on a recent iPhone (estimate: 0.27 s of analysis on one Linux arm64 core plus decoding and Vision).
+
+### Cut this round (demo deadline)
+
+- Literature curation for the wrinkle claim: it is retrieved and listed, reported as "not assessed", never as "no evidence". Grading it needs study extraction with verified quotes (the elasticity claim's process).
+- The export package for a later server analysis (records are already export-ready: pseudonymous id, no images or geometry); consent screen and upload.
+- A side-by-side view of the earliest and latest photo (the Library's Compare already exists).
+- Reported effect sizes from papers shown as context next to personal changes.
+
+### Field agreements to request
+
+- `CheckInPhoto` has no source field, so an imported photo without EXIF time is dated by when it was added. Either add `source` ("camera" / "library") and `capturedAt`, or keep the camera's metadata when saving (`info[.mediaMetadata]` from `UIImagePickerController` written with `CGImageDestination`). Both are in Hunter's files (`Models.swift`, `LibraryView.swift`, `CameraPicker.swift`).
+- `PeptidesView` theme: `Theme.swift` has hand-written project IDs from the reskin; the next `xcodegen generate` replaces them with generated ones (harmless).
+
+---
+
+## Earlier branch `feature/claim-evidence-health`
+
+### What was built
 
 | Part | Where |
 |---|---|
@@ -78,7 +139,7 @@ None of these could run in this sandbox (no macOS, Xcode, simulator or device). 
 
 1. **Build the app** on a Mac with Xcode per `notes/CONTEXT.md` (`~/.claude/scripts/buildq -- xcodebuild … -derivedDataPath …`, one build): `xcodegen generate`, then `xcodebuild -project PeptideFace.xcodeproj -scheme PeptideFace -destination 'generic/platform=iOS Simulator' build`. First compile of `ClaimEvidenceView.swift` and of the HealthKit adapter against the real SDK.
 2. `cd Evidence && swift test` on macOS (compiles the HealthKit adapter natively; tests do not call HealthKit).
-3. **Enable the HealthKit capability** (README › "Enabling the HealthKit capability"), regenerate, and install on an iPhone with Health data. Without it, "Connect Apple Health" reports that Health could not be connected. That is expected, and it is also what currently happens on `main`.
+3. **Install on an iPhone with Health data**, or use the iOS Simulator after adding a few samples in its Health app. The HealthKit capability is enabled again (README › "HealthKit capability"). On a build without it, "Connect Apple Health" reports that Health could not be connected.
 4. **On device**, with a watch that records resting heart rate and sleep:
    1. Grant all three types: tap Check-in › Apple Health › "Connect Apple Health" and check the per-type sample counts. The collagen claim screen deliberately does not offer Health access, because Health data cannot measure skin elasticity.
    2. Deny all: expect "no accessible data", not an error.
@@ -100,7 +161,7 @@ None of these could run in this sandbox (no macOS, Xcode, simulator or device). 
 
 ## Pre-existing issues found (not caused by this work)
 
-- **HealthKit entitlement.** It was removed in `5661d9e`, so the original `HealthStore.connect()` could not read Health on `main` either. It was left as is because enabling it is the team's call; the fix is documented in the README.
+- **HealthKit entitlement.** It was removed in `5661d9e`, so `HealthStore.connect()` could not read Health on `main`. Hunter confirmed the removal was an accident; branch `feature/facial-measurements` restores it (README › "HealthKit capability").
 - **Outdated notes.** `notes/HANDOFF.md` says the Xcode project is not committed; it is (since `f1617c7`).
 - **No tests or CI.** The repository has no test target or CI, so there was no app baseline to run. The baseline established was that XcodeGen 2.46.0 regenerates the committed project byte for byte.
 - **Placeholder data.** `peptides.json` has placeholder "probabilities" and effect strengths (already noted in `notes/HANDOFF.md`). This subsystem does not use them and never produces probabilities.

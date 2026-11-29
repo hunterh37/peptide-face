@@ -49,16 +49,18 @@ public final class HealthKitObservationSource: HealthSampleProvider {
 
     public init() {}
 
-    static func sampleType(for metric: MetricID) -> HKSampleType {
+    /// nil for metrics measured from photos.
+    static func sampleType(for metric: MetricID) -> HKSampleType? {
         switch metric {
         case .restingHeartRate: return HKQuantityType(.restingHeartRate)
         case .stepCount: return HKQuantityType(.stepCount)
         case .sleepAnalysis: return HKCategoryType(.sleepAnalysis)
+        default: return nil
         }
     }
 
     public static var readTypes: Set<HKObjectType> {
-        Set(MetricID.allCases.map { sampleType(for: $0) as HKObjectType })
+        Set(MetricID.healthKitMetrics.compactMap { sampleType(for: $0) as HKObjectType? })
     }
 
     static func unit(for metric: MetricID) -> HKUnit? {
@@ -66,6 +68,7 @@ public final class HealthKitObservationSource: HealthSampleProvider {
         case .restingHeartRate: return HKUnit.count().unitDivided(by: .minute())
         case .stepCount: return HKUnit.count()
         case .sleepAnalysis: return nil
+        default: return nil
         }
     }
 
@@ -114,6 +117,8 @@ public final class HealthKitObservationSource: HealthSampleProvider {
         case .sleepAnalysis:
             drained = try await drain(HKSamplePredicate.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: predicate),
                                       from: initial, metric: metric)
+        default:
+            return HealthSampleChanges(added: [], deletedIds: [], newAnchor: nil) // photo metrics are not in Health
         }
         return HealthSampleChanges(added: drained.added, deletedIds: drained.deleted,
                                    newAnchor: drained.anchor.flatMap(Self.archive))
@@ -130,6 +135,8 @@ public final class HealthKitObservationSource: HealthSampleProvider {
             return try await read(HKSamplePredicate.quantitySample(type: HKQuantityType(.stepCount), predicate: predicate), metric: metric)
         case .sleepAnalysis:
             return try await read(HKSamplePredicate.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: predicate), metric: metric)
+        default:
+            return [] // photo metrics are not in Health
         }
     }
 
@@ -139,11 +146,11 @@ public final class HealthKitObservationSource: HealthSampleProvider {
     public func earliestAuthorizedDates(for metrics: [MetricID]) async -> [MetricID: Date]? {
         #if compiler(>=6.4)
         if #available(iOS 27.0, macOS 27.0, watchOS 27.0, visionOS 27.0, *) {
-            let types = Set(metrics.map { Self.sampleType(for: $0) as HKObjectType })
+            let types = Set(metrics.compactMap { Self.sampleType(for: $0) as HKObjectType? })
             guard let dates = try? await store.earliestAuthorizedSampleDate(for: types) else { return nil }
             var out: [MetricID: Date] = [:]
             for metric in metrics {
-                if let date = dates[Self.sampleType(for: metric) as HKObjectType] { out[metric] = date }
+                if let type = Self.sampleType(for: metric), let date = dates[type as HKObjectType] { out[metric] = date }
             }
             return out
         }

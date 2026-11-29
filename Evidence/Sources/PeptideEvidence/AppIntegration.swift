@@ -53,9 +53,12 @@ public enum AppCatalogAdapter {
 /// Builds a ComparisonRequest from locally stored data. Only observations that can fall
 /// inside the analysis windows are included.
 public enum ComparisonRequestBuilder {
+    /// - Parameter additional: observations from other on-device sources (photo measurements),
+    ///   filtered to the same date range.
     public static func request(claimId: String, exposure: ExposureRecord?, cache: ObservationCache, asOf: LocalDate,
                                timeZone: TimeZone, windows: AnalysisWindows? = nil,
-                               policy: AnalysisPolicy = .default) -> ComparisonRequest {
+                               policy: AnalysisPolicy = .default,
+                               additional: [HealthObservation] = []) -> ComparisonRequest {
         let earliestDay: LocalDate?
         if let windows {
             earliestDay = windows.baseline.start
@@ -70,7 +73,8 @@ public enum ComparisonRequestBuilder {
         return ComparisonRequest(
             claimId: claimId, exposure: exposure, windows: windows, asOf: asOf,
             timeZoneIdentifier: timeZone.identifier,
-            observations: cache.observations(from: from, to: to),
+            observations: cache.observations(from: from, to: to)
+                + additional.filter { o in (from.map { o.end >= $0 } ?? true) && o.start < to },
             accessBoundaries: cache.accessBoundaries, policy: policy)
     }
 

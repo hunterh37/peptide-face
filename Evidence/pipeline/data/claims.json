@@ -28,6 +28,33 @@
       }
     },
     {
+      "id": "collagen-oral-facial-wrinkles",
+      "text": "Oral hydrolyzed collagen for 8–12 weeks reduces facial wrinkles in adults.",
+      "compound": {
+        "substanceId": "collagen_hydrolysate",
+        "formulation": "hydrolyzed_collagen_peptides",
+        "route": "oral"
+      },
+      "endpoint": {"endpointId": "skin_wrinkles", "claimedDirection": "decrease"},
+      "population": {"description": "Adults", "sex": "any", "ageMin": 18, "ageMax": null},
+      "timeHorizon": {"minDays": 56, "maxDays": 84, "description": "8 to 12 weeks of oral intake"},
+      "assessable": true,
+      "vaguenessReasons": [],
+      "isSynthetic": false,
+      "curation": "not_started",
+      "searches": {
+        "pubmed": {
+          "query": "(\"collagen peptide\"[tiab] OR \"collagen peptides\"[tiab] OR \"collagen hydrolysate\"[tiab] OR \"collagen hydrolysates\"[tiab] OR \"hydrolyzed collagen\"[tiab] OR \"hydrolysed collagen\"[tiab] OR \"collagen tripeptide\"[tiab] OR \"collagen supplement\"[tiab] OR \"collagen supplementation\"[tiab] OR \"oral collagen\"[tiab]) AND (wrinkle[tiab] OR wrinkles[tiab] OR wrinkling[tiab] OR wrinkled[tiab])",
+          "retmax": 200
+        },
+        "europepmc": {
+          "query": "(TITLE_ABS:\"collagen peptide\" OR TITLE_ABS:\"collagen peptides\" OR TITLE_ABS:\"collagen hydrolysate\" OR TITLE_ABS:\"hydrolyzed collagen\" OR TITLE_ABS:\"hydrolysed collagen\" OR TITLE_ABS:\"collagen tripeptide\" OR TITLE_ABS:\"collagen supplementation\" OR TITLE_ABS:\"oral collagen\") AND (TITLE_ABS:wrinkle OR TITLE_ABS:wrinkles OR TITLE_ABS:wrinkling OR TITLE_ABS:wrinkled)",
+          "maxResults": 200
+        },
+        "clinicaltrials": {"intervention": "collagen", "outcome": "wrinkles", "maxResults": 200}
+      }
+    },
+    {
       "id": "collagen-vague-skin-health",
       "text": "Collagen is good for your skin.",
       "compound": {
