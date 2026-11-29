@@ -1,0 +1,357 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02F08CEF877350DDD285E4DA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9AEF73AE123A2B5A22A115 /* Models.swift */; };
+		4950C91B605EA8005C2B2BB0 /* Peptide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495F591E4702D7CEA3E9C0C9 /* Peptide.swift */; };
+		543C4104E6080827192D02CB /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */; };
+		5C712B07BC9CDCCE8E9451C4 /* WhatIfEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */; };
+		5D4CA72EA616644127413D48 /* peptides.json in Resources */ = {isa = PBXBuildFile; fileRef = F471B51C78249D2A56BBDA71 /* peptides.json */; };
+		750BAEC169043068B18524F4 /* WhatIfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559ED09427E7790B5D02C1A8 /* WhatIfView.swift */; };
+		7B7A09E0CB9E0233CDA17D80 /* PeptideFaceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */; };
+		B42290F9619F28BB946230C8 /* CheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C159CD7515E898F6EB4886 /* CheckInView.swift */; };
+		C981FA1A6DD7B2BCBA9C03EC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B485876AFA20405786701B /* LibraryView.swift */; };
+		CE877444C905EA7D90AE8EBA /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E510E0F6848FF5D32BA11B67 /* HealthStore.swift */; };
+		F1E0BC774D6CEC2EE7EEC2ED /* PeptidesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptidesView.swift; sourceTree = "<group>"; };
+		14B485876AFA20405786701B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfEngine.swift; sourceTree = "<group>"; };
+		495F591E4702D7CEA3E9C0C9 /* Peptide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Peptide.swift; sourceTree = "<group>"; };
+		559ED09427E7790B5D02C1A8 /* WhatIfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfView.swift; sourceTree = "<group>"; };
+		7E9AEF73AE123A2B5A22A115 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		9D1D39804D5AB9E980BA84E1 /* PeptideFace.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PeptideFace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B3C159CD7515E898F6EB4886 /* CheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInView.swift; sourceTree = "<group>"; };
+		B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptideFaceApp.swift; sourceTree = "<group>"; };
+		CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		E510E0F6848FF5D32BA11B67 /* HealthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStore.swift; sourceTree = "<group>"; };
+		F471B51C78249D2A56BBDA71 /* peptides.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = peptides.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0AB059D855AD75B08A0F6EBE = {
+			isa = PBXGroup;
+			children = (
+				82F30B80810985044517F7B5 /* Resources */,
+				91BAC9D6C293D4CD43E1ABE4 /* Sources */,
+				E73545A27AF6656AFAF20DD0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		82F30B80810985044517F7B5 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F471B51C78249D2A56BBDA71 /* peptides.json */,
+			);
+			name = Resources;
+			path = App/Resources;
+			sourceTree = "<group>";
+		};
+		91BAC9D6C293D4CD43E1ABE4 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */,
+				B3C159CD7515E898F6EB4886 /* CheckInView.swift */,
+				E510E0F6848FF5D32BA11B67 /* HealthStore.swift */,
+				14B485876AFA20405786701B /* LibraryView.swift */,
+				7E9AEF73AE123A2B5A22A115 /* Models.swift */,
+				495F591E4702D7CEA3E9C0C9 /* Peptide.swift */,
+				B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */,
+				128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */,
+				44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */,
+				559ED09427E7790B5D02C1A8 /* WhatIfView.swift */,
+			);
+			name = Sources;
+			path = App/Sources;
+			sourceTree = "<group>";
+		};
+		E73545A27AF6656AFAF20DD0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9D1D39804D5AB9E980BA84E1 /* PeptideFace.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B47CF88E5CAAB62E312FE4D7 /* PeptideFace */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3C068B5344805641927E3745 /* Build configuration list for PBXNativeTarget "PeptideFace" */;
+			buildPhases = (
+				2C4F0027F2AF00D816F788A9 /* Sources */,
+				7A8EAFD1473E7A569DA6514D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PeptideFace;
+			packageProductDependencies = (
+			);
+			productName = PeptideFace;
+			productReference = 9D1D39804D5AB9E980BA84E1 /* PeptideFace.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F824FE92FEF6088A02D0C746 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					B47CF88E5CAAB62E312FE4D7 = {
+						DevelopmentTeam = NWR2UZ4V67;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1396D17CB1DFF8B7B8B37560 /* Build configuration list for PBXProject "PeptideFace" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0AB059D855AD75B08A0F6EBE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E73545A27AF6656AFAF20DD0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B47CF88E5CAAB62E312FE4D7 /* PeptideFace */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7A8EAFD1473E7A569DA6514D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D4CA72EA616644127413D48 /* peptides.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2C4F0027F2AF00D816F788A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				543C4104E6080827192D02CB /* CameraPicker.swift in Sources */,
+				B42290F9619F28BB946230C8 /* CheckInView.swift in Sources */,
+				CE877444C905EA7D90AE8EBA /* HealthStore.swift in Sources */,
+				C981FA1A6DD7B2BCBA9C03EC /* LibraryView.swift in Sources */,
+				02F08CEF877350DDD285E4DA /* Models.swift in Sources */,
+				4950C91B605EA8005C2B2BB0 /* Peptide.swift in Sources */,
+				7B7A09E0CB9E0233CDA17D80 /* PeptideFaceApp.swift in Sources */,
+				F1E0BC774D6CEC2EE7EEC2ED /* PeptidesView.swift in Sources */,
+				5C712B07BC9CDCCE8E9451C4 /* WhatIfEngine.swift in Sources */,
+				750BAEC169043068B18524F4 /* WhatIfView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		00493E37F589D3491417F14B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/PeptideFace.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NWR2UZ4V67;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.dicyaninlabs.peptideface;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		085854952C9A8B8B78F81A7C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/PeptideFace.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NWR2UZ4V67;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.dicyaninlabs.peptideface;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BBD5597BA7180153ACDCB11D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F5EE40A3827396CBB4EC3827 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1396D17CB1DFF8B7B8B37560 /* Build configuration list for PBXProject "PeptideFace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBD5597BA7180153ACDCB11D /* Debug */,
+				F5EE40A3827396CBB4EC3827 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3C068B5344805641927E3745 /* Build configuration list for PBXNativeTarget "PeptideFace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				085854952C9A8B8B78F81A7C /* Debug */,
+				00493E37F589D3491417F14B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F824FE92FEF6088A02D0C746 /* Project object */;
+}

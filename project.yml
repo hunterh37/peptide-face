@@ -22,6 +22,8 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/PeptideFace.entitlements
+        DEVELOPMENT_TEAM: NWR2UZ4V67
+        CODE_SIGN_STYLE: Automatic
     info:
       path: App/Info.plist
       properties:
