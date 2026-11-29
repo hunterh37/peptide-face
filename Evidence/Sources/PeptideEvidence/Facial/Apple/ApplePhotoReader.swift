@@ -35,8 +35,9 @@ public enum ApplePhotoReader {
         try autoreleasepool {
             guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
                   CGImageSourceGetCount(source) > 0 else { throw ReadError.unreadable }
-            let meta = metadata(from: source)
-            guard let upright = uprightImage(source, metadata: meta), let rgb = rgb8(upright) else {
+            let index = CGImageSourceGetPrimaryImageIndex(source)
+            let meta = metadata(from: source, index: index)
+            guard let upright = uprightImage(source, index: index, metadata: meta), let rgb = rgb8(upright) else {
                 throw ReadError.unreadable
             }
             let faces: [DetectedFace]
@@ -55,8 +56,9 @@ public enum ApplePhotoReader {
 
     // MARK: Metadata
 
-    public static func metadata(from source: CGImageSource) -> PhotoMetadata {
-        let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] ?? [:]
+    /// - Parameter index: the image to read; HEIF files need not store the primary image first.
+    public static func metadata(from source: CGImageSource, index: Int = 0) -> PhotoMetadata {
+        let props = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any] ?? [:]
         let exif = props[kCGImagePropertyExifDictionary] as? [CFString: Any] ?? [:]
         let tiff = props[kCGImagePropertyTIFFDictionary] as? [CFString: Any] ?? [:]
         func string(_ d: [CFString: Any], _ k: CFString) -> String? {
@@ -84,7 +86,7 @@ public enum ApplePhotoReader {
     // MARK: Pixels
 
     /// Full-resolution image with the EXIF orientation applied.
-    static func uprightImage(_ source: CGImageSource, metadata: PhotoMetadata) -> CGImage? {
+    static func uprightImage(_ source: CGImageSource, index: Int, metadata: PhotoMetadata) -> CGImage? {
         let longSide = max(metadata.pixelWidth ?? 0, metadata.pixelHeight ?? 0)
         var options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -92,7 +94,7 @@ public enum ApplePhotoReader {
             kCGImageSourceShouldCacheImmediately: true,
         ]
         if longSide > 0 { options[kCGImageSourceThumbnailMaxPixelSize] = longSide }
-        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+        return CGImageSourceCreateThumbnailAtIndex(source, index, options as CFDictionary)
     }
 
     /// Draws into an 8-bit sRGB context (converting from Display P3 and other spaces) and
@@ -103,20 +105,23 @@ public enum ApplePhotoReader {
               let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: space,
                                   bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
         ctx.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
-        guard let base = ctx.data else { return nil }
-        let stride = ctx.bytesPerRow
-        let src = base.bindMemory(to: UInt8.self, capacity: stride * h)
-        var px = [UInt8](repeating: 0, count: w * h * 3)
-        px.withUnsafeMutableBufferPointer { out in
-            for y in 0..<h {
-                let row = src + y * stride
-                for x in 0..<w {
-                    let o = (y * w + x) * 3
-                    out[o] = row[4 * x]; out[o + 1] = row[4 * x + 1]; out[o + 2] = row[4 * x + 2]
+        // The pixel memory belongs to the context: keep it alive while reading.
+        return withExtendedLifetime(ctx) { () -> RGB8Image? in
+            guard let base = ctx.data else { return nil }
+            let stride = ctx.bytesPerRow
+            let src = base.bindMemory(to: UInt8.self, capacity: stride * h)
+            var px = [UInt8](repeating: 0, count: w * h * 3)
+            px.withUnsafeMutableBufferPointer { out in
+                for y in 0..<h {
+                    let row = src + y * stride
+                    for x in 0..<w {
+                        let o = (y * w + x) * 3
+                        out[o] = row[4 * x]; out[o + 1] = row[4 * x + 1]; out[o + 2] = row[4 * x + 2]
+                    }
                 }
             }
+            return RGB8Image(width: w, height: h, pixels: px)
         }
-        return RGB8Image(width: w, height: h, pixels: px)
     }
 
     // MARK: Faces
@@ -139,12 +144,15 @@ public enum ApplePhotoReader {
         func region(_ r: VNFaceLandmarkRegion2D?) -> [FacePoint] { r?.pointsInImage(imageSize: size).map(flip) ?? [] }
         func centre(_ r: CGRect) -> CGPoint { CGPoint(x: r.midX, y: r.midY) }
 
+        func distance(_ a: VNFaceObservation, _ b: VNFaceObservation) -> CGFloat {
+            hypot(centre(a.boundingBox).x - centre(b.boundingBox).x, centre(a.boundingBox).y - centre(b.boundingBox).y)
+        }
         return found.map { face in
             // Pose comes from the rectangles pass; landmarks from the matching landmarks result.
-            let match = withLandmarks.min { a, b in
-                hypot(centre(a.boundingBox).x - centre(face.boundingBox).x, centre(a.boundingBox).y - centre(face.boundingBox).y)
-                    < hypot(centre(b.boundingBox).x - centre(face.boundingBox).x, centre(b.boundingBox).y - centre(face.boundingBox).y)
-            }
+            // A match must lie within a quarter face width (normalised coordinates), so a face
+            // Vision returned without landmarks never borrows another face's landmarks.
+            let match = withLandmarks.min { distance($0, face) < distance($1, face) }
+                .flatMap { distance($0, face) <= 0.25 * face.boundingBox.width ? $0 : nil }
             let r = VNImageRectForNormalizedRect(face.boundingBox, w, h)
             let box = FaceRect(x: Double(r.minX), y: Double(h) - Double(r.maxY), width: Double(r.width), height: Double(r.height))
             var landmarks: FaceLandmarkSet?

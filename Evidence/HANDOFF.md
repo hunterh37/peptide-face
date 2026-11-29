@@ -36,7 +36,7 @@ Based on `main` at `5d50b19`. Fetch on the host: `git fetch sandbox-peptide.hack
 | Monotonicity (synthetic, 5 crease depths) | wrinkle index and area rise with every step under the crease-safe mask (critic's per-photo mask fails it) |
 | `facial-demo` (SYNTHETIC) | 12 photos: 9 measured, a smiling and a blurred photo rejected with reasons, a back-camera photo excluded; literature "not assessed: 262 records retrieved"; personal result −0.25 (−28.8%), clear, framed as a description not a cause |
 | App screen (`ClaimEvidenceView.swift`) | type-checked against SwiftUI/SwiftData/HealthKit stand-ins (an injected error is caught); not built with Xcode |
-| Photo reader (`ApplePhotoReader.swift`) | compiles to nothing on Linux; a type-check against ImageIO/Vision/CoreGraphics stand-ins was still running at this commit (result in the next commit or the session report) |
+| Photo reader (`ApplePhotoReader.swift`) | type-checked against ImageIO/Vision/CoreGraphics stand-ins written from Apple's documentation: 0 errors, 0 warnings; 16 deliberately broken copies all fail there. Review fixes applied: landmarks are matched to a face only within a quarter face width, pixel memory is read inside the context's lifetime, and the primary image index is used for HEIF. Later: `CGContext(...bitmapInfo: UInt32)` is deprecated from iOS 27.3; switch to `CGBitmapInfo` once the minimum Xcode has that overload |
 | Fresh clone of the branch | `git clone` of the branch: 133 Swift tests pass, pipeline 40 passed / 9 skipped, `facial-demo` gives the same result |
 
 ### Not verified here (needs the Mac)
