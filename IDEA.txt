@@ -1,0 +1,53 @@
+PEPTIDE FACE
+Hack track: peptides
+
+SUMMARY
+An iPhone app that shows how a user's face may change on a given peptide.
+The user imports a face photo, picks a peptide, and sees a before/after
+preview with outcome probabilities. Weekly photo check-ins build a facial
+time series that tracks real progress and, pooled across users, tests
+published peptide claims. First peptide: collagen.
+
+CORE LOOP
+1. Onboard: import a face photo, answer a short survey, optionally connect
+   Apple Health.
+2. Explore: browse peptides ranked by popularity and by a recommendation
+   score from the survey and photo.
+3. Preview: run a what-if for one peptide. The model shows likely outcomes,
+   e.g. 95% chance of result A, 5% chance of result B.
+4. Research: read current studies on the peptide and what other users report
+   about side effects.
+5. Track: take weekly check-in photos. Photos go to an in-app library with a
+   progress-over-time view.
+
+FEATURES
+Photo
+  - Photo button for capture or import
+  - Weekly check-in reminders
+  - Library with timeline and before/after compare
+Peptides
+  - List ranked by popularity and recommendation
+  - What-if preview with outcome probabilities
+  - Research summaries per peptide
+  - Community notes on side effects
+Visualization engine
+  - Post-processing facial edits driven by peptide effect models
+  - Starts with collagen (skin texture, firmness, fine lines)
+  - Looksmaxxing metrics layer
+Health
+  - Optional Apple Health import
+  - All processing on device; no backend in v1
+
+DATA STRATEGY
+  - User photo time series improves outcome probabilities over time.
+  - Compare facial time series against effects reported in papers.
+  - Compare paper claims against Apple Health metrics.
+  - Validate claims with the peptide evidence dataset:
+    https://github.com/sergeicu/peptide-evidence-hack
+  - Later: license anonymized, opt-in aggregate data to health companies
+    (e.g. Function Health). Needs explicit consent and a backend.
+
+OPEN QUESTIONS
+  - Which health metrics can iPhone selfies measure reliably?
+  - Which peptides to support and visualize after collagen?
+  - Best UX for showing facial-effect previews and probabilities?
