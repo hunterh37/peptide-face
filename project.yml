@@ -3,6 +3,9 @@ options:
   bundleIdPrefix: org.dicyaninlabs
   deploymentTarget:
     iOS: "18.0"
+packages:
+  PeptideEvidence:
+    path: Evidence
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -15,6 +18,8 @@ targets:
     sources:
       - App/Sources
       - App/Resources
+    dependencies:
+      - package: PeptideEvidence
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.dicyaninlabs.peptideface
@@ -32,6 +37,6 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSCameraUsageDescription: PeptideFace uses the camera to take check-in photos of your face.
         NSPhotoLibraryUsageDescription: PeptideFace reads photos you choose to use as check-ins and what-if previews.
-        NSHealthShareUsageDescription: PeptideFace reads sleep, resting heart rate and steps to compare with your check-ins. Optional.
+        NSHealthShareUsageDescription: "Optional. PeptideFace can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this iPhone and is never uploaded."
     entitlements:
       path: App/PeptideFace.entitlements

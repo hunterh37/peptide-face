@@ -78,6 +78,7 @@ struct PeptideDetailView: View {
             }
             Section {
                 NavigationLink("What-if preview") { WhatIfView(peptide: peptide) }
+                NavigationLink("Evidence check") { ClaimEvidenceView(peptide: peptide) }
             }
             Section {
                 Text("Informational only. Not medical advice. Previews are simulated edits.")

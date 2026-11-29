@@ -1,41 +1,62 @@
 import Foundation
-import HealthKit
+import PeptideEvidence
 
+/// Optional, read-only Apple Health access. Imports resting heart rate, sleep and steps into
+/// the PeptideEvidence on-device copy (protected file, never uploaded). The app works fully
+/// without it. Used by CheckInView ("Connect Apple Health") and ClaimEvidenceView.
 @MainActor
 final class HealthStore: ObservableObject {
     @Published var summary: String?
-    let available = HKHealthStore.isHealthDataAvailable()
-    private let store = HKHealthStore()
+    @Published private(set) var isWorking = false
+    @Published private(set) var lastImport: HealthImportReport?
 
-    private var types: Set<HKObjectType> {
-        var set = Set<HKObjectType>()
-        if let t = HKObjectType.quantityType(forIdentifier: .restingHeartRate) { set.insert(t) }
-        if let t = HKObjectType.quantityType(forIdentifier: .stepCount) { set.insert(t) }
-        set.insert(HKObjectType.categoryType(forIdentifier: .sleepAnalysis)!)
-        return set
-    }
+    let available = HealthKitObservationSource.isHealthDataAvailable
+    private let source = HealthKitObservationSource()
 
+    /// User-initiated connect or refresh. Shows the read-only permission sheet when needed,
+    /// then re-reads the bounded history window in full so the local copy mirrors what
+    /// HealthKit currently allows (HealthKit never reports withdrawn read access; data just
+    /// stops being visible). Finishing the permission request does not mean access was
+    /// granted, so empty results are reported as "no accessible data", never "denied".
     func connect() async {
-        guard available else { return }
-        do {
-            try await store.requestAuthorization(toShare: [], read: types)
-        } catch {
-            summary = "Health access unavailable."
+        guard !isWorking else { return }
+        guard available else {
+            summary = "Health data is not available on this device."
             return
         }
-        guard let type = HKObjectType.quantityType(forIdentifier: .restingHeartRate) else { return }
-        let sort = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
-        let sample: HKQuantitySample? = await withCheckedContinuation { cont in
-            let q = HKSampleQuery(sampleType: type, predicate: nil, limit: 1, sortDescriptors: [sort]) { _, results, _ in
-                cont.resume(returning: results?.first as? HKQuantitySample)
-            }
-            store.execute(q)
+        isWorking = true
+        defer { isWorking = false }
+        do {
+            try await source.requestReadAuthorization()
+        } catch {
+            summary = "Apple Health could not be connected: \(error.localizedDescription)"
+            return
         }
-        if let sample {
-            let bpm = sample.quantity.doubleValue(for: HKUnit.count().unitDivided(by: .minute()))
-            summary = "Latest resting heart rate \(Int(bpm)) bpm"
-        } else {
-            summary = "No Health data shared."
+        do {
+            let today = LocalDate(Date(), in: .current)
+            // Cover a baseline before the earliest start date the person has saved.
+            let earliestStart = (try? ExposureStore.appDefault().all())?.compactMap(\.startDate).min()
+            let importer = HealthObservationImporter(
+                provider: source, store: try ObservationStore.appDefault(),
+                historyDays: HealthObservationImporter.historyDays(coveringStart: earliestStart, asOf: today))
+            let report = await importer.refresh(fullRead: true)
+            lastImport = report
+            summary = report.userSummary
+        } catch {
+            summary = "Could not open the on-device Health copy: \(error.localizedDescription)"
+        }
+    }
+
+    /// Deletes this app's imported copy. Nothing is deleted from Apple Health. An import
+    /// still running elsewhere in the app writes nothing afterwards (ObservationStore.generation).
+    func deleteImportedData() {
+        guard !isWorking else { return }
+        do {
+            try ObservationStore.appDefault().removeAll()
+            lastImport = nil
+            summary = "Imported Health data deleted from this app. Apple Health itself is unchanged."
+        } catch {
+            summary = "Could not delete the imported data: \(error.localizedDescription)"
         }
     }
 }

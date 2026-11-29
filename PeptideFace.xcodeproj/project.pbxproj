@@ -8,7 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		02F08CEF877350DDD285E4DA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9AEF73AE123A2B5A22A115 /* Models.swift */; };
+<<<<<<< HEAD
 		14FCE4D242ECDBF5B6495F89 /* FaceCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B383A33035E0F7E4EC6B953 /* FaceCore.swift */; };
+=======
+		43A507216C46B568198B0347 /* PeptideEvidence in Frameworks */ = {isa = PBXBuildFile; productRef = 7AE8ADBB1A7F74A19503AD3F /* PeptideEvidence */; };
+		469AE9268E49B76015321167 /* ClaimEvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1E09596D5C873615B45323 /* ClaimEvidenceView.swift */; };
+>>>>>>> e670915 (Wire PeptideEvidence into the app)
 		4950C91B605EA8005C2B2BB0 /* Peptide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495F591E4702D7CEA3E9C0C9 /* Peptide.swift */; };
 		543C4104E6080827192D02CB /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */; };
 		5C712B07BC9CDCCE8E9451C4 /* WhatIfEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */; };
@@ -24,7 +29,12 @@
 /* Begin PBXFileReference section */
 		128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptidesView.swift; sourceTree = "<group>"; };
 		14B485876AFA20405786701B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+<<<<<<< HEAD
 		2B383A33035E0F7E4EC6B953 /* FaceCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceCore.swift; sourceTree = "<group>"; };
+=======
+		1884F9BD68021A5638E5E1A0 /* Evidence */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Evidence; path = Evidence; sourceTree = SOURCE_ROOT; };
+		2E1E09596D5C873615B45323 /* ClaimEvidenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimEvidenceView.swift; sourceTree = "<group>"; };
+>>>>>>> e670915 (Wire PeptideEvidence into the app)
 		44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfEngine.swift; sourceTree = "<group>"; };
 		495F591E4702D7CEA3E9C0C9 /* Peptide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Peptide.swift; sourceTree = "<group>"; };
 		559ED09427E7790B5D02C1A8 /* WhatIfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfView.swift; sourceTree = "<group>"; };
@@ -37,14 +47,34 @@
 		F471B51C78249D2A56BBDA71 /* peptides.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = peptides.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		F55EE5C18F5E68F96079B201 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43A507216C46B568198B0347 /* PeptideEvidence in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
 		0AB059D855AD75B08A0F6EBE = {
 			isa = PBXGroup;
 			children = (
+				133288F3EB148895316ACD81 /* Packages */,
 				82F30B80810985044517F7B5 /* Resources */,
 				91BAC9D6C293D4CD43E1ABE4 /* Sources */,
 				E73545A27AF6656AFAF20DD0 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		133288F3EB148895316ACD81 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				1884F9BD68021A5638E5E1A0 /* Evidence */,
+			);
+			name = Packages;
 			sourceTree = "<group>";
 		};
 		82F30B80810985044517F7B5 /* Resources */ = {
@@ -61,7 +91,11 @@
 			children = (
 				CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */,
 				B3C159CD7515E898F6EB4886 /* CheckInView.swift */,
+<<<<<<< HEAD
 				2B383A33035E0F7E4EC6B953 /* FaceCore.swift */,
+=======
+				2E1E09596D5C873615B45323 /* ClaimEvidenceView.swift */,
+>>>>>>> e670915 (Wire PeptideEvidence into the app)
 				E510E0F6848FF5D32BA11B67 /* HealthStore.swift */,
 				14B485876AFA20405786701B /* LibraryView.swift */,
 				7E9AEF73AE123A2B5A22A115 /* Models.swift */,
@@ -92,6 +126,7 @@
 			buildPhases = (
 				2C4F0027F2AF00D816F788A9 /* Sources */,
 				7A8EAFD1473E7A569DA6514D /* Resources */,
+				F55EE5C18F5E68F96079B201 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -99,6 +134,7 @@
 			);
 			name = PeptideFace;
 			packageProductDependencies = (
+				7AE8ADBB1A7F74A19503AD3F /* PeptideEvidence */,
 			);
 			productName = PeptideFace;
 			productReference = 9D1D39804D5AB9E980BA84E1 /* PeptideFace.app */;
@@ -128,6 +164,9 @@
 			);
 			mainGroup = 0AB059D855AD75B08A0F6EBE;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				03D194A833C869D947403C4F /* XCLocalSwiftPackageReference "Evidence" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E73545A27AF6656AFAF20DD0 /* Products */;
 			projectDirPath = "";
@@ -156,7 +195,11 @@
 			files = (
 				543C4104E6080827192D02CB /* CameraPicker.swift in Sources */,
 				B42290F9619F28BB946230C8 /* CheckInView.swift in Sources */,
+<<<<<<< HEAD
 				14FCE4D242ECDBF5B6495F89 /* FaceCore.swift in Sources */,
+=======
+				469AE9268E49B76015321167 /* ClaimEvidenceView.swift in Sources */,
+>>>>>>> e670915 (Wire PeptideEvidence into the app)
 				CE877444C905EA7D90AE8EBA /* HealthStore.swift in Sources */,
 				C981FA1A6DD7B2BCBA9C03EC /* LibraryView.swift in Sources */,
 				02F08CEF877350DDD285E4DA /* Models.swift in Sources */,
@@ -356,6 +399,20 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		03D194A833C869D947403C4F /* XCLocalSwiftPackageReference "Evidence" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Evidence;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7AE8ADBB1A7F74A19503AD3F /* PeptideEvidence */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PeptideEvidence;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F824FE92FEF6088A02D0C746 /* Project object */;
 }

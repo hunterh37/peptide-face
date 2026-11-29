@@ -23,7 +23,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>PeptideFace uses the camera to take check-in photos of your face.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>PeptideFace reads sleep, resting heart rate and steps to compare with your check-ins. Optional.</string>
+	<string>Optional. PeptideFace can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this iPhone and is never uploaded.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>PeptideFace reads photos you choose to use as check-ins and what-if previews.</string>
 	<key>UILaunchScreen</key>
