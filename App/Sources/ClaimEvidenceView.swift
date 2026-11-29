@@ -21,7 +21,7 @@ struct ClaimEvidenceView: View {
                 Text("The evidence bundle could not be loaded: \(String(describing: error))")
                     .foregroundStyle(.red)
             case let .success(engine):
-                let compound = AppCatalogAdapter.compound(forPeptideId: peptide.id)
+                let compound = AppCatalogAdapter.compound(forPeptideId: peptide.id, catalogueRoute: peptide.route)
                 let claims = compound.map { engine.bundle.claims(forSubstance: $0.substanceId) } ?? []
                 Section {
                     if claims.isEmpty {
@@ -29,7 +29,8 @@ struct ClaimEvidenceView: View {
                     }
                     ForEach(claims) { claim in
                         NavigationLink {
-                            ClaimDetailView(engine: engine, claim: claim.spec, peptideId: peptide.id, health: health)
+                            ClaimDetailView(engine: engine, claim: claim.spec, peptideId: peptide.id,
+                                            exposureCompound: compound, health: health)
                         } label: {
                             Text(claim.text)
                         }
@@ -40,7 +41,7 @@ struct ClaimEvidenceView: View {
                 Section {
                     NavigationLink {
                         ClaimDetailView(engine: engine, claim: SyntheticDemo.restingHeartRateClaim, peptideId: nil,
-                                        health: health)
+                                        exposureCompound: nil, health: health)
                     } label: {
                         Label("Synthetic demo: fictional Compound Z", systemImage: "flask")
                     }
@@ -80,6 +81,9 @@ struct ClaimDetailView: View {
     let engine: ClaimComparisonEngine
     let claim: ClaimSpec
     let peptideId: String?
+    /// What the person takes, from the catalogue (route-checked). Recorded in their exposure;
+    /// it is not assumed to equal the claim's compound.
+    let exposureCompound: CompoundIdentity?
     @ObservedObject var health: HealthStore
 
     @State private var report: ClaimComparisonReport?
@@ -223,7 +227,7 @@ struct ClaimDetailView: View {
         } header: {
             Text("Your use")
         } footer: {
-            Text("Stored only on this device. Route and formulation come from the app's catalogue (\(claim.compound.route.label)). After changing dates, refresh from Apple Health to include the matching days.")
+            Text("Stored only on this device. Route and formulation come from the app's catalogue (\((exposureCompound ?? claim.compound).route.label)). After changing dates, refresh from Apple Health to include the matching days.")
         }
         .onChange(of: startDate) { _, newStart in
             if endDate < newStart { endDate = newStart }
@@ -291,7 +295,7 @@ struct ClaimDetailView: View {
     }
 
     private func saveExposure() {
-        guard let peptideId, let compound = AppCatalogAdapter.compound(forPeptideId: peptideId) else { return }
+        guard let peptideId, let compound = exposureCompound else { return }
         let tz = TimeZone.current
         let record = ExposureRecord(
             id: AppCatalogAdapter.exposureId(forPeptideId: peptideId), compound: compound,

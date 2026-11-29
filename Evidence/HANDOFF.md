@@ -91,6 +91,13 @@ None of these could run in this sandbox (no macOS, Xcode, simulator or device). 
 6. **Lock-state behaviour:** with `.completeFileProtection`, the cache is unreadable while locked. Imports are foreground only, so this should not occur; confirm nothing breaks if the app resumes before unlock.
 7. **Synthetic demo:** Peptides › Collagen › Evidence check › "Synthetic demo" should show the −5 count/min result.
 
+## After the merge to `main` (follow-up branch `fix/evidence-main-followups`)
+
+- **Broken project file.** The rebase of this work onto `main` left merge-conflict markers in `PeptideFace.xcodeproj/project.pbxproj` (commit `7fba399`), so Xcode could not open the project. `76c8fe6` regenerates it from `project.yml` with XcodeGen 2.46.0. The result is exactly both sides: `FaceCore.swift` plus the PeptideEvidence package entries.
+- **Public repository.** `3fd7866` stops committing PubMed abstract text (see Caveats).
+- **Catalogue alignment.** `collagen-lmw` (oral) now maps to the oral collagen claim. The catalogue's own `route` must agree with a mapping, and `collagen-cream` (topical) maps to nothing.
+- **Merging `design/diverge-reskin`.** Keep the "Evidence check" `NavigationLink` in `PeptideDetailView`. For `project.pbxproj`, do not hand-merge: run `xcodegen generate` and commit its output.
+
 ## Pre-existing issues found (not caused by this work)
 
 - **HealthKit entitlement.** It was removed in `5661d9e`, so the original `HealthStore.connect()` could not read Health on `main` either. It was left as is because enabling it is the team's call; the fix is documented in the README.

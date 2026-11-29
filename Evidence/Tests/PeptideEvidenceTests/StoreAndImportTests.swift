@@ -325,8 +325,31 @@ final class StoreAndImportTests: XCTestCase {
 
     func testCatalogAdapterDoesNotGuessRoutes() {
         XCTAssertEqual(AppCatalogAdapter.compound(forPeptideId: "collagen")?.route, .oral)
-        XCTAssertNil(AppCatalogAdapter.compound(forPeptideId: "ghk-cu"), "topical vs injectable is unknown in the catalogue")
+        XCTAssertNil(AppCatalogAdapter.compound(forPeptideId: "ghk-cu"), "no substance or formulation in the catalogue")
         XCTAssertNil(AppCatalogAdapter.compound(forPeptideId: "bpc-157"))
+    }
+
+    func testCatalogueRouteMustAgreeWithTheMapping() {
+        // Routes as written in peptides.json on main.
+        XCTAssertEqual(AppCatalogAdapter.compound(forPeptideId: "collagen", catalogueRoute: "Oral"), collagenOral)
+        XCTAssertEqual(AppCatalogAdapter.compound(forPeptideId: "collagen-lmw", catalogueRoute: "Oral"), collagenOral)
+        XCTAssertNil(AppCatalogAdapter.compound(forPeptideId: "collagen-cream", catalogueRoute: "Topical"),
+                     "oral collagen evidence must not reach a topical cream")
+        XCTAssertNil(AppCatalogAdapter.compound(forPeptideId: "collagen", catalogueRoute: "Topical"),
+                     "a catalogue route that disagrees with the mapping disables it")
+        XCTAssertNil(AppCatalogAdapter.compound(forPeptideId: "collagen", catalogueRoute: "Injectable / oral"))
+        XCTAssertNil(AppCatalogAdapter.compound(forPeptideId: "collagen", catalogueRoute: "something new"))
+        XCTAssertEqual(AppCatalogAdapter.compound(forPeptideId: "collagen", catalogueRoute: nil), collagenOral)
+        XCTAssertEqual(AppCatalogAdapter.route(fromCatalogue: " Oral "), .oral)
+        XCTAssertEqual(AppCatalogAdapter.route(fromCatalogue: "Injectable / oral"), .mixed)
+        XCTAssertEqual(AppCatalogAdapter.route(fromCatalogue: "Injectable"), .other)
+    }
+
+    func testCollagenLMWSeesTheOralCollagenClaim() throws {
+        let engine = ClaimComparisonEngine(bundle: try bundled())
+        let lmw = try XCTUnwrap(AppCatalogAdapter.compound(forPeptideId: "collagen-lmw", catalogueRoute: "Oral"))
+        XCTAssertEqual(engine.bundle.claims(forSubstance: lmw.substanceId).map(\.id),
+                       ["collagen-oral-skin-elasticity", "collagen-vague-skin-health"])
     }
 }
 

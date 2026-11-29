@@ -236,7 +236,8 @@ The app does not yet store which peptide a person takes or since when. Until it 
 | Compound selection per person | none (`Peptide` is navigation only) | team model, e.g. `PeptideUse` in SwiftData |
 | `startDate`, `endDate` / `isOngoing` (day precision, unknown allowed) | `ExposureStore` (provisional) | same model |
 | `amount`, `unit`, `frequency` (optional) | not collected | same model |
-| `substanceId`, `formulation`, `route` per catalogue entry | `AppCatalogAdapter.provisionalMappings` (collagen only) | add to `peptides.json` (`Peptide`), e.g. `"route": "oral"` |
+| `substanceId`, `formulation` per catalogue entry | `AppCatalogAdapter.provisionalMappings` (`collagen`, `collagen-lmw`) | add to `peptides.json` (`Peptide`) |
+| `route` per catalogue entry | now in `peptides.json` (`"route": "Oral"`, `"Topical"`, …) | done. `compound(forPeptideId:catalogueRoute:)` refuses a mapping whose catalogue route disagrees or names several routes, so topical `collagen-cream` never receives oral collagen evidence |
 | Survey answers (`SurveyEntry.sleepHours`, `skinFeel`) | SwiftData | not used by this analysis; could later become `manual_entry` proxy observations |
 | Stored analysis results | not stored (recomputed on demand) | only if the UI needs history; store `ClaimComparisonReport` JSON with its versions |
 
