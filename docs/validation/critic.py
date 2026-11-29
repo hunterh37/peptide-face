@@ -6,6 +6,7 @@ Baseline = zero-dose render (bpc-157 w13) through the same pipeline. Scores 0-10
             are no longer counted in the denominator. Low-crease stubbled faces (man) were scored against hair energy before.
   firmness  vertical lift of jowl patches by phase correlation, % of face width; 10 at >= 1.2% (only if elasticity > 0)
   texture   roughness (band 1.5-8 per mille of face width) rms reduction on skin; 10 inside 12-55%, falls off below, plastic penalty above 65%
+  texture   Round 4 change: roughness skips the hair mask (stubble, brows), same as the wrinkle crease mask.
   evenness  Round 3 change: dark-spot term uses the mid band only. The deep band (W*.016-.045) on dark, strongly lit faces
             is eye-socket, nostril and fold shading; realism requires it kept (shade >= 0.9), so it cannot count as blotch.
   evenness  blotch energy (mid+deep chroma + dark spot luminance) reduction; 10 at displayed claim (15-35%)
@@ -36,7 +37,7 @@ def measures(img, z, W, g=None):
     crease = wmean(np.clip(-m - 1.5, 0, None) + 0.7 * np.clip(-d - 1.5, 0, None), zr * hm)   # visible creases: > 1.5 L* below local mean
     tex = math.sqrt(wmean(f ** 2, sk))                                         # raw grain (incl. synthetic pores)
     fl = cv2.GaussianBlur(img[..., 0], (0, 0), max(1.0, W * .0015)) - cv2.GaussianBlur(img[..., 0], (0, 0), W * .008)
-    rough = math.sqrt(wmean(fl ** 2, sk))                                      # roughness: fine lines and bumps, above pore scale
+    rough = math.sqrt(wmean(fl ** 2, sk * hm))                                    # roughness: fine lines and bumps, above pore scale
     skh = sk
     chroma = sum(wmean(band(img[..., c], W)[1] ** 2 + band(img[..., c], W)[2] ** 2, skh) for c in (1, 2))
     spots = wmean(np.clip(-m - 3, 0, None), skh)                              # pigment spots: mid band only (deep = 3D shading)

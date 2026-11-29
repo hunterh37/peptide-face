@@ -88,7 +88,7 @@ struct PeptideDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    @ViewBuilder private func row(_ label: String, _ value: String?) {
+    @ViewBuilder private func row(_ label: String, _ value: String?) -> some View {
         if let value { LabeledContent(label, value: value) }
     }
 }

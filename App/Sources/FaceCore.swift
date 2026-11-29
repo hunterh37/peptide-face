@@ -349,9 +349,10 @@ enum FaceCore {
     """)
     // Roughness energy: band 1.5-8 per mille of face width, on skin.
     private static let roughEKernel: CIColorKernel? = CIColorKernel(source: """
-    kernel vec4 pfRoughE(__sample a, __sample b, __sample z) {
+    kernel vec4 pfRoughE(__sample a, __sample b, __sample z, __sample h) {
         float f = a.r - b.r;
         float zg = z.g <= 0.0031308 ? 12.92 * z.g : 1.055 * pow(z.g, 1.0 / 2.4) - 0.055;
+        zg *= 1.0 - clamp(h.r, 0.0, 1.0);                          // stubble and brows are not roughness (critic.py round 4)
         return vec4(f * f * zg, zg, 0.0, 1.0);
     }
     """)
@@ -460,10 +461,11 @@ enum FaceCore {
         return areaRatio(creaseEKernel?.apply(extent: e, arguments: [gblur(i, W * 0.0035, e), gblur(i, W * 0.016, e), gblur(i, W * 0.045, e), zones]), e)
     }
 
-    static func roughness(_ i: CIImage, zones: CIImage, W: CGFloat) -> Double {
+    static func roughness(_ i: CIImage, zones: CIImage, W: CGFloat, hair: CIImage? = nil) -> Double {
         let e = i.extent
+        let hair = hair ?? CIImage(color: .black).cropped(to: e)
         let i = lKernel?.apply(extent: e, arguments: [i]) ?? i
-        return sqrt(areaRatio(roughEKernel?.apply(extent: e, arguments: [gblur(i, max(1, W * 0.0015), e), gblur(i, W * 0.008, e), zones]), e))
+        return sqrt(areaRatio(roughEKernel?.apply(extent: e, arguments: [gblur(i, max(1, W * 0.0015), e), gblur(i, W * 0.008, e), zones, hair]), e))
     }
 
     // MARK: Render
@@ -600,11 +602,11 @@ enum FaceCore {
         if !solveT { kt = 0 }
         let debug = ProcessInfo.processInfo.environment["PF_DEBUG"] != nil
         if geo != nil, solveW || solveT || solveE {
-            let c0 = creaseEnergy(src, zones: zones, W: W), r0 = roughness(src, zones: zones, W: W), e0 = blotch(src, zones: zones, W: W)
+            let c0 = creaseEnergy(src, zones: zones, W: W), r0 = roughness(src, zones: zones, W: W, hair: hair), e0 = blotch(src, zones: zones, W: W)
             func measure(_ w: Double, _ t: Double, _ e: Double) -> (Double, Double, Double) {
                 let o = full(w, t, e)
                 return (100 * (1 - creaseEnergy(o, zones: zones, W: W) / max(c0, 1e-9)),
-                        100 * (1 - roughness(o, zones: zones, W: W) / max(r0, 1e-9)),
+                        100 * (1 - roughness(o, zones: zones, W: W, hair: hair) / max(r0, 1e-9)),
                         100 * (1 - blotch(o, zones: zones, W: W) / max(e0, 1e-9)))
             }
             var tw = tg.wrinkle, tt = tg.texture
