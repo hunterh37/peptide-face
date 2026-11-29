@@ -9,6 +9,7 @@ struct Face3DView: View {
     var peptide: Peptide?
     @State private var pickerItem: PhotosPickerItem?
     @State private var spin: Float = 0
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(spacing: 12) {
@@ -57,6 +58,15 @@ struct Face3DView: View {
             Text("Simulated on device. Not a medical prediction.").font(.footnote).foregroundStyle(.secondary)
         }
         .padding()
+        #if os(iOS)
+        .overlay(alignment: .topTrailing) {
+            Button { dismiss() } label: {
+                Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 32, height: 32)
+                    .background(.thinMaterial, in: .circle)
+            }
+            .accessibilityLabel("Close").padding(12)
+        }
+        #endif
         .task { if let initialImage, model.phase == .empty { await model.load(initialImage, peptide: peptide) } }
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }

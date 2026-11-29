@@ -34,20 +34,7 @@ struct WhatIfView: View {
                     .foregroundStyle(Color.ink)
 
                 if let e = EvidenceBundle.forPeptide(peptide.id) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            VerdictBadge(verdict: e.verdict)
-                            Spacer()
-                            Text("Grade \(e.grade)/100").font(.caption.weight(.bold)).monospacedDigit()
-                                .foregroundStyle(Color.ink)
-                        }
-                        Text(e.verdict == .rct
-                             ? "Full preview strength: \(e.claimCheck.human_rct) human randomized trials on PubMed."
-                             : "No human randomized trial on PubMed. Preview scaled to \(Int(e.verdict.renderScale * 100))% strength.")
-                            .font(.caption).foregroundStyle(Color.muted)
-                    }
-                    .padding(12)
-                    .background(e.verdict.color.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+                    EvidenceStrip(peptide: peptide, evidence: e)
                 }
 
                 if source == nil, photos.isEmpty {

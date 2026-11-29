@@ -12,11 +12,16 @@ struct EvidenceBundle: Decodable {
         var id: String { compound }
     }
     struct Citations: Decodable { var socialOrVideo: Int; var studyOrOther: Int }
+    struct Bench: Decodable, Identifiable {
+        var id: String; var compound: String; var claim: String; var expected: String; var got: String
+        var humanRCTs: Int; var pass: Bool; var source: String?; var rationale: String
+    }
 
     var generatedAt: String
     var dataset: String
     var sources: [Source]
     var controls: [Control]
+    var benchmark: [Bench]?
     var communityCitations: Citations
     var peptides: [PeptideEvidence]
 
@@ -31,6 +36,8 @@ struct EvidenceBundle: Decodable {
     var totalPapers: Int { peptides.reduce(0) { $0 + $1.census.total } }
     var totalRCTs: Int { peptides.reduce(0) { $0 + $1.claimCheck.human_rct } }
     var totalTrials: Int { peptides.reduce(0) { $0 + ($1.trials.registered ?? 0) } }
+    var allReceipts: [PeptideEvidence.Receipt] { peptides.flatMap { $0.receipts ?? [] } }
+    var benchPassed: Int { (benchmark ?? []).filter(\.pass).count }
     var totalFAERS: Int { peptides.reduce(0) { $0 + ($1.safety.faers_reports ?? 0) } }
 }
 
@@ -39,6 +46,14 @@ struct PeptideEvidence: Decodable, Identifiable {
     struct ClaimCheck: Decodable {
         var query: String; var total, human_rct, human_trial, human, animal_only, meta_analyses: Int
         var verdict: String
+        var countVerdict: String?
+    }
+    /// One counted human RCT, with the direction its abstract conclusion reports.
+    struct Receipt: Decodable, Identifiable {
+        var pmid: String; var title: String; var journal: String; var year: Int?
+        var direction: String; var onClaim: Bool; var finding: String
+        var id: String { pmid }
+        var url: URL { URL(string: "https://pubmed.ncbi.nlm.nih.gov/\(pmid)/")! }
     }
     struct Paper: Decodable, Identifiable {
         var pmid: String; var title: String; var journal: String; var year: Int?
@@ -75,6 +90,7 @@ struct PeptideEvidence: Decodable, Identifiable {
     var census: Census
     var claimCheck: ClaimCheck
     var keyPapers: [Paper]
+    var receipts: [Receipt]?
     var decades: [String: Int]
     var concentration: Concentration
     var trials: Trials
@@ -83,12 +99,16 @@ struct PeptideEvidence: Decodable, Identifiable {
     var hackathon: Hackathon
 
     var verdict: Verdict { Verdict(rawValue: claimCheck.verdict) ?? .none }
+    var countVerdict: Verdict { Verdict(rawValue: claimCheck.countVerdict ?? claimCheck.verdict) ?? .none }
+    var positiveRCTs: Int { (receipts ?? []).filter { $0.onClaim && $0.direction == "positive" }.count }
+    var nullRCTs: Int { (receipts ?? []).filter { $0.onClaim && $0.direction == "null" }.count }
 
     /// 0...100 grade computed only from fetched counts. Shown with its formula in the app.
     var grade: Int {
         let c = claimCheck
         var s = 0.0
-        s += min(Double(c.human_rct), 10) * 5          // up to 50 for human RCTs on the skin claim
+        let rcts = receipts == nil ? c.human_rct : positiveRCTs
+        s += min(Double(rcts), 10) * 5                 // up to 50 for human RCTs that report a benefit
         s += min(Double(c.meta_analyses), 3) * 5       // up to 15 for systematic reviews / meta-analyses
         s += min(Double(c.human), 40) * 0.5            // up to 20 for any human data on the claim
         s += min(Double(trials.with_posted_results ?? 0), 5) * 2 // up to 10 for posted trial results

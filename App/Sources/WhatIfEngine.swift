@@ -29,8 +29,16 @@ enum WhatIfEngine {
         let base = normalized(photo, maxSide: 1000)
         guard let cg = base.cgImage else { return (photo, [], false) }
         let geo = FaceCore.geometry(for: cg)
-        let frames = Timepoint.standard.map { t in
-            TimelineFrame(label: t.label, image: UIImage(cgImage: FaceCore.render(cg, geometry: geo, profile: profile, weeks: t.weeks, gainOverride: gain)))
+        // Timepoints are independent; render them concurrently (CIContext is thread-safe, output unchanged).
+        let points = Timepoint.standard
+        var images = [CGImage?](repeating: nil, count: points.count)
+        let lock = NSLock()
+        DispatchQueue.concurrentPerform(iterations: points.count) { i in
+            let img = FaceCore.render(cg, geometry: geo, profile: profile, weeks: points[i].weeks, gainOverride: gain)
+            lock.lock(); images[i] = img; lock.unlock()
+        }
+        let frames = zip(points, images).map { t, img in
+            TimelineFrame(label: t.label, image: UIImage(cgImage: img ?? cg))
         }
         return (base, frames, geo != nil)
     }

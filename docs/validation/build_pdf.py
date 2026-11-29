@@ -99,7 +99,11 @@ vk = ["visible", "realism", "identity", "progression"]
 vrows = "".join("<tr><td>" + l + "</td>" + "".join(f"<td>{V['subjects'][n][k]}</td>" for k in vk)
                 + f"<td>{sum(V['subjects'][n][k] for k in vk)/4:.1f}</td><td style='text-align:left'>{V['subjects'][n]['note']}</td></tr>" for n, l in SUBJ)
 vmean = sum(sum(V['subjects'][n][k] for k in vk) / 4 for n, _ in SUBJ) / len(SUBJ)
-pages.append(f"""<div class="page"><h2>Scores</h2>{tables}
+VP = V.get("peptides", {})
+prow = "".join(f"<tr><td>{pl}</td>" + "".join(f"<td>{min(VP[p][n][k] for n in VP[p])}</td>" for k in vk)
+               + f"<td style='text-align:left'>{', '.join(n for n in VP[p] if min(VP[p][n][k] for k in vk) < 9) or '-'}</td></tr>" for p, pl in PEP if p in VP)
+ptab = (f"<h3>Vision critic per peptide (min over viewed subjects)</h3><table><tr><th>Peptide</th>{''.join(f'<th>{k}</th>' for k in vk)}<th>below 9</th></tr>{prow}</table>" if VP else "")
+pages.append(f"""<div class="page"><h2>Scores</h2>{tables}{ptab}
 <h3>Vision critic, collagen 6 months: mean {vmean:.1f}</h3>
 <table><tr><th>Subject</th>{''.join(f'<th>{k}</th>' for k in vk)}<th>mean</th><th>note</th></tr>{vrows}</table>
 <p>Result: the 9.0 bar is met for subjects A, C and D on both critics. Subjects B (dark skin, scarf over the forehead) and E, F

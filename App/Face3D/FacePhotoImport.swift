@@ -29,13 +29,27 @@ enum FacePhotoImport {
         let side = max(box.width, box.height) * (1 + 2 * pad)
         var r = CGRect(x: box.midX - side / 2, y: box.midY - side / 2 - box.height * 0.06, width: side, height: side)
         r = r.integral
-        guard let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
-                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        guard let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: size * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+              let data = ctx.data else { return nil }
         ctx.interpolationQuality = .high
         ctx.setFillColor(gray: 0, alpha: 1); ctx.fill(CGRect(x: 0, y: 0, width: size, height: size))
         let s = CGFloat(size) / r.width
         // Draw full image so the crop rect lands on the canvas (CG origin bottom-left).
         ctx.draw(cg, in: CGRect(x: -r.minX * s, y: -(H - r.maxY) * s, width: W * s, height: H * s))
+        // Margin outside the source image: edge-clamp the nearest image pixel instead of black.
+        let ix0 = Int(ceil(-r.minX * s)), ix1 = Int(floor((W - r.minX) * s)) - 1
+        let iy0 = Int(ceil(-r.minY * s)), iy1 = Int(floor((H - r.minY) * s)) - 1   // rows top-down in memory
+        if ix0 > 0 || iy0 > 0 || ix1 < size - 1 || iy1 < size - 1, ix0 <= ix1, iy0 <= iy1 {
+            let px = data.bindMemory(to: UInt32.self, capacity: size * size)
+            let lx = max(0, ix0), hx = min(size - 1, ix1), ly = max(0, iy0), hy = min(size - 1, iy1)
+            for y in 0..<size {
+                let sy = min(hy, max(ly, y))
+                for x in 0..<size where x < lx || x > hx || y < ly || y > hy {
+                    px[y * size + x] = px[sy * size + min(hx, max(lx, x))]
+                }
+            }
+        }
         guard let out = ctx.makeImage() else { return nil }
         // Landmarks: re-detect on the crop for clean coordinates.
         guard let f = detect(out), let lm = f.landmarks else { return nil }
@@ -53,8 +67,8 @@ enum FacePhotoImport {
         var outline = pts(lm.faceContour)
         let brows = pts(lm.leftEyebrow) + pts(lm.rightEyebrow)
         if !brows.isEmpty {
-            // Close the contour over the forehead: brows lifted by 0.55 eye-mouth distance.
-            let lift = abs(m.y - (e1.y + e2.y) / 2) * 0.55
+            // Close the contour over the forehead: brows lifted by 0.42 eye-mouth distance (stays under hairline and headwear).
+            let lift = abs(m.y - (e1.y + e2.y) / 2) * 0.42
             outline += brows.sorted { $0.x > $1.x }.map { CGPoint(x: $0.x, y: $0.y - lift) }
         }
         return FaceCrop(image: out, eyeA: e1, eyeB: e2, mouth: m, nose: n, outline: outline, size: size)
@@ -102,11 +116,13 @@ enum FacePhotoImport {
         return Array(lo.dropLast() + hi.dropLast())
     }
 
-    /// Mean cheek color (sRGB 0...1) under the eyes, for the body skin tone.
+    /// Mean cheek color (sRGB 0...1) under the eyes, exposure-normalized, for the body skin tone.
+    /// Underexposed selfies read as deep skin; the crop's 97th-percentile luma is lifted toward 0.92 (gain 1...2.5).
     static func cheekColor(_ crop: FaceCrop) -> SIMD3<Float> {
+        let fallback = SIMD3<Float>(0.86, 0.68, 0.58)
         let n = crop.size
         guard let ctx = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4, space: CGColorSpaceCreateDeviceRGB(),
-                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue), let data = ctx.data else { return SIMD3(0.7, 0.55, 0.45) }
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue), let data = ctx.data else { return fallback }
         ctx.draw(crop.image, in: CGRect(x: 0, y: 0, width: n, height: n))
         let px = data.bindMemory(to: UInt8.self, capacity: n * n * 4)
         let (l, r) = crop.eyes
@@ -121,14 +137,94 @@ enum FacePhotoImport {
                 }
             }
         }
-        return cnt > 0 ? acc / cnt : SIMD3(0.7, 0.55, 0.45)
+        guard cnt > 0 else { return fallback }
+        // Exposure: 97th percentile of max(r,g,b) over the face matte region (center 60% of the crop).
+        var hist = [Int](repeating: 0, count: 256), total = 0
+        let lo = n / 5, hi = n - n / 5
+        for y in stride(from: lo, to: hi, by: 2) {
+            for x in stride(from: lo, to: hi, by: 2) {
+                let i = (y * n + x) * 4
+                hist[Int(max(px[i], px[i + 1], px[i + 2]))] += 1; total += 1
+            }
+        }
+        var p97: Float = 1, run = 0
+        for v in stride(from: 255, through: 0, by: -1) { run += hist[v]; if Float(run) >= Float(total) * 0.03 { p97 = Float(v) / 255; break } }
+        func lin(_ c: Float) -> Float { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+        func srgb(_ c: Float) -> Float { c <= 0.0031308 ? c * 12.92 : 1.055 * pow(c, 1 / 2.4) - 0.055 }
+        let gain = min(2.5, max(1, lin(0.92) / max(lin(p97), 0.001)))
+        let m = acc / cnt
+        return SIMD3(srgb(min(1, lin(m.x) * gain)), srgb(min(1, lin(m.y) * gain)), srgb(min(1, lin(m.z) * gain)))
     }
 
-    /// HumanHD skin tone (0 fair ... 1 deep) from a cheek color, by relative luminance.
+    /// Median sRGB color of the band above the forehead outline (hair). Nil when the band is saturated (headwear) or missing.
+    static func hairColor(_ crop: FaceCrop) -> SIMD3<Float>? {
+        let n = crop.size
+        guard let top = crop.outline.map(\.y).min(), let ctx = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+              space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue), let data = ctx.data else { return nil }
+        ctx.draw(crop.image, in: CGRect(x: 0, y: 0, width: n, height: n))
+        let px = data.bindMemory(to: UInt8.self, capacity: n * n * 4)
+        let (l, r) = crop.eyes
+        let d = r.x - l.x, cx = (l.x + r.x) / 2
+        var rs: [Float] = [], gs: [Float] = [], bs: [Float] = []
+        for y in Int(top - d * 0.45)..<Int(top - d * 0.15) where y >= 0 && y < n {
+            for x in Int(cx - d * 0.5)..<Int(cx + d * 0.5) where x >= 0 && x < n {
+                let i = (y * n + x) * 4
+                rs.append(Float(px[i]) / 255); gs.append(Float(px[i + 1]) / 255); bs.append(Float(px[i + 2]) / 255)
+            }
+        }
+        guard rs.count > 20 else { return nil }
+        func med(_ a: [Float]) -> Float { a.sorted()[a.count / 2] }
+        let c = SIMD3(med(rs), med(gs), med(bs))
+        let mx = max(c.x, c.y, c.z), mn = min(c.x, c.y, c.z)
+        guard mx > 0, (mx - mn) / mx < 0.45 else { return nil }
+        return c
+    }
+
+    /// HumanHD tone and undertone whose plain-skin albedo is closest (CIELAB) to `rgb` (sRGB 0...1).
+    /// Matches hue as well as lightness, so the body around the face shell has the photo's undertone.
+    static func skinTone(for rgb: SIMD3<Float>) -> (tone: Float, undertone: Float) {
+        func lin(_ c: Float) -> Float { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+        func lab(_ R: Float, _ G: Float, _ B: Float) -> SIMD3<Float> {
+            let X = (0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.9505, Y = 0.2126 * R + 0.7152 * G + 0.0722 * B
+            let Z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.089
+            func f(_ t: Float) -> Float { t > 0.008856 ? pow(t, 1 / 3) : 7.787 * t + 16 / 116 }
+            return SIMD3(116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z)))
+        }
+        let target = lab(lin(rgb.x), lin(rgb.y), lin(rgb.z))
+        var best = (tone: tone(for: rgb), undertone: Float(0.1)), bestD = Float.greatestFiniteMagnitude
+        for ti in 0...46 {
+            let t = 0.03 + Float(ti) * 0.02
+            for ui in 0...20 {
+                let u = -1 + Float(ui) * 0.1
+                let a = albedo(tone: t, undertone: u)
+                let d = target - lab(a.x, a.y, a.z)
+                // Lightness weighs 1.5x hue: shading in the photo shifts L more than a*, b*.
+                let e = d.x * d.x * 1.5 + d.y * d.y + d.z * d.z
+                if e < bestD { bestD = e; best = (t, u) }
+            }
+        }
+        return best
+    }
+
+    /// Linear albedo of HumanHD plain skin (HumanCore SkinTone.albedo, flush 0.5), duplicated so this file needs no HumanCore import.
+    static func albedo(tone: Float, undertone: Float) -> SIMD3<Float> {
+        let m = 0.049 + 3.074 * pow(max(0, tone), 1.669)
+        let mel = (SIMD3<Float>(1.0, 1.136, 1.169) + SIMD3(0, 0.03, 0.08) * undertone) * m
+        let h = (0.17 + 0.22 * 0.5) * (1 - 0.35 * tone)
+        let a = mel + SIMD3(0.05, 1.0, 0.72) * h + SIMD3(0.085, 0.372, 0.849) + SIMD3(0, 0.04, 0.22) * undertone
+        return SIMD3(exp(-a.x), exp(-a.y), exp(-a.z))
+    }
+
+    /// HumanHD skin tone (0 fair ... 1 deep) from a cheek color, by Individual Typology Angle (CIELAB L*, b*).
+    /// ITA 55 (very light) -> 0.05, 28 (intermediate) -> 0.28, -30 (brown) -> 0.78.
     static func tone(for rgb: SIMD3<Float>) -> Float {
         func lin(_ c: Float) -> Float { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
-        let y = 0.2126 * lin(rgb.x) + 0.7152 * lin(rgb.y) + 0.0722 * lin(rgb.z)
-        // y 0.45 (fair) -> 0.05, y 0.04 (deep) -> 0.9.
-        return min(0.95, max(0.02, 0.05 + (0.45 - y) / 0.41 * 0.85))
+        let R = lin(rgb.x), G = lin(rgb.y), B = lin(rgb.z)
+        let Y = 0.2126 * R + 0.7152 * G + 0.0722 * B
+        let Z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.089
+        func f(_ t: Float) -> Float { t > 0.008856 ? pow(t, 1 / 3) : 7.787 * t + 16 / 116 }
+        let L = 116 * f(Y) - 16, b = 200 * (f(Y) - f(Z))
+        let ita = atan2(L - 50, max(b, 0.5)) * 180 / .pi
+        return min(0.95, max(0.03, 0.05 + (55 - ita) / 105 * 0.9))
     }
 }

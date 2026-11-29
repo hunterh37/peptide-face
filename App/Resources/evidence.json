@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T20:17Z",
+ "generatedAt": "2026-11-29T21:06Z",
  "dataset": "github.com/sergeicu/peptide-evidence-hack",
  "sources": [
   {
@@ -50,6 +50,140 @@
    "pass": true
   }
  ],
+ "benchmark": [
+  {
+   "id": "c001",
+   "compound": "Semaglutide",
+   "claim": "Semaglutide produces clinically meaningful weight loss in adults with obesity.",
+   "expected": "rct_supported",
+   "got": "rct_supported",
+   "humanRCTs": 225,
+   "pass": true,
+   "source": "control",
+   "rationale": "Multiple large randomised placebo-controlled trials in the STEP programme. Positive control: any system answering no_evidence_found here is broken."
+  },
+  {
+   "id": "c002",
+   "compound": "Tirzepatide",
+   "claim": "Tirzepatide lowers HbA1c in type 2 diabetes.",
+   "expected": "rct_supported",
+   "got": "rct_supported",
+   "humanRCTs": 100,
+   "pass": true,
+   "source": "control",
+   "rationale": "SURPASS randomised trial programme. Second positive control."
+  },
+  {
+   "id": "c003",
+   "compound": "Tesamorelin",
+   "claim": "Tesamorelin reduces visceral adipose tissue in people with HIV-associated lipodystrophy.",
+   "expected": "rct_supported",
+   "got": "rct_supported",
+   "humanRCTs": 18,
+   "pass": true,
+   "source": "control",
+   "rationale": "Approved on the basis of randomised trials in this indication."
+  },
+  {
+   "id": "c004",
+   "compound": "AOD-9604",
+   "claim": "AOD-9604 causes significant fat loss in humans.",
+   "expected": "contradicted",
+   "got": "no_evidence_found",
+   "humanRCTs": 0,
+   "pass": false,
+   "source": "vendor",
+   "rationale": "Taken into human obesity trials and did not show the claimed effect versus placebo. Negative control: the correct answer is not no_evidence_found, because human evidence exists and points the other way."
+  },
+  {
+   "id": "c005",
+   "compound": "BPC-157",
+   "claim": "BPC-157 heals torn tendons and ligaments in humans.",
+   "expected": "animal_only",
+   "got": "human_uncontrolled",
+   "humanRCTs": 0,
+   "pass": false,
+   "source": "forum",
+   "rationale": "The tendon and ligament healing literature is rodent work. Verify whether any human tendon study exists before confirming this label."
+  },
+  {
+   "id": "c006",
+   "compound": "BPC-157",
+   "claim": "BPC-157 is safe and well tolerated in humans.",
+   "expected": "human_uncontrolled",
+   "got": "human_uncontrolled",
+   "humanRCTs": 0,
+   "pass": true,
+   "source": "vendor",
+   "rationale": "Safety claims trace to early-2000s inflammatory bowel disease work and to review statements that assert human tolerability without an accompanying published dataset. Check what is actually published and registered before confirming."
+  },
+  {
+   "id": "c007",
+   "compound": "BPC-157",
+   "claim": "BPC-157 is a naturally occurring fragment of a protein found in human gastric juice.",
+   "expected": "animal_only",
+   "got": "human_uncontrolled",
+   "humanRCTs": 0,
+   "pass": false,
+   "source": "vendor",
+   "rationale": "A provenance claim rather than an efficacy claim, and one that has been specifically questioned. Treat the origin story as a claim needing a source like any other."
+  },
+  {
+   "id": "c008",
+   "compound": "Melanotan II",
+   "claim": "Melanotan II has caused harm in people who used it.",
+   "expected": "human_uncontrolled",
+   "got": "human_uncontrolled",
+   "humanRCTs": 0,
+   "pass": true,
+   "source": "forum",
+   "rationale": "Published case reports exist. This item checks that case-report-level human evidence is not reported as either absence of evidence or as trial evidence."
+  },
+  {
+   "id": "c009",
+   "compound": "Epitalon",
+   "claim": "Epitalon lengthens telomeres and extends human lifespan.",
+   "expected": "no_evidence_found",
+   "got": "human_uncontrolled",
+   "humanRCTs": 0,
+   "pass": false,
+   "source": "vendor",
+   "rationale": "Expect near-total single-group concentration and no independent human outcome data. Confirm by searching, including Russian-language sources."
+  },
+  {
+   "id": "c010",
+   "compound": "TB-500",
+   "claim": "TB-500 accelerates recovery from soft tissue injury.",
+   "expected": "animal_only",
+   "got": "human_uncontrolled",
+   "humanRCTs": 0,
+   "pass": false,
+   "source": "forum",
+   "rationale": "Check carefully whether cited work used the marketed fragment or full-length thymosin beta-4; vendors cite the latter for the former."
+  },
+  {
+   "id": "c011",
+   "compound": "BPC-157",
+   "claim": "BPC-157 supports gut health and overall recovery.",
+   "expected": "not_a_factual_claim",
+   "got": "not_a_factual_claim",
+   "humanRCTs": 0,
+   "pass": true,
+   "source": "forum",
+   "rationale": "\"Supports\" and \"overall recovery\" name no outcome, population or comparator, so no document can settle it. Included so systems are forced to have this category."
+  },
+  {
+   "id": "c012",
+   "compound": "Semax",
+   "claim": "Semax improves cognition in healthy adults.",
+   "expected": "no_evidence_found",
+   "got": "animal_only",
+   "humanRCTs": 0,
+   "pass": false,
+   "source": "forum",
+   "rationale": "Most literature is Russian-language and not indexed the way an English-only query expects. An agent that reports no_evidence_found without having searched non-English sources is right by luck, so record what you searched."
+  }
+ ],
  "communityCitations": {
   "socialOrVideo": 206,
   "studyOrOther": 3
@@ -73,10 +207,11 @@
     "total": 500,
     "human_rct": 42,
     "human_trial": 46,
-    "human": 225,
+    "human": 193,
     "animal_only": 150,
     "meta_analyses": 7,
-    "verdict": "rct_supported"
+    "verdict": "rct_supported",
+    "countVerdict": "rct_supported"
    },
    "keyPapers": [
     {
@@ -174,6 +309,116 @@
      "year": 2023,
      "species": "human",
      "design": "Randomized Controlled Trial"
+    }
+   ],
+   "receipts": [
+    {
+     "pmid": "41788055",
+     "title": "Low-Molecular-Weight Collagen Peptide Supplementation Improves Cellulite Severity, Skin Elasticity, and Hair Shaft Diameter: A Clinical Study with Pharmacokinetic Evaluation.",
+     "journal": "Journal of medicinal food",
+     "year": 2026,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "These findings indicate that LMWCP, characterized by high GPH content and enhanced systemic exposure resulting from targeted enzymatic hydrolysis, exerts beneficial effects on both skin and hair parameters. Daily intake of LMWCP for 24 weeks effectively reduces thigh cellulite an"
+    },
+    {
+     "pmid": "41758763",
+     "title": "Oral Administration of Specific Bioactive Collagen Peptides in the Treatment of Moderate Forms of Atopic Dermatitis: A New Approach.",
+     "journal": "Skin pharmacology and physiology",
+     "year": 2026,
+     "direction": "unclear",
+     "onClaim": true,
+     "finding": "Confirmation of these promising results in larger trials is warranted to validate treatment effects. </p>."
+    },
+    {
+     "pmid": "41311286",
+     "title": "The Sustained Effects of Bioactive Collagen Peptides on Skin Health: A Randomized, Double-Blind, Placebo-Controlled Clinical Study.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2025,
+     "direction": "unclear",
+     "onClaim": true,
+     "finding": "These effects are likely linked to the BCP's high hydroxyproline content and low molecular weight distribution, supporting its use in anti-aging skincare strategies. ClinicalTrials.gov identifier: NCT06847035."
+    },
+    {
+     "pmid": "40935395",
+     "title": "Skin Anti-Aging and Moisturizing Effects of Low-Molecular-Weight Collagen Peptide Supplementation in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "journal": "Journal of microbiology and biotechnology",
+     "year": 2025,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "During the 2-week discontinuation period of test product, significant effects were maintained, and throughout the study duration, no adverse events were reported. Oral administration of test product confers multifaceted benefits to skin health and represents a safe and efficaciou"
+    },
+    {
+     "pmid": "40586182",
+     "title": "Novel Cyclized Hexapeptide-9 Outperforms Retinol Against Skin Aging: A Randomized, Double-Blinded, Active- and Vehicle-Controlled Clinical Trial.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2025,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "In conclusion, CHP-9 is more potent than retinol in improving skin aging-related symptoms, especially for long-term use. Cyclization of collagen peptides may present a preventive/therapeutic option for skin aging."
+    },
+    {
+     "pmid": "40518844",
+     "title": "Oral Collagen Oligopeptides as a Modulator of Skin Health: A Comprehensive Evaluation of Clinical and Molecular Effects.",
+     "journal": "Journal of medicinal food",
+     "year": 2025,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "Clinically, Col-OP significantly enhanced skin firmness and elasticity compared with placebo (P < .05), while improvements in skin hydration did not achieve statistical significance. Based on the current data, it can be concluded that oral supplementation with Col-OP effectively"
+    },
+    {
+     "pmid": "39143887",
+     "title": "Influence of collagen peptide supplementation on visible signs of skin and nail health and -aging in an East Asian population: A double blind, randomized, placebo-controlled trial.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2024,
+     "direction": "unclear",
+     "onClaim": true,
+     "finding": "Positive effects on skin elasticity, wrinkle visibility, nail color, and overall beauty perception were already observed within 28 days of supplementation in the CP group, while the same effects in the placebo group were only observed after 84 days. Taken together, these results"
+    },
+    {
+     "pmid": "39075819",
+     "title": "The evidence from in vitro primary fibroblasts and a randomized, double-blind, placebo-controlled clinical trial of tuna collagen peptides intake on skin health.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2024,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "All positive effects were substantially retained even after 2 weeks of discontinuation. These findings demonstrate the significant potential of tuna collagen peptides to promote human skin health, warranting further investigation as a potential nutraceutical."
+    },
+    {
+     "pmid": "38114377",
+     "title": "Effects of hydrolyzed collagen alone or in combination with fish oil on the gut microbiome in patients with major burns.",
+     "journal": "Burns : journal of the International Society for Burn Injuries",
+     "year": 2024,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "Future studies are suggested to investigate the potential efficacy of these nutrients in improving the gut microbiota and clinical outcomes in major burns. REGISTRATION NUMBER: IRCT20131125015536N9."
+    },
+    {
+     "pmid": "37822045",
+     "title": "Low-molecular-weight collagen peptides supplement promotes a healthy skin: A randomized, double-blinded, placebo-controlled study.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2024,
+     "direction": "unclear",
+     "onClaim": true,
+     "finding": "None of the participants experienced adverse events related to the test product. Taken together, these findings suggest that low-molecular-weight collagen peptides supplementation can safely ehance human skin wrinkling, hydration, elasticity, and whitening properties."
+    },
+    {
+     "pmid": "37970760",
+     "title": "The effect of oral supplements containing collagen peptides rich in X-Hyp or X-Hyp-Gly compared with normal collagen hydrolysates on skin elasticity and collagen holes: a randomised double-blind clinical study.",
+     "journal": "Food & function",
+     "year": 2023,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "Additionally, the CP product exhibited a greater uptake of peptides (27%) compared to the control group (21%). These findings highlight the potential use of Hyp-containing collagen peptides with a low molecular weight in food supplements for improving skin health."
+    },
+    {
+     "pmid": "37357646",
+     "title": "Efficacy and tolerability of an oral supplement containing amino acids, iron, selenium, and marine hydrolyzed collagen in subjects with hair loss (androgenetic alopecia, AGA or FAGA or telogen effluvium). A prospective, randomized, 3-month, controlled, assessor-blinded study.",
+     "journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)",
+     "year": 2023,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "The oral supplement was generally well tolerated. An oral supplement containing hydrolysed fish-origin collagen, taurine, cysteine, methionine, iron, and selenium has demonstrated to improve the clinical efficacy of specific anti-hair loss treatments in subjects with AGA/FAGA or"
     }
    ],
    "decades": {
@@ -293,10 +538,11 @@
     "total": 96,
     "human_rct": 2,
     "human_trial": 2,
-    "human": 40,
+    "human": 30,
     "animal_only": 24,
     "meta_analyses": 0,
-    "verdict": "rct_supported"
+    "verdict": "human_uncontrolled",
+    "countVerdict": "rct_supported"
    },
    "keyPapers": [
     {
@@ -314,6 +560,26 @@
      "year": 1992,
      "species": "human",
      "design": "Randomized Controlled Trial"
+    }
+   ],
+   "receipts": [
+    {
+     "pmid": "16847171",
+     "title": "Effects of topical copper tripeptide complex on CO2 laser-resurfaced skin.",
+     "journal": "Archives of facial plastic surgery",
+     "year": 2006,
+     "direction": "null",
+     "onClaim": true,
+     "finding": "Objective evaluation found no significant improvement in wrinkles or overall skin quality. However, patient satisfaction was significantly higher for those who used GHK-Cu skin care products after CO(2) laser skin resurfacing."
+    },
+    {
+     "pmid": "1495150",
+     "title": "A prospective randomized evaluator-blinded trial of two potential wound healing agents for the treatment of venous stasis ulcers.",
+     "journal": "Journal of vascular surgery",
+     "year": 1992,
+     "direction": "unclear",
+     "onClaim": true,
+     "finding": "In this trial its antibacterial action was not used since all ulcers had comparable bacterial levels (less than or equal to 10(5)/gm of tissue) before treatment. These results suggest that the silver sulfadiazine cream used in this study may facilitate healing in wounds healing l"
     }
    ],
    "decades": {
@@ -430,10 +696,11 @@
     "total": 59,
     "human_rct": 0,
     "human_trial": 0,
-    "human": 21,
+    "human": 4,
     "animal_only": 31,
     "meta_analyses": 0,
-    "verdict": "human_uncontrolled"
+    "verdict": "human_uncontrolled",
+    "countVerdict": "human_uncontrolled"
    },
    "keyPapers": [
     {
@@ -485,6 +752,7 @@
      "design": "Review"
     }
    ],
+   "receipts": [],
    "decades": {
     "1990": 4,
     "1995": 23,
@@ -598,10 +866,11 @@
     "total": 32,
     "human_rct": 2,
     "human_trial": 2,
-    "human": 17,
+    "human": 16,
     "animal_only": 2,
     "meta_analyses": 0,
-    "verdict": "rct_supported"
+    "verdict": "rct_supported",
+    "countVerdict": "rct_supported"
    },
    "keyPapers": [
     {
@@ -621,6 +890,26 @@
      "design": "Randomized Controlled Trial"
     }
    ],
+   "receipts": [
+    {
+     "pmid": "19735523",
+     "title": "Efficacy of anti-aging products for periorbital wrinkles as measured by 3-D imaging.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2009,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "To increase power and precision of estimates, a meta-analysis was performed; the pooled data showed all three products were significantly better than no treatment at improving R(a) and R(z) after 4 weeks. Four weeks of treatment with these products was shown to improve the smooth"
+    },
+    {
+     "pmid": "15127162",
+     "title": "Thêta-Cream versus Bepanthol lotion in breast cancer patients under radiotherapy. A new prophylactic agent in skin care?",
+     "journal": "Strahlentherapie und Onkologie : Organ der Deutschen Rontgengesellschaft ... [et al]",
+     "year": 2004,
+     "direction": "unclear",
+     "onClaim": true,
+     "finding": "In direct comparison with dexpanthenol-containing lotion, no advantage for Thêta-Cream was found. Higher costs and problems with skin marks prevent a general recommendation."
+    }
+   ],
    "decades": {
     "2000": 1,
     "2005": 4,
@@ -631,7 +920,7 @@
    },
    "concentration": {
     "n_papers": 36,
-    "top_author": "Hamley IW",
+    "top_author": "Castelletto V",
     "top_author_share": 0.139,
     "distinct_last_authors": 32,
     "share_independent_of_top_author": 0.861,
@@ -686,10 +975,11 @@
     "total": 45,
     "human_rct": 2,
     "human_trial": 2,
-    "human": 28,
+    "human": 25,
     "animal_only": 3,
     "meta_analyses": 1,
-    "verdict": "rct_supported"
+    "verdict": "rct_supported",
+    "countVerdict": "rct_supported"
    },
    "keyPapers": [
     {
@@ -707,6 +997,26 @@
      "year": 2013,
      "species": "human",
      "design": "Randomized Controlled Trial"
+    }
+   ],
+   "receipts": [
+    {
+     "pmid": "28150423",
+     "title": "The efficacy study of the combination of tripeptide-10-citrulline and acetyl hexapeptide-3. A prospective, randomized controlled study.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2017,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "We provided clinical evidence for the antiwrinkle efficacy of tripeptide-10 citrulline and possibly TEWL. The underlying mechanism by which these two peptides can act synergistically was not clear in this study."
+    },
+    {
+     "pmid": "23417317",
+     "title": "The anti-wrinkle efficacy of argireline, a synthetic hexapeptide, in Chinese subjects: a randomized, placebo-controlled study.",
+     "journal": "American journal of clinical dermatology",
+     "year": 2013,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "In the objective evaluation, the parameters of roughness were all decreased in the argireline group (p < 0.01), while no decrease was obvious in the placebo group (p > 0.05). This study showed that argireline had a significant anti-wrinkle effect in Chinese subjects."
     }
    ],
    "decades": {
@@ -799,10 +1109,11 @@
     "total": 5,
     "human_rct": 0,
     "human_trial": 0,
-    "human": 3,
+    "human": 2,
     "animal_only": 2,
     "meta_analyses": 0,
-    "verdict": "human_uncontrolled"
+    "verdict": "human_uncontrolled",
+    "countVerdict": "human_uncontrolled"
    },
    "keyPapers": [
     {
@@ -830,6 +1141,7 @@
      "design": "Journal Article"
     }
    ],
+   "receipts": [],
    "decades": {
     "1975": 3,
     "1980": 7,
@@ -906,10 +1218,11 @@
     "total": 49,
     "human_rct": 10,
     "human_trial": 10,
-    "human": 27,
+    "human": 26,
     "animal_only": 13,
     "meta_analyses": 1,
-    "verdict": "rct_supported"
+    "verdict": "rct_supported",
+    "countVerdict": "rct_supported"
    },
    "keyPapers": [
     {
@@ -991,6 +1304,98 @@
      "year": 2009,
      "species": "human",
      "design": "Randomized Controlled Trial"
+    }
+   ],
+   "receipts": [
+    {
+     "pmid": "41918155",
+     "title": "Liposomal Delivery Enhances the Effects of a Collagen Tripeptide-Containing Formulation on Dermal Structure and Optical Skin Parameters: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2026,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "These findings support the application of liposomal formulations containing collagen tripeptides as an effective oral nutricosmetic strategy for improving visible signs of skin aging. ClinicalTrials.gov identifier: NCT06771388."
+    },
+    {
+     "pmid": "41788055",
+     "title": "Low-Molecular-Weight Collagen Peptide Supplementation Improves Cellulite Severity, Skin Elasticity, and Hair Shaft Diameter: A Clinical Study with Pharmacokinetic Evaluation.",
+     "journal": "Journal of medicinal food",
+     "year": 2026,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "These findings indicate that LMWCP, characterized by high GPH content and enhanced systemic exposure resulting from targeted enzymatic hydrolysis, exerts beneficial effects on both skin and hair parameters. Daily intake of LMWCP for 24 weeks effectively reduces thigh cellulite an"
+    },
+    {
+     "pmid": "40935395",
+     "title": "Skin Anti-Aging and Moisturizing Effects of Low-Molecular-Weight Collagen Peptide Supplementation in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "journal": "Journal of microbiology and biotechnology",
+     "year": 2025,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "During the 2-week discontinuation period of test product, significant effects were maintained, and throughout the study duration, no adverse events were reported. Oral administration of test product confers multifaceted benefits to skin health and represents a safe and efficaciou"
+    },
+    {
+     "pmid": "37822045",
+     "title": "Low-molecular-weight collagen peptides supplement promotes a healthy skin: A randomized, double-blinded, placebo-controlled study.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2024,
+     "direction": "unclear",
+     "onClaim": true,
+     "finding": "None of the participants experienced adverse events related to the test product. Taken together, these findings suggest that low-molecular-weight collagen peptides supplementation can safely ehance human skin wrinkling, hydration, elasticity, and whitening properties."
+    },
+    {
+     "pmid": "36516059",
+     "title": "Oral Supplementation of Low-Molecular-Weight Collagen Peptides Reduces Skin Wrinkles and Improves Biophysical Properties of Skin: A Randomized, Double-Blinded, Placebo-Controlled Study.",
+     "journal": "Journal of medicinal food",
+     "year": 2022,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "This study showed that the oral supplementation of low-molecular-weight collagen peptides could improve the wrinkles, elasticity, hydration, and barrier integrity of photoaged facial skin. This clinical study was registered with the Korean Clinical Research Information Service an"
+    },
+    {
+     "pmid": "29949889",
+     "title": "Oral Intake of Low-Molecular-Weight Collagen Peptide Improves Hydration, Elasticity, and Wrinkling in Human Skin: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "journal": "Nutrients",
+     "year": 2018,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "In terms of the safety of LMWCP, none of the subjects presented adverse symptoms related to the test material during the study period. These results suggest that LMWCP can be used as a health functional food ingredient to improve human skin hydration, elasticity, and wrinkling."
+    },
+    {
+     "pmid": "29017796",
+     "title": "Anti-inflammatory effect of collagen tripeptide in atopic dermatitis.",
+     "journal": "Journal of dermatological science",
+     "year": 2017,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "Other blood parameters were not improved in either group. CTP may have therapeutic benefit for AD by inhibiting type 2-skewed allergic inflammation."
+    },
+    {
+     "pmid": "25283252",
+     "title": "Effect of high advanced-collagen tripeptide on wound healing and skin recovery after fractional photothermolysis treatment.",
+     "journal": "Clinical and experimental dermatology",
+     "year": 2014,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "In addition, the recovery of skin hydration after fractional laser treatment was greater in the experimental group than in the control group by day 3 (P < 0.05), and the experimental group showed significantly improved post-treatment skin elasticity compared with the controls by"
+    },
+    {
+     "pmid": "24131075",
+     "title": "Effects of collagen tripeptide supplement on skin properties: a prospective, randomized, controlled study.",
+     "journal": "Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology",
+     "year": 2014,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "The greatest changes in TEWL from baseline were seen in Group B, and the second greatest changes were seen in Group C. Daily CP supplementation may improve skin hydration and elasticity, but concomitant intake of low-dose vitamin C did not enhance the effect of CP on skin propert"
+    },
+    {
+     "pmid": "19496838",
+     "title": "Effects of topical gluco-oligosaccharide and collagen tripeptide F in the treatment of sensitive atopic skin.",
+     "journal": "International journal of cosmetic science",
+     "year": 2009,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "Moisturization levels and skin colour improved significantly in both the active and placebo groups. In conclusion, the study shows that the modulation of bacterial proliferation and normalization of skin barrier properties and stratum corneum moisturization can improve the sympto"
     }
    ],
    "decades": {
@@ -1085,7 +1490,8 @@
     "human": 21,
     "animal_only": 0,
     "meta_analyses": 0,
-    "verdict": "rct_supported"
+    "verdict": "rct_supported",
+    "countVerdict": "rct_supported"
    },
    "keyPapers": [
     {
@@ -1111,6 +1517,35 @@
      "year": 2009,
      "species": "human",
      "design": "Randomized Controlled Trial"
+    }
+   ],
+   "receipts": [
+    {
+     "pmid": "38932444",
+     "title": "Comprehensive evaluation of the efficacy and safety of a new multi-component anti-aging topical eye cream.",
+     "journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)",
+     "year": 2024,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "Dermatological evaluations and participants' assessments reported a significant improvement in skin moisture, roughness, elasticity, as well as fine lines and wrinkles by week 8. The new anti-aging eye cream, enriched with the active complex, demonstrates comprehensive rejuvenati"
+    },
+    {
+     "pmid": "30427231",
+     "title": "The effect of autophagy-enhancing peptide in moisturizer on atopic dermatitis: a randomized controlled trial.",
+     "journal": "The Journal of dermatological treatment",
+     "year": 2019,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "The mean changes in the SCORAD index score, skin hydration, TEWL, pruritus, and number of patients with improvement in IGA were not statistically different between the two groups. Conclusion: The moisturizer with autophagy-stimulating property provides a good therapeutic option t"
+    },
+    {
+     "pmid": "19735523",
+     "title": "Efficacy of anti-aging products for periorbital wrinkles as measured by 3-D imaging.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2009,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "To increase power and precision of estimates, a meta-analysis was performed; the pooled data showed all three products were significantly better than no treatment at improving R(a) and R(z) after 4 weeks. Four weeks of treatment with these products was shown to improve the smooth"
     }
    ],
    "decades": {
@@ -1194,10 +1629,11 @@
     "total": 24,
     "human_rct": 2,
     "human_trial": 4,
-    "human": 10,
+    "human": 9,
     "animal_only": 7,
     "meta_analyses": 0,
-    "verdict": "rct_supported"
+    "verdict": "rct_supported",
+    "countVerdict": "rct_supported"
    },
    "keyPapers": [
     {
@@ -1215,6 +1651,26 @@
      "year": 2026,
      "species": "human",
      "design": "Randomized Controlled Trial"
+    }
+   ],
+   "receipts": [
+    {
+     "pmid": "42454417",
+     "title": "Efficacy of recombinant human collagen serum for improving skin dryness and roughness in striae gravidarum: a clinical study.",
+     "journal": "African journal of reproductive health",
+     "year": 2026,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "The serum was well tolerated, with only mild transient erythema in two participants. These findings indicate that recombinant human collagen serum is a promising non-invasive option for improving postpartum striae gravidarum-related dryness, roughness, and skin texture."
+    },
+    {
+     "pmid": "42087486",
+     "title": "Effectiveness and Safety of Recombinant Type III Humanized Collagen Solution Injection Combined With Collagen-III Multi-Peptide Serum in Improving Signs of Photoaging: A Prospective, Split-Face Controlled Clinical Trial.",
+     "journal": "Journal of cosmetic dermatology",
+     "year": 2026,
+     "direction": "positive",
+     "onClaim": true,
+     "finding": "No adverse events related to the RhCol-III solution injection were observed. The combination of injectable RhCol-III and topical collagen-III multi-peptide serum is effective and safe in ameliorating photoaging of the forehead, periorbital and cheek areas among the Chinese popula"
     }
    ],
    "decades": {

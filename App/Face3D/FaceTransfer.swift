@@ -14,6 +14,8 @@ struct FaceShell: Sendable {
     var indices: [UInt32] = []
     /// Reprojection error of the three anchor landmarks, crop px (0 for an exact affine).
     var anchorError: Float = 0
+    /// Per-vertex edge fade: 0 on the cut boundary, 1 at `fade` meters or more inside it.
+    var edge: [Float] = []
     var triangleCount: Int { indices.count / 3 }
 }
 
@@ -86,6 +88,71 @@ enum FaceTransfer {
                 }
             }
         }
-        return out.indices.isEmpty ? nil : out
+        guard !out.indices.isEmpty else { return nil }
+        out.edge = edgeFade(out, fade: fade)
+        return out
+    }
+
+    /// Edge fade width (meters): the shell goes from transparent at its cut to opaque this far inside.
+    static let fade: Float = 0.022
+
+    /// Distance from each vertex to the nearest boundary vertex (edge used by one triangle), smoothstepped over `fade`.
+    static func edgeFade(_ s: FaceShell, fade: Float) -> [Float] {
+        var count: [UInt64: Int] = [:]
+        func key(_ a: UInt32, _ b: UInt32) -> UInt64 { UInt64(min(a, b)) << 32 | UInt64(max(a, b)) }
+        for t in stride(from: 0, to: s.indices.count, by: 3) {
+            let i = s.indices[t], j = s.indices[t + 1], k = s.indices[t + 2]
+            for e in [key(i, j), key(j, k), key(k, i)] { count[e, default: 0] += 1 }
+        }
+        var bset = Set<UInt32>()
+        for (e, c) in count where c == 1 { bset.insert(UInt32(e >> 32)); bset.insert(UInt32(e & 0xffff_ffff)) }
+        let border = bset.map { s.positions[Int($0)] }
+        guard !border.isEmpty else { return [Float](repeating: 1, count: s.positions.count) }
+        return s.positions.map { p in
+            var d = Float.greatestFiniteMagnitude
+            for b in border { d = min(d, simd_distance_squared(p, b)) }
+            let t = min(1, sqrt(d) / fade)
+            return t * t * (3 - 2 * t)
+        }
+    }
+
+    /// Opacity texture in crop space (white = opaque): the shell rasterized by UV with its edge fade, times `matte`.
+    /// Pixels no triangle covers are 0, so the photo never shows past the mesh cut.
+    static func opacity(_ s: FaceShell, matte: CGImage?, size n: Int) -> CGImage? {
+        var acc = [Float](repeating: 0, count: n * n)
+        let N = Float(n)
+        for t in stride(from: 0, to: s.indices.count, by: 3) {
+            let id = [Int(s.indices[t]), Int(s.indices[t + 1]), Int(s.indices[t + 2])]
+            let p = id.map { SIMD2(s.uvs[$0].x * N, (1 - s.uvs[$0].y) * N) }
+            let w = id.map { s.edge.isEmpty ? 1 : s.edge[$0] }
+            let den = (p[1].y - p[2].y) * (p[0].x - p[2].x) + (p[2].x - p[1].x) * (p[0].y - p[2].y)
+            guard abs(den) > 1e-6 else { continue }
+            let x0 = max(0, Int(floor(min(p[0].x, p[1].x, p[2].x)))), x1 = min(n - 1, Int(ceil(max(p[0].x, p[1].x, p[2].x))))
+            let y0 = max(0, Int(floor(min(p[0].y, p[1].y, p[2].y)))), y1 = min(n - 1, Int(ceil(max(p[0].y, p[1].y, p[2].y))))
+            guard x0 <= x1, y0 <= y1 else { continue }
+            for y in y0...y1 {
+                for x in x0...x1 {
+                    let q = SIMD2(Float(x) + 0.5, Float(y) + 0.5)
+                    let a = ((p[1].y - p[2].y) * (q.x - p[2].x) + (p[2].x - p[1].x) * (q.y - p[2].y)) / den
+                    let b = ((p[2].y - p[0].y) * (q.x - p[2].x) + (p[0].x - p[2].x) * (q.y - p[2].y)) / den
+                    let c = 1 - a - b
+                    let e: Float = -0.02
+                    guard a >= e, b >= e, c >= e else { continue }
+                    let v = max(0, a) * w[0] + max(0, b) * w[1] + max(0, c) * w[2]
+                    acc[y * n + x] = max(acc[y * n + x], v)
+                }
+            }
+        }
+        var mt = [UInt8](repeating: 255, count: n * n)
+        if let matte, let ctx = CGContext(data: &mt, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n,
+                                          space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) {
+            ctx.draw(matte, in: CGRect(x: 0, y: 0, width: n, height: n))
+        }
+        var out = [UInt8](repeating: 0, count: n * n)
+        for i in 0..<(n * n) { out[i] = UInt8(max(0, min(255, acc[i] * Float(mt[i])))) }
+        guard let prov = CGDataProvider(data: Data(out) as CFData) else { return nil }
+        return CGImage(width: n, height: n, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: n, space: CGColorSpaceCreateDeviceGray(),
+                       bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue), provider: prov, decode: nil,
+                       shouldInterpolate: true, intent: .defaultIntent)
     }
 }

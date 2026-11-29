@@ -11,6 +11,7 @@
 		0A73F01103234E3863B94D5D /* HumanFaceStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7206BD6EDBC319286BADBA10 /* HumanFaceStage.swift */; };
 		0FBA8B2E3C8628CC65DC2898 /* PeptideFaceVisionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79736CB0C91B4011B3E40C69 /* PeptideFaceVisionApp.swift */; };
 		14FCE4D242ECDBF5B6495F89 /* FaceCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B383A33035E0F7E4EC6B953 /* FaceCore.swift */; };
+		16D1292BEDE5D0A21FF515AD /* ProofViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0C45D2D41BD22404B864ED8 /* ProofViews.swift */; };
 		172E57AC70E277EBCDC83066 /* Evidence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2051ABA39EF103DB82612E69 /* Evidence.swift */; };
 		1798E8913378722D5E6D88D1 /* FacePhotoImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF75E28EEF263C7133E9ACD /* FacePhotoImport.swift */; };
 		2255FA2537B2C969283A03FA /* Peptide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495F591E4702D7CEA3E9C0C9 /* Peptide.swift */; };
@@ -38,14 +39,13 @@
 		C981FA1A6DD7B2BCBA9C03EC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B485876AFA20405786701B /* LibraryView.swift */; };
 		CE877444C905EA7D90AE8EBA /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E510E0F6848FF5D32BA11B67 /* HealthStore.swift */; };
 		DE7ED13CAA0161B7F3DC3E0D /* HumanHD in Frameworks */ = {isa = PBXBuildFile; productRef = EC208D5397037604B558C684 /* HumanHD */; };
-		A1D1E5000000000000000001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D1E5000000000000000002 /* Theme.swift */; };
 		F1E0BC774D6CEC2EE7EEC2ED /* PeptidesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */; };
+		FC55313CC4E4D01DAB450C46 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8975AA5F8E98201E85FDE8BE /* Theme.swift */; };
 		FDFD378107CF4EFA231A14AD /* HumanHD in Frameworks */ = {isa = PBXBuildFile; productRef = 7C1CBE3A8D8BE4AF4991AB74 /* HumanHD */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0EADD89861CB4925C3D24826 /* FaceTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceTransfer.swift; sourceTree = "<group>"; };
-		A1D1E5000000000000000002 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptidesView.swift; sourceTree = "<group>"; };
 		14B485876AFA20405786701B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		1884F9BD68021A5638E5E1A0 /* Evidence */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Evidence; path = Evidence; sourceTree = SOURCE_ROOT; };
@@ -63,7 +63,9 @@
 		79736CB0C91B4011B3E40C69 /* PeptideFaceVisionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptideFaceVisionApp.swift; sourceTree = "<group>"; };
 		7DDBD7847861D6F38670DC5E /* evidence.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = evidence.json; sourceTree = "<group>"; };
 		7E9AEF73AE123A2B5A22A115 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		8975AA5F8E98201E85FDE8BE /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		9D1D39804D5AB9E980BA84E1 /* PeptideFace.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PeptideFace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0C45D2D41BD22404B864ED8 /* ProofViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProofViews.swift; sourceTree = "<group>"; };
 		ABF75E28EEF263C7133E9ACD /* FacePhotoImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacePhotoImport.swift; sourceTree = "<group>"; };
 		B3C159CD7515E898F6EB4886 /* CheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInView.swift; sourceTree = "<group>"; };
 		B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptideFaceApp.swift; sourceTree = "<group>"; };
@@ -162,7 +164,8 @@
 				495F591E4702D7CEA3E9C0C9 /* Peptide.swift */,
 				B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */,
 				128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */,
-				A1D1E5000000000000000002 /* Theme.swift */,
+				A0C45D2D41BD22404B864ED8 /* ProofViews.swift */,
+				8975AA5F8E98201E85FDE8BE /* Theme.swift */,
 				44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */,
 				559ED09427E7790B5D02C1A8 /* WhatIfView.swift */,
 			);
@@ -308,7 +311,8 @@
 				4950C91B605EA8005C2B2BB0 /* Peptide.swift in Sources */,
 				7B7A09E0CB9E0233CDA17D80 /* PeptideFaceApp.swift in Sources */,
 				F1E0BC774D6CEC2EE7EEC2ED /* PeptidesView.swift in Sources */,
-				A1D1E5000000000000000001 /* Theme.swift in Sources */,
+				16D1292BEDE5D0A21FF515AD /* ProofViews.swift in Sources */,
+				FC55313CC4E4D01DAB450C46 /* Theme.swift in Sources */,
 				5C712B07BC9CDCCE8E9451C4 /* WhatIfEngine.swift in Sources */,
 				750BAEC169043068B18524F4 /* WhatIfView.swift in Sources */,
 			);
@@ -379,7 +383,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = NWR2UZ4V67;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PeptideFace reads a face photo you choose to build a 3D preview.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pepsimulation reads a face photo you choose to build a 3D preview.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -399,7 +403,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = NWR2UZ4V67;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PeptideFace reads a face photo you choose to build a 3D preview.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Pepsimulation reads a face photo you choose to build a 3D preview.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

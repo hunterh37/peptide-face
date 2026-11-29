@@ -1,11 +1,259 @@
 {
- "rubric": "Each 0-10, collagen 6 months vs before, judged on full frame and 100% crop. visible: claimed effects read at a glance (wrinkles, under-eye, tone, jaw). realism: photographic skin, no halo, no smear, no speckle. identity: same person, structure kept. progression: 2w < 1m < 3m <= 6m reads as gradual.",
+ "rubric": "Each 0-10, full strip (before, 2w, 1m, 3m, 6m) per subject plus 100% cheek and forehead crops for man, gambian, venezuelan. visible: claimed effect reads relative to what the face has to change. realism: photographic skin, no halo, smear, plastic. identity: same person. progression: 2w < 1m < 3m <= 6m gradual. Round 7, viewed subjects: man, gambian, venezuelan, woman.",
  "subjects": {
-  "venezuelan": {"visible": 10, "realism": 8, "identity": 9, "progression": 10, "note": "Deep creases and spots removed; nose tip softer than source at 100%."},
-  "gambian":    {"visible": 7, "realism": 8, "identity": 10, "progression": 9, "note": "Under-eye and cheek lines reduced; forehead creases partly remain under the scarf line."},
-  "oldman":     {"visible": 9, "realism": 7, "identity": 9, "progression": 10, "note": "Crow's feet and forehead lines removed; some forehead hair strands are lost."},
-  "grayman":    {"visible": 10, "realism": 9, "identity": 9, "progression": 10, "note": "Crow's feet, nasolabial folds and redness reduced; skin grain kept."},
-  "woman":      {"visible": 7, "realism": 9, "identity": 10, "progression": 9, "note": "Young skin: change is radiance, evenness and jaw lift; few lines to remove."},
-  "man":        {"visible": 7, "realism": 9, "identity": 10, "progression": 9, "note": "Under-eye and nasolabial lighter, tone even; stubble kept."}
+  "venezuelan": {
+   "visible": 10,
+   "realism": 7,
+   "identity": 9,
+   "progression": 9,
+   "note": "Strongest effect: age spots mostly wiped at 6 mo (below 40% kept), reads edited."
+  },
+  "gambian": {
+   "visible": 9,
+   "realism": 8,
+   "identity": 10,
+   "progression": 9,
+   "note": "Dark pigment mottling on cheeks evened out; skin reads slightly uniform at 100%."
+  },
+  "oldman": {
+   "visible": 9,
+   "realism": 7,
+   "identity": 9,
+   "progression": 10,
+   "note": "Crow's feet and forehead lines removed; some forehead hair strands are lost."
+  },
+  "grayman": {
+   "visible": 10,
+   "realism": 9,
+   "identity": 9,
+   "progression": 10,
+   "note": "Crow's feet, nasolabial folds and redness reduced; skin grain kept."
+  },
+  "woman": {
+   "visible": 7,
+   "realism": 9,
+   "identity": 10,
+   "progression": 9,
+   "note": "Young skin: sheen and jaw lift too faint to read at full frame."
+  },
+  "man": {
+   "visible": 8,
+   "realism": 8,
+   "identity": 10,
+   "progression": 9,
+   "note": "Under-eye and nasolabial lighter; cheeks smoother than source at 100%, pores present but faint."
+  }
+ },
+ "peptides": {
+  "collagen": {
+   "man": {
+    "visible": 8,
+    "realism": 8,
+    "identity": 10,
+    "progression": 9,
+    "note": "Under-eye and nasolabial lighter; cheeks smoother than source at 100%, pores present but faint."
+   },
+   "gambian": {
+    "visible": 9,
+    "realism": 8,
+    "identity": 10,
+    "progression": 9,
+    "note": "Dark pigment mottling on cheeks evened out; skin reads slightly uniform at 100%."
+   },
+   "venezuelan": {
+    "visible": 10,
+    "realism": 7,
+    "identity": 9,
+    "progression": 9,
+    "note": "Strongest effect: age spots mostly wiped at 6 mo (below 40% kept), reads edited."
+   },
+   "woman": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Young skin: sheen and jaw lift too faint to read at full frame."
+   }
+  },
+  "collagen-lmw": {
+   "man": {
+    "visible": 8,
+    "realism": 8,
+    "identity": 10,
+    "progression": 9,
+    "note": "Under-eye and nasolabial lighter; cheeks smoother than source at 100%, pores present but faint."
+   },
+   "gambian": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Contrast-normalized severity (sevN 0.76): creases softened, cheek grain and sheen kept."
+   },
+   "venezuelan": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 9,
+    "progression": 9,
+    "note": "Creases reduced; spots faded but present."
+   },
+   "woman": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Young skin: sheen and jaw lift too faint to read at full frame."
+   }
+  },
+  "ghk-cu": {
+   "man": {
+    "visible": 8,
+    "realism": 8,
+    "identity": 10,
+    "progression": 9,
+    "note": "Under-eye and nasolabial lighter; cheeks smoother than source at 100%, pores present but faint."
+   },
+   "gambian": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Contrast-normalized severity (sevN 0.76): creases softened, cheek grain and sheen kept."
+   },
+   "venezuelan": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 9,
+    "progression": 9,
+    "note": "Creases reduced; spots faded but present."
+   },
+   "woman": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Young skin: sheen and jaw lift too faint to read at full frame."
+   }
+  },
+  "matrixyl": {
+   "man": {
+    "visible": 8,
+    "realism": 8,
+    "identity": 10,
+    "progression": 9,
+    "note": "Under-eye and nasolabial lighter; cheeks smoother than source at 100%, pores present but faint."
+   },
+   "gambian": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Contrast-normalized severity (sevN 0.76): creases softened, cheek grain and sheen kept."
+   },
+   "venezuelan": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 9,
+    "progression": 9,
+    "note": "Creases reduced; spots faded but present."
+   },
+   "woman": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Young skin: sheen and jaw lift too faint to read at full frame."
+   }
+  },
+  "matrixyl-3000": {
+   "man": {
+    "visible": 8,
+    "realism": 8,
+    "identity": 10,
+    "progression": 9,
+    "note": "Under-eye and nasolabial lighter; cheeks smoother than source at 100%, pores present but faint."
+   },
+   "gambian": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Contrast-normalized severity (sevN 0.76): creases softened, cheek grain and sheen kept."
+   },
+   "venezuelan": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 9,
+    "progression": 9,
+    "note": "Creases reduced; spots faded but present."
+   },
+   "woman": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Young skin: sheen and jaw lift too faint to read at full frame."
+   }
+  },
+  "argireline": {
+   "man": {
+    "visible": 8,
+    "realism": 8,
+    "identity": 10,
+    "progression": 9,
+    "note": "Under-eye and nasolabial lighter; cheeks smoother than source at 100%, pores present but faint."
+   },
+   "gambian": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Contrast-normalized severity (sevN 0.76): creases softened, cheek grain and sheen kept."
+   },
+   "venezuelan": {
+    "visible": 9,
+    "realism": 9,
+    "identity": 9,
+    "progression": 9,
+    "note": "Creases reduced; spots faded but present."
+   },
+   "woman": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Young skin: sheen and jaw lift too faint to read at full frame."
+   }
+  },
+  "collagen-cream": {
+   "man": {
+    "visible": 7,
+    "realism": 8,
+    "identity": 10,
+    "progression": 9,
+    "note": "Under-eye and nasolabial lighter; cheeks smoother than source at 100%, pores present but faint."
+   },
+   "gambian": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Contrast-normalized severity (sevN 0.76): creases softened, cheek grain and sheen kept."
+   },
+   "venezuelan": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 9,
+    "progression": 9,
+    "note": "Moisturizer claim: small change, spots kept."
+   },
+   "woman": {
+    "visible": 7,
+    "realism": 9,
+    "identity": 10,
+    "progression": 9,
+    "note": "Young skin: sheen and jaw lift too faint to read at full frame."
+   }
+  }
  }
 }

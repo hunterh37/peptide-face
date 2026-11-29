@@ -23,9 +23,9 @@ final class Face3DModel {
         guard let crop else { phase = .failed("No face found. Use a front-facing photo."); return }
         self.crop = crop
         phase = .working("Building 3D head")
-        let tone = FacePhotoImport.tone(for: FacePhotoImport.cheekColor(crop))
+        let skin = FacePhotoImport.skinTone(for: FacePhotoImport.cheekColor(crop)), tone = skin.tone
         do {
-            let ok = try await stage.build(crop: crop, options: .init(male: male, tone: tone))
+            let ok = try await stage.build(crop: crop, options: .init(male: male, tone: tone, undertone: skin.undertone, hairColor: FacePhotoImport.hairColor(crop)))
             guard ok else { phase = .failed("Face did not fit the 3D head."); return }
         } catch { phase = .failed("3D build failed: \(error.localizedDescription)"); return }
         phase = .working("Rendering peptide timeline")

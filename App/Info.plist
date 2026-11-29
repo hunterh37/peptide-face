@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>PeptideFace</string>
+	<string>Pepsimulation</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -21,11 +21,11 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSCameraUsageDescription</key>
-	<string>PeptideFace uses the camera to take check-in photos of your face.</string>
+	<string>Pepsimulation uses the camera to take check-in photos of your face.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Optional. PeptideFace can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this iPhone and is never uploaded.</string>
+	<string>Optional. Pepsimulation can read your resting heart rate, sleep and step count to show how they changed over a period you choose and whether they can measure a published study's outcome. The data stays on this iPhone and is never uploaded.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>PeptideFace reads photos you choose to use as check-ins and what-if previews.</string>
+	<string>Pepsimulation reads photos you choose to use as check-ins and what-if previews.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

@@ -14,13 +14,18 @@ final class HumanFaceStage {
     private(set) var shellEntity: ModelEntity?
     private(set) var shell: FaceShell?
     private var matte: TextureResource?
+    /// Combined opacity mask (crop space) used by the shell material.
+    private(set) var opacityImage: CGImage?
     private var cache: [Int: TextureResource] = [:]
     private static var didSetup = false
 
     struct Options {
         var male = false
         var tone: Float = 0.3
+        var undertone: Float = 0.1
         var age: Float = 35
+        /// sRGB hair color sampled above the forehead; nil keeps the HumanHD default.
+        var hairColor: SIMD3<Float>?
     }
 
     /// Builds body + shell. Throws on Metal or mesh failure; returns false when the face did not fit.
@@ -33,7 +38,13 @@ final class HumanFaceStage {
         spec.shape = options.male ? .averageMale : .averageFemale
         spec.shape.age = options.age
         spec.appearance.skin.tone = options.tone
-        spec.hair = .short
+        spec.appearance.skin.undertone = options.undertone
+        if let h = options.hairColor {
+            func lin(_ c: Float) -> Float { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+            spec.appearance.hairColor = SIMD3(lin(h.x), lin(h.y), lin(h.z))
+        }
+        // Scalp shell only: HumanHD hair cards render as stretched slabs with animate: false (FINDINGS.md item 4).
+        spec.hair = .buzz
         let ch = try await Human.make(spec, animate: false, lods: false)
         character = ch
         root.addChild(ch.entity)
@@ -41,7 +52,11 @@ final class HumanFaceStage {
               let s = FaceTransfer.shell(mesh: ch.mesh, anchors: a, eyesImage: crop.eyes, mouthImage: crop.mouth, cropSize: crop.size)
         else { return false }
         shell = s
-        if let m = FacePhotoImport.matte(crop) { matte = try await TextureResource(image: m, options: .init(semantic: .raw)) }
+        // Opacity = photo matte x shell edge fade, so the photo dissolves into body skin before the mesh cut.
+        if let m = FaceTransfer.opacity(s, matte: FacePhotoImport.matte(crop), size: crop.size) {
+            opacityImage = m
+            matte = try await TextureResource(image: m, options: .init(semantic: .raw))
+        }
         let e = ModelEntity(mesh: try Self.mesh(s), materials: [try await material(crop.image, key: -1)])
         e.name = "faceShell"
         ch.entity.addChild(e)

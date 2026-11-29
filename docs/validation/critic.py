@@ -21,6 +21,9 @@ Baseline = zero-dose render (bpc-157 w13) through the same pipeline. Scores 0-10
             units (W*.0035/.016/.045), exceeds 4 OpenCV L levels (~1.6 L*). sevN = clip((frac / 0.24)^1.5, 0.35, 1); 0.24 is the
             venezuelan reference (0.25). Threshold 4 separates best (man 0.15, venezuelan 0.25, woman 0.03). Wrinkle and evenness targets are multiplied by sevN: full target on venezuelan-level faces,
             proportionally less on low-crease faces (man, woman), floor 0.35. FaceCore.severity mirrors it.
+            Round 7 change: contrast-normalized depth. Threshold 4 x max(1, c / 0.13), c = local L spread (rms of L - base,
+            W*.045) / base L. Dark, strongly lit skin (gambian c 0.31) no longer reads as maximum severity (sevN 1.0 -> 0.76);
+            venezuelan (c 0.13), man, woman, grayman unchanged within 0.03.
   realism   Round 6 change: pore loss. Fine band (img - blur W*.0035, pore scale) rms on skin outside creases and hair
             (control crease depth < 8, dilated) vs control must be >= 0.85; realism is scaled by min(1, pore / 0.85).
             Whole-skin grain hid flattened cheek and forehead pores on man.
@@ -85,7 +88,9 @@ def depth(img, W):
     f, m, d, b = band(img[..., 0], W); return -m - 0.7 * d
 def severity(img, z, W):
     zr = z[..., 2] * HAIR
-    frac = float((zr * (depth(img, W) > 4)).sum() / (zr.sum() + 1e-6))
+    b3 = band(img[..., 0], W)[3]; hp = img[..., 0] - b3
+    c = np.sqrt(cv2.GaussianBlur(hp * hp, (0, 0), W * .045)) / np.maximum(b3, 20)   # round 7: local contrast (spread / L)
+    frac = float((zr * (depth(img, W) > 4 * np.maximum(1, c / 0.13))).sum() / (zr.sum() + 1e-6))
     return frac, min(1.0, max(0.35, (frac / 0.24) ** 1.5))
 def poremask(img, z, W):
     cr = cv2.dilate((depth(img, W) > 8).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)

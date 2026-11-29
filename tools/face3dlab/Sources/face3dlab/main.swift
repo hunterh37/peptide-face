@@ -76,9 +76,9 @@ func run(_ a: [String]) async throws {
     guard let src = loadCG(photo), let crop = FacePhotoImport.crop(src) else { print("no face"); exit(1) }
     save(crop.image, out("\(name)_crop.jpg"))
     if let m = FacePhotoImport.matte(crop) { save(m, out("\(name)_matte.png")) }
-    let tone = FacePhotoImport.tone(for: FacePhotoImport.cheekColor(crop))
+    let skin = FacePhotoImport.skinTone(for: FacePhotoImport.cheekColor(crop)), tone = skin.tone
     let stage = HumanFaceStage()
-    let ok = try await stage.build(crop: crop, options: .init(male: male, tone: tone, age: age))
+    let ok = try await stage.build(crop: crop, options: .init(male: male, tone: tone, undertone: skin.undertone, age: age, hairColor: FacePhotoImport.hairColor(crop)))
     guard ok, let shell = stage.shell, let ch = stage.character else { print("shell failed"); exit(1) }
     HumanSkinning.run([ch], dt: 0, wait: true)
 

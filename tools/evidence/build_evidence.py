@@ -73,6 +73,8 @@ RCT = "Randomized Controlled Trial[pt]"
 CT = '(Clinical Trial[pt] OR "Controlled Clinical Trial"[pt])'
 HUM = "Humans[Mesh]"
 ANI = "Animals[Mesh]"
+# Reviews carry the Humans MeSH tag without new human data, so primary-study counts drop them.
+REVIEW = "(Review[pt] OR Editorial[pt] OR Comment[pt])"
 
 
 def q(*parts: str) -> str:
@@ -98,7 +100,7 @@ def claim_check(term: str) -> dict:
         "total": pubmed.count(t),
         "human_rct": pubmed.count(q(t, RCT, HUM)),
         "human_trial": pubmed.count(q(t, CT, HUM)),
-        "human": pubmed.count(q(t, HUM)),
+        "human": pubmed.count(f"({t}) AND {HUM} NOT {REVIEW}"),
         "animal_only": pubmed.count(f"{t} AND {ANI} NOT {HUM}"),
         "meta_analyses": pubmed.count(q(t, '(Meta-Analysis[pt] OR "Systematic Review"[pt])')),
     }
@@ -111,6 +113,91 @@ def claim_check(term: str) -> dict:
     else:
         c["verdict"] = "no_evidence_found"
     return c
+
+
+# Direction of a trial result, read from the abstract's conclusion. Counting RCTs alone cannot
+# tell a positive trial from a null one, so every counted RCT is read before it backs a claim.
+import re  # noqa: E402
+
+NULL_RX = re.compile(r"\b(no (statistically )?significant|not (statistically )?significant(ly)?|did not (improve|reduce|differ|show)|"
+                     r"no (difference|effect|improvement|benefit)|failed to|was not superior|comparable to placebo|"
+                     r"no better than)\b", re.I)
+POS_RX = re.compile(r"\b(significant(ly)?|improv\w*|reduc\w*|increas\w*|effective|efficac\w*|benefi\w*|superior)\b", re.I)
+SKIN_RX = re.compile(r"skin|wrinkle|photoag|elastic|derm|hydrat|wound|collagen|cutaneous|facial|crow", re.I)
+VAGUE_RX = re.compile(r"\b(supports?|overall|wellness|general health|optimi[sz]es?)\b", re.I)
+
+
+def conclusion(abstract: str) -> str:
+    m = re.search(r"(CONCLUSIONS?|INTERPRETATION)[:.]?\s*(.*)", abstract, re.S)
+    if m:
+        return m.group(2)
+    sents = re.split(r"(?<=[.!?])\s+", abstract.strip())
+    return " ".join(sents[-2:])
+
+
+def direction(paper) -> str:
+    c = conclusion(paper.abstract or "")
+    if not c:
+        return "unread"
+    if NULL_RX.search(c):
+        return "null"
+    if POS_RX.search(c):
+        return "positive"
+    return "unclear"
+
+
+def receipts(ids: list[str]) -> list[dict]:
+    out = []
+    for p in pubmed.fetch(ids) if ids else []:
+        txt = f"{p.title} {p.abstract}"
+        out.append({"pmid": p.pmid, "title": p.title.strip(), "journal": p.journal, "year": p.year,
+                    "direction": direction(p), "onClaim": bool(SKIN_RX.search(txt)),
+                    "finding": conclusion(p.abstract or "")[:280].strip()})
+    out.sort(key=lambda r: -(r["year"] or 0))
+    return out
+
+
+def refine(count_verdict: str, recs: list[dict]) -> str:
+    """Count verdict, corrected by what the counted RCTs say."""
+    if count_verdict != "rct_supported":
+        return count_verdict
+    on = [r for r in recs if r["onClaim"]]
+    if any(r["direction"] == "positive" for r in on):
+        return "rct_supported"
+    if on and all(r["direction"] == "null" for r in on):
+        return "contradicted"
+    return "human_uncontrolled"
+
+
+def classify_gold(g: dict) -> dict:
+    """Run the same method on a hackathon gold claim, with no claim-specific tuning."""
+    claim, name = g["claim"], g["compound"]
+    if VAGUE_RX.search(claim) and not re.search(r"\b(heals?|reduces?|lowers?|increases?|lengthens?|loss|caused?)\b", claim, re.I):
+        got, n = "not_a_factual_claim", 0
+    else:
+        stop = {"humans", "adults", "people", "healthy", "significant", "clinically", "meaningful",
+                "naturally", "occurring", "fragment", "protein", "found", "extends", "improves", "which"}
+        words = [w for w in re.findall(r"[A-Za-z]{5,}", claim) if w.lower() not in stop
+                 and w.lower() not in name.lower()]
+        outcome = " OR ".join(f"{w.lower().rstrip('s')}*[tiab]" for w in words[:5])
+        term = f'"{name}"[tiab]' + (f" AND ({outcome})" if outcome else "")
+        n = pubmed.count(q(term, RCT, HUM))
+        human = pubmed.count(f"({term}) AND {HUM} NOT {REVIEW}")
+        animal = pubmed.count(f"({term}) AND {ANI} NOT {HUM}")
+        if n:
+            recs = receipts(pubmed.search(q(term, RCT, HUM), retmax=8))
+            for r in recs:
+                r["onClaim"] = True
+            got = refine("rct_supported", recs)
+        elif human:
+            got = "human_uncontrolled"
+        elif animal:
+            got = "animal_only"
+        else:
+            got = "no_evidence_found"
+    return {"id": g["id"], "compound": name, "claim": claim, "expected": g["verdict"], "got": got,
+            "humanRCTs": n, "pass": got == g["verdict"], "source": g.get("claim_source"),
+            "rationale": g.get("verdict_rationale", "")}
 
 
 def paper_rows(ids: list[str]) -> list[dict]:
@@ -158,6 +245,9 @@ def main() -> None:
         key_ids = rct_ids or pubmed.search(q(chk["query"], HUM), retmax=6) \
             or pubmed.search(chk["query"], retmax=6)
         key_papers = paper_rows(key_ids)
+        recs = receipts(rct_ids)
+        chk["countVerdict"] = chk["verdict"]
+        chk["verdict"] = refine(chk["verdict"], recs)
 
         lit_ids = pubmed.search(term, retmax=300)
         lit = pubmed.fetch(lit_ids) if lit_ids else []
@@ -196,6 +286,7 @@ def main() -> None:
             "census": cen,
             "claimCheck": chk,
             "keyPapers": key_papers,
+            "receipts": recs,
             "decades": years(lit),
             "concentration": {k: conc.get(k) for k in (
                 "n_papers", "top_author", "top_author_share", "distinct_last_authors",
@@ -226,6 +317,9 @@ def main() -> None:
         controls.append({"compound": g["compound"], "claim": g["claim"], "expected": g["verdict"],
                          "got": got, "humanRCTs": n, "pass": got == g["verdict"]})
 
+    print("[benchmark] gold claims", flush=True)
+    bench = [classify_gold(g) for g in gold]
+
     social = sum(int(s["times_cited"]) for s in sources if s["kind"] in ("video", "social"))
     study = sum(int(s["times_cited"]) for s in sources if s["kind"] not in ("video", "social"))
 
@@ -240,6 +334,7 @@ def main() -> None:
         ],
         "skinTerms": SKIN,
         "controls": controls,
+        "benchmark": bench,
         "communityCitations": {"socialOrVideo": social, "studyOrOther": study},
         "peptides": entries,
     }

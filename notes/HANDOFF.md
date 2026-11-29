@@ -31,3 +31,28 @@ Viewed vision at 6 mo (before|6m grids, man/gambian/venezuelan/woman), visible/r
 - collagen-cream: man 8/7/9/8, gambian 7/8/10/7, venezuelan 7/9/10/7, woman 6/9/10/6.
 - Man 6 mo reads airbrushed: forehead and cheek pores flattened, nose shine. Critic realism 10 misses it (grain 0.90, ssim 1.000). Gambian forehead/cheek creases flattened, slightly plastic.
 Open: man realism (pore band lost at wCap ~2.6+), woman visible 6 (young face, little to change), cream woman evenness. Visual gate >= 9 not met.
+
+## Face engine round 6 (Nov 29)
+critic.py: severity = area fraction of wrinkle-zone pixels (hair excluded) with crease depth -(mid+0.7 deep) > 4 OpenCV L;
+sevN = clip((frac/0.24)^1.5, 0.35, 1) (venezuelan 1.0, gambian 1.0, grayman ~1.0, man 0.52, woman 0.35). Wrinkle and evenness targets x sevN.
+Realism adds pore term: fine band (W*.0035) rms on skin outside creases/hair vs control >= 0.85.
+FaceCore.swift: severity() + pfCreaseA mirror the critic; creaseEnergy excludes hair; wrinkle target x sev x1.1 (ceiling 0.95 rmax);
+roughness target x max(0.5, sev), floor 14%; wCap max(.., 3.2*sev); pore restore sigma W*.0035, poreKeep 1.0; sheen x (0.3+0.7 sev);
+evenness aim 1.4x; solver reopens a bracket closed on a noisy probe.
+peptides.json collagen-cream: evenness 0 (moisturizer, evidence 1/5), tau 2 wk, ref 4 wk (same ~12% wrinkle claim, plateau by 3 mo).
+Critic min per peptide ($LAB/r6): collagen 9.3, collagen-lmw 9.7, ghk-cu 9.4, matrixyl 9.4, matrixyl-3000 9.3, argireline 9.5, cream 9.8.
+Sub-9 axes: gambian wrinkle 6.5-8.6 (29% of 45, rmax-limited), grayman wrinkle 7.8-8.8. Man 9.8-10, woman 9.9-10 (timeline fixed).
+Viewed 6 mo (vis/real/id/prog): man 9/8/9/9 (cheeks still smooth), woman 7/9/10/8, gambian 9/7/9/8 (plastic),
+venezuelan 10/8/9/9 (spots wiped); cream: venezuelan 7/9/10/8, others 7/9/10/8. Gate >= 9 not met.
+Open: gambian crease removal reads plastic yet critic wants more; consider lowering gambian sev via contrast-normalized depth.
+
+## Face engine round 7 (Nov 29)
+critic.py + FaceCore pfCreaseA: severity threshold 4 x max(1, c/0.13), c = local L spread (rms L-base, W*.045) / base L.
+sevN: gambian 1.0 -> 0.76, venezuelan 1.0, man 0.49, woman 0.35, grayman ~1.0 (unchanged within 0.03).
+FaceCore: glow chroma pull 1.0 -> 0.6, spot lift 1.0 -> 0.4; pore restore sigma W*(.0035 + .0008(1-sev)); sheen factor max(1, 0.3+0.7 sev).
+Critic min per peptide ($LAB/r7): collagen 9.5 (gambian wrinkle 7.7), collagen-lmw 9.6 (woman evenness 7.8), ghk-cu 9.7,
+matrixyl 9.2 (woman texture 5.5, solver noise), matrixyl-3000 9.3 (woman texture 5.6), argireline 9.7, cream 9.8.
+Viewed (vision.json "peptides"): min 7 on every peptide. collagen: venezuelan realism 7 (spots still wiped; removal comes from
+the wrinkle mid-band pass, not evenness). Others: woman visible 7 (sheen/lift not perceptible), man realism 8 (cheeks smooth at 100%),
+cream visible 7. Gate >= 9 not met.
+Open: exclude pigment spots (chroma-dark, round blobs) from the wrinkle mid-band pass; woman needs under-eye smoothing pass; man cheek detail.

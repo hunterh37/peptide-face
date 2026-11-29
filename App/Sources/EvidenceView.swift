@@ -16,6 +16,7 @@ struct EvidenceView: View {
             ScrollView {
                 if let bundle {
                     VStack(alignment: .leading, spacing: 20) {
+                        ProofScoreboard(bundle: bundle)
                         DataProofHeader(bundle: bundle)
                         PipelineCard()
                         SectionTitle("Claim verdicts", detail: "Each app claim checked against PubMed")
@@ -28,8 +29,10 @@ struct EvidenceView: View {
                             }
                         }
                         ControlsCard(controls: bundle.controls)
+                        if let bench = bundle.benchmark, !bench.isEmpty { BenchmarkCard(bench: bench) }
                         HypeVsDataCard(bundle: bundle, rows: ranked.map(\.1))
                         SourcesCard(bundle: bundle)
+                        BlindSpotsCard()
                     }
                     .padding()
                 } else {
@@ -86,6 +89,7 @@ struct PipelineCard: View {
         ("text.quote", "Claim", "The skin claim the app makes for each peptide"),
         ("magnifyingglass", "PubMed query", "Compound terms AND skin terms, run live"),
         ("tag", "MeSH tags", "Humans vs Animals, RCT vs other designs"),
+        ("doc.text.magnifyingglass", "Read the trials", "Each RCT conclusion read: benefit, no effect or unclear"),
         ("checkmark.seal", "Verdict", "Hackathon Track 2 scale, strongest level found"),
         ("face.smiling", "Preview", "What-if strength follows the verdict"),
     ]
@@ -277,9 +281,11 @@ struct EvidenceDossierView: View {
                 }
                 .card()
 
+                ProofChain(evidence: evidence)
+                ReceiptsCard(evidence: evidence)
                 EvidencePyramid(evidence: evidence)
 
-                if !evidence.keyPapers.isEmpty {
+                if (evidence.receipts ?? []).isEmpty, !evidence.keyPapers.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(evidence.claimCheck.human_rct > 0 ? "Human randomized trials" : "Closest studies found")
                             .font(.headline)

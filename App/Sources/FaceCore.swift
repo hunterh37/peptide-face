@@ -305,9 +305,9 @@ enum FaceCore {
         vec3 chroma = o.rgb - L;
         vec3 c3 = b3.rgb - L3;
         float ke = clamp(ev * sk, 0.0, 1.0);
-        chroma = mix(chroma, c3 * (L / max(L3, 0.002)), ke * 1.0);
+        chroma = mix(chroma, c3 * (L / max(L3, 0.002)), ke * 0.6);   // round 7: spot hue partly kept
         float spot = max(0.0, L3 - L2 - 0.04 * L3) * (1.0 - smoothstep(0.25, 0.5, (L3 - L2) / max(L3, 0.002)));   // blotches, not deep shadows
-        L += ke * 1.0 * spot;
+        L += ke * 0.4 * spot;                                      // round 7: spots fade, ~50% of contrast kept
         float g = clamp(hy * sk, 0.0, 2.0);
         float hl = smoothstep(0.98, 1.2, L2 / max(L3, 0.002));    // local highlights: cheekbones, nose bridge, forehead
         float Ln = L * (1.0 + 0.10 * g * hl) + 0.025 * g * hl * hl * L3;   // specular: multiplicative + soft additive on high points
@@ -369,12 +369,17 @@ enum FaceCore {
     // Crease area (round 6, mirrors critic.py severity): wrinkle-zone pixels, hair excluded, whose crease depth
     // -(mid + 0.7 deep) exceeds 4 levels.
     private static let creaseAKernel: CIColorKernel? = CIColorKernel(source: """
-    kernel vec4 pfCreaseA(__sample b1, __sample b2, __sample b3, __sample z, __sample h) {
+    kernel vec4 pfCreaseA(__sample b1, __sample b2, __sample b3, __sample z, __sample h, __sample v) {
         float m = b1.r - b2.r, d = b2.r - b3.r;
         float zr = z.r <= 0.0031308 ? 12.92 * z.r : 1.055 * pow(z.r, 1.0 / 2.4) - 0.055;
         zr *= 1.0 - clamp(h.r, 0.0, 1.0);
-        return vec4((-m - 0.7 * d > 4.0 ? 1.0 : 0.0) * zr, zr, 0.0, 1.0);
+        float c = sqrt(max(v.r, 0.0)) / max(b3.r, 20.0);          // round 7: local contrast, spread / L
+        return vec4((-m - 0.7 * d > 4.0 * max(1.0, c / 0.13) ? 1.0 : 0.0) * zr, zr, 0.0, 1.0);
     }
+    """)
+    // (a - b)^2 on the red channel, for local spread.
+    private static let sqDiffKernel: CIColorKernel? = CIColorKernel(source: """
+    kernel vec4 pfSqDiff(__sample a, __sample b) { float x = a.r - b.r; return vec4(x * x, 0.0, 0.0, 1.0); }
     """)
     // Roughness energy: band 1.5-8 per mille of face width, on skin.
     private static let roughEKernel: CIColorKernel? = CIColorKernel(source: """
@@ -503,7 +508,9 @@ enum FaceCore {
         let e = i.extent
         let hair = hair ?? CIImage(color: .black).cropped(to: e)
         let i = lKernel?.apply(extent: e, arguments: [i]) ?? i
-        let a = areaRatio(creaseAKernel?.apply(extent: e, arguments: [gblur(i, W * 0.0035, e), gblur(i, W * 0.016, e), gblur(i, W * 0.045, e), zones, hair]), e)
+        let b3 = gblur(i, W * 0.045, e)
+        let v = gblur(sqDiffKernel?.apply(extent: e, arguments: [i, b3]) ?? i, W * 0.045, e)
+        let a = areaRatio(creaseAKernel?.apply(extent: e, arguments: [gblur(i, W * 0.0035, e), gblur(i, W * 0.016, e), b3, zones, hair, v]), e)
         return min(1, max(0.35, pow(a / 0.24, 1.5)))
     }
 
@@ -612,13 +619,13 @@ enum FaceCore {
             if let geo, let gl = glowKernel { out = gl.apply(extent: extent, arguments: [out, b2, b3, geo.mask, 0.0, ev]) ?? out }
             out = toned(out)
             if let geo, let pk = poreKernel {
-                let ps = max(0.7, W * 0.0035)   // round 6: whole critic fine band (pores) from source
+                let ps = max(0.7, W * (0.0035 + 0.0008 * (1 - sev)))   // round 7: low-crease faces get more source detail back
                 out = pk.apply(extent: extent, arguments: [out, maskedBlur(out, mask: mk, sigma: ps, extent: extent), src,
                                                             maskedBlur(src, mask: mk, sigma: ps, extent: extent), geo.mask, cw0, poreKeep]) ?? out
             }
             // Hydration sheen after the tone restore so it is not cancelled; strength follows profile.hydration.
             if let geo, let gl = glowKernel {
-                out = gl.apply(extent: extent, arguments: [out, b2, b3, geo.mask, min(maxSheen, tg.hydration / 40) * (0.3 + 0.7 * sev), 0.0]) ?? out
+                out = gl.apply(extent: extent, arguments: [out, b2, b3, geo.mask, min(maxSheen, tg.hydration / 40) * max(1.0, 0.3 + 0.7 * sev), 0.0]) ?? out
             }
             out = blended(out)
             // Firmness: lift the lower face (jawline moves with it), weighted to the face so scarf and background stay put.
