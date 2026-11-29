@@ -1,0 +1,165 @@
+import Foundation
+import PeptideEvidence
+
+// peptide-evidence: offline command-line entry point to the PeptideEvidence package.
+//
+//   swift run peptide-evidence demo                 the four reproducible demonstrations
+//   swift run peptide-evidence assess CLAIM_ID      literature assessment only [--json]
+//   swift run peptide-evidence compare REQUEST.json full three-part report [--json]
+//   swift run peptide-evidence track2               JSONL for the starter's Track 2 scorer
+//   swift run peptide-evidence validate-bundle [PATH]
+//   swift run peptide-evidence fixtures DIR         write synthetic request fixtures
+
+let usage = """
+    usage: peptide-evidence <command> [args]
+      demo                      run the offline demonstrations
+      assess <claim-id> [--json]
+      compare <request.json> [--json]
+      track2                    print starter-compatible JSONL (claims without a verdict go to stderr)
+      validate-bundle [path]
+      fixtures <dir>            write synthetic ComparisonRequest JSON files
+      claims                    list claim ids
+    """
+
+func fail(_ message: String) -> Never {
+    FileHandle.standardError.write((message + "\n").data(using: .utf8)!)
+    exit(2)
+}
+
+func printJSON<T: Encodable>(_ value: T) {
+    let data = try! PEJSON.encoder().encode(value)
+    print(String(decoding: data, as: UTF8.self))
+}
+
+func loadEngine() -> ClaimComparisonEngine {
+    do { return try ClaimComparisonEngine.bundled() } catch { fail("cannot load evidence bundle: \(error)") }
+}
+
+func banner(_ title: String) {
+    print("\n" + String(repeating: "=", count: 100))
+    print(title)
+    print(String(repeating: "=", count: 100))
+}
+
+func runDemo() {
+    let engine = loadEngine()
+    let bundle = engine.bundle
+    print("PeptideEvidence demo - offline, evidence bundle \(bundle.bundleVersion) (\(bundle.studies.count) studies, retrieved \(bundle.generatedAt))")
+    print(bundle.notice)
+
+    banner("DEMO 1  Real claim, real retrieved studies: qualified literature assessment")
+    print(ReportRenderer.render(engine.assessLiterature(claimId: "collagen-oral-skin-elasticity"), detail: true))
+
+    banner("DEMO 2  The same claim against Apple Health-type data: skin elasticity cannot be measured")
+    print("(Observations here are SYNTHETIC test data standing in for imported Health samples.)")
+    var collagenExposure = ExposureRecord(
+        id: "demo-collagen", compound: AppCatalogAdapter.compound(forPeptideId: "collagen")!,
+        startDate: SyntheticDemo.defaultStart, endDate: nil, isOngoing: true,
+        amount: ReportedAmount(value: 10, unit: "g", frequency: "daily"))
+    collagenExposure.compound.productName = "Example collagen powder"
+    let skinRequest = ComparisonRequest(
+        claimId: "collagen-oral-skin-elasticity", exposure: collagenExposure, asOf: SyntheticDemo.defaultAsOf,
+        timeZoneIdentifier: SyntheticDemo.defaultTimeZone,
+        observations: SyntheticDemo.observations(scenario: .clearDecrease))
+    let skin = engine.compare(skinRequest)
+    print(ReportRenderer.render(skin.measurement))
+    print("")
+    print(ReportRenderer.render(skin.personal, detail: false))
+
+    banner("DEMO 3  SYNTHETIC claim and SYNTHETIC observations: the numerical comparison")
+    print(ReportRenderer.render(engine.compare(SyntheticDemo.request(scenario: .clearDecrease)), detail: true))
+    print("\n-- same synthetic data without a start date (descriptive trend, explicit windows):")
+    print(ReportRenderer.render(engine.compare(SyntheticDemo.request(scenario: .clearDecrease, withExposure: false)).personal,
+                                detail: false))
+    print("\n-- synthetic data with no underlying change:")
+    print(ReportRenderer.render(engine.compare(SyntheticDemo.request(scenario: .noChange)).personal, detail: false))
+
+    banner("DEMO 4  Failure and missing-data states keep their own status")
+    print("4a. Retrieval failed during evidence preparation (as the pipeline records a network outage):")
+    var broken = bundle
+    if let i = broken.claims.firstIndex(where: { $0.id == "collagen-oral-skin-elasticity" }) {
+        broken.claims[i].retrieval = RetrievalRecord(
+            status: .failed, retrievedAt: "2026-11-29T12:00:00Z",
+            searches: [SearchRecord(source: "pubmed", parameters: [:], status: "failed", hitCount: nil,
+                                    retrievedCount: 0, truncated: false,
+                                    error: "ConnectionError: network unreachable")],
+            problems: [])
+        broken.claims[i].studyIds = []
+    }
+    print(ReportRenderer.render(LiteratureAssessor(bundle: broken).assess(claimId: "collagen-oral-skin-elasticity"),
+                                detail: false))
+    print("\n4b. Watch barely worn after the start date (SYNTHETIC):")
+    print(ReportRenderer.render(engine.compare(SyntheticDemo.request(scenario: .sparseFollowUp)).personal, detail: false))
+    print("\n4c. A claim too vague to check:")
+    print(ReportRenderer.render(engine.assessLiterature(claimId: "collagen-vague-skin-health"), detail: true))
+    print("\n4d. No Health data at all (literature assessment still works):")
+    let none = engine.compare(ComparisonRequest(claimId: "collagen-oral-skin-elasticity", exposure: collagenExposure,
+                                                asOf: SyntheticDemo.defaultAsOf,
+                                                timeZoneIdentifier: SyntheticDemo.defaultTimeZone, observations: []))
+    print("   literature: \(none.literature.status.rawValue); measurement: \(none.measurement.status.rawValue); personal: \(none.personal.status.rawValue)")
+}
+
+func runTrack2() {
+    let engine = loadEngine()
+    for claim in engine.bundle.claims {
+        let a = engine.assessLiterature(claimId: claim.id)
+        if let verdict = a.track2.verdict {
+            let line: [String: Any] = ["id": claim.id, "verdict": verdict, "cited_ids": a.track2.citedIds, "note": a.track2.note]
+            let data = try! JSONSerialization.data(withJSONObject: line, options: [.sortedKeys])
+            print(String(decoding: data, as: UTF8.self))
+        } else {
+            FileHandle.standardError.write("\(claim.id): no Track 2 verdict (\(a.status.rawValue)): \(a.headline)\n".data(using: .utf8)!)
+        }
+    }
+}
+
+func writeFixtures(_ dir: String) {
+    let url = URL(fileURLWithPath: dir, isDirectory: true)
+    try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    let items: [(String, ComparisonRequest)] = [
+        ("synthetic-rhr-clear-decrease.request.json", SyntheticDemo.request(scenario: .clearDecrease)),
+        ("synthetic-rhr-no-exposure.request.json", SyntheticDemo.request(scenario: .clearDecrease, withExposure: false)),
+        ("synthetic-rhr-sparse.request.json", SyntheticDemo.request(scenario: .sparseFollowUp)),
+    ]
+    for (name, req) in items {
+        let data = try! PEJSON.encoder(pretty: false).encode(req)
+        try! data.write(to: url.appendingPathComponent(name))
+        print("wrote \(url.appendingPathComponent(name).path)")
+    }
+}
+
+var args = Array(CommandLine.arguments.dropFirst())
+let json = args.contains("--json")
+args.removeAll { $0 == "--json" }
+guard let command = args.first else { print(usage); exit(0) }
+
+switch command {
+case "demo":
+    runDemo()
+case "claims":
+    for c in loadEngine().availableClaims { print("\(c.id)\(c.isSynthetic ? "  [synthetic]" : "")  \(c.text)") }
+case "assess":
+    guard args.count >= 2 else { fail(usage) }
+    let a = loadEngine().assessLiterature(claimId: args[1])
+    if json { printJSON(a) } else { print(ReportRenderer.render(a, detail: true)) }
+case "compare":
+    guard args.count >= 2 else { fail(usage) }
+    let data: Data
+    do { data = try Data(contentsOf: URL(fileURLWithPath: args[1])) } catch { fail("cannot read \(args[1]): \(error)") }
+    let request: ComparisonRequest
+    do { request = try PEJSON.decoder().decode(ComparisonRequest.self, from: data) } catch { fail("invalid request: \(error)") }
+    let report = loadEngine().compare(request)
+    if json { printJSON(report) } else { print(ReportRenderer.render(report)) }
+case "track2":
+    runTrack2()
+case "validate-bundle":
+    do {
+        let b = args.count >= 2 ? try EvidenceBundle.load(from: URL(fileURLWithPath: args[1])) : try EvidenceBundle.loadBundled()
+        print("OK: bundle \(b.bundleVersion), schema \(b.schemaVersion), \(b.claims.count) claims, \(b.studies.count) studies, \(b.endpoints.count) endpoints, \(b.contentHash)")
+    } catch { fail("INVALID: \(error)") }
+case "fixtures":
+    guard args.count >= 2 else { fail(usage) }
+    writeFixtures(args[1])
+default:
+    fail(usage)
+}

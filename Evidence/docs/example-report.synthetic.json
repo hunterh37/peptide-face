@@ -1,0 +1,246 @@
+{
+  "analysisVersion" : "1.0.0",
+  "claim" : {
+    "compound" : {
+      "formulation" : "synthetic_capsule",
+      "productName" : "Compound Z (fictional)",
+      "route" : "oral",
+      "substanceId" : "synthetic_compound_z"
+    },
+    "endpointLabel" : "Resting heart rate",
+    "id" : "synthetic-demo-rhr",
+    "isSynthetic" : true,
+    "text" : "SYNTHETIC DEMO CLAIM: \"Compound Z lowers resting heart rate within 4 weeks.\" Compound Z is fictional; this claim exists only to exercise the numerical comparison."
+  },
+  "evidenceBundleVersion" : "2026-11-29.b0a88485",
+  "generatedAt" : "2026-11-29T19:47:05.068Z",
+  "literature" : {
+    "analysisVersion" : "1.0.0",
+    "appraisals" : [
+
+    ],
+    "claimId" : "synthetic-demo-rhr",
+    "counts" : {
+      "against" : 0,
+      "indirect" : 0,
+      "mixed" : 0,
+      "noResults" : 0,
+      "notApplicable" : 0,
+      "nullResults" : 0,
+      "preclinical" : 0,
+      "supports" : 0,
+      "uninformative" : 0
+    },
+    "evidenceBundleVersion" : "2026-11-29.b0a88485",
+    "excludedRecords" : [
+
+    ],
+    "headline" : "Not assessed. This is a synthetic demonstration claim. No literature exists for it by design.",
+    "limitations" : [
+
+    ],
+    "operationalErrors" : [
+
+    ],
+    "qualifiers" : [
+
+    ],
+    "retrieval" : {
+      "problems" : [
+
+      ],
+      "searches" : [
+
+      ],
+      "status" : "not_performed"
+    },
+    "status" : "not_assessed",
+    "track2" : {
+      "citedIds" : [
+
+      ],
+      "mappingRule" : "Starter Track 2 verdicts are applied literally. supports/mixed -> rct_supported when at least one counted supporting study is a randomized trial or a synthesis of them, else human_uncontrolled. against/inconclusive -> contradicted (starter definition: \"Human studies exist and do not support the claim\"; an inconclusive status is still not a demonstration that the claim is false). preclinical_only -> animal_only. no_relevant_evidence_found -> no_evidence_found. claim_too_vague -> not_a_factual_claim. not_assessed -> no verdict (operational errors are never exported as no_evidence_found).",
+      "note" : "status=not_assessed; qualifiers="
+    }
+  },
+  "measurement" : {
+    "endpointId" : "resting_heart_rate",
+    "endpointLabel" : "Resting heart rate",
+    "explanation" : "Resting heart rate data measures resting heart rate directly. Consumer devices estimate it differently from study instruments.",
+    "metrics" : [
+      {
+        "availability" : "has_data",
+        "metric" : "resting_heart_rate",
+        "metricLabel" : "Resting heart rate",
+        "rationale" : "Same physiological quantity. A wearable's daily estimate is not identical to a clinic measurement.",
+        "role" : "direct",
+        "usedAsResult" : true
+      },
+      {
+        "availability" : "no_accessible_data",
+        "metric" : "sleep_analysis",
+        "metricLabel" : "Sleep (time asleep)",
+        "rationale" : "Sleep (time asleep) does not measure resting heart rate and is not used for this claim.",
+        "role" : "unrelated",
+        "usedAsResult" : false
+      },
+      {
+        "availability" : "no_accessible_data",
+        "metric" : "step_count",
+        "metricLabel" : "Steps",
+        "rationale" : "A change in physical activity can shift resting heart rate on its own, so it is shown next to the result but never used as the result.",
+        "role" : "context",
+        "usedAsResult" : false
+      }
+    ],
+    "missingInputs" : [
+
+    ],
+    "status" : "measurable_direct",
+    "studyMeasurementMethods" : [
+      "Wearable-estimated resting heart rate (for example the daily estimate Apple Watch writes to Health)",
+      "Resting pulse measured in a clinic"
+    ]
+  },
+  "notices" : [
+    "SYNTHETIC DEMO: this claim and its observations are invented to show the calculation. They say nothing about any real compound.",
+    "Three separate results: what the studies found, whether your data can measure the claim, and what changed in your data. They are not combined into a score.",
+    "Informational only. Not medical advice."
+  ],
+  "personal" : {
+    "baseline" : {
+      "coverage" : 1,
+      "coveredDays" : 10,
+      "dayCount" : 10,
+      "inaccessibleDays" : 0,
+      "max" : 66,
+      "mean" : 64.1,
+      "median" : 64,
+      "meetsCoverageRule" : true,
+      "min" : 63,
+      "p25" : 63.25,
+      "p75" : 64.75,
+      "unit" : "count/min",
+      "window" : {
+        "end" : "2026-10-10",
+        "start" : "2026-10-01"
+      }
+    },
+    "basis" : "direct",
+    "change" : {
+      "absolute" : -4,
+      "isClear" : true,
+      "observedDirection" : "decrease",
+      "relativePercent" : -6.25,
+      "threshold" : 2,
+      "thresholdRule" : "A change is called clear when the difference between window medians is at least the larger of 2 count/min and 0.5 x the baseline interquartile range (1.5 count/min). Engineering default, not a clinical threshold.",
+      "unit" : "count/min"
+    },
+    "checks" : [
+      {
+        "code" : "endpoint_measurable",
+        "detail" : "Resting heart rate data measures resting heart rate directly. Consumer devices estimate it differently from study instruments.",
+        "outcome" : "passed"
+      },
+      {
+        "code" : "exposure_identity",
+        "detail" : "Recorded compound, route and formulation match the claim.",
+        "outcome" : "passed"
+      },
+      {
+        "code" : "timing",
+        "detail" : "Baseline 2026-10-01 to 2026-10-10; follow-up 2026-10-21 to 2026-10-30.",
+        "outcome" : "passed"
+      },
+      {
+        "code" : "time_horizon",
+        "detail" : "Observed 20 days after the start date; the claim is about 28+ days.",
+        "outcome" : "warning"
+      },
+      {
+        "code" : "units",
+        "detail" : "All used samples are in convertible units.",
+        "outcome" : "passed"
+      },
+      {
+        "code" : "coverage",
+        "detail" : "Baseline 10/10 days, follow-up 10/10 days.",
+        "outcome" : "passed"
+      }
+    ],
+    "context" : [
+
+    ],
+    "excludedSamples" : {
+
+    },
+    "followUp" : {
+      "coverage" : 1,
+      "coveredDays" : 10,
+      "dayCount" : 10,
+      "inaccessibleDays" : 0,
+      "max" : 61,
+      "mean" : 59.8,
+      "median" : 60,
+      "meetsCoverageRule" : true,
+      "min" : 58,
+      "p25" : 59.25,
+      "p75" : 60,
+      "unit" : "count/min",
+      "window" : {
+        "end" : "2026-10-30",
+        "start" : "2026-10-21"
+      }
+    },
+    "framing" : "before_after_exposure",
+    "headline" : "Median resting heart rate changed -4 count/min (-6.3%) between the windows, in the direction the claim states. This describes your data; it does not show the compound caused it.",
+    "limitations" : [
+      "This compares two periods of one person's own data. There is no control group, so it cannot show what caused any change.",
+      "Daily values come from consumer devices and are estimates, not study instruments.",
+      "A change or no change here neither confirms nor refutes the published studies, and steady readings are not evidence that anything is safe.",
+      "The observed period (20 days) is shorter than the claim's time horizon (4 weeks)."
+    ],
+    "metric" : "resting_heart_rate",
+    "missingInputs" : [
+
+    ],
+    "policy" : {
+      "baselineDays" : 28,
+      "followUpDays" : 28,
+      "minCoverageFraction" : 0.5,
+      "minCoveredDays" : 7,
+      "minimumDifference" : {
+        "resting_heart_rate" : 2,
+        "sleep_analysis" : 20,
+        "step_count" : 1000
+      },
+      "plausibleRestingHeartRateMax" : 220,
+      "plausibleRestingHeartRateMin" : 25,
+      "sleepDayBoundaryHour" : 12,
+      "spreadFactor" : 0.5
+    },
+    "reasons" : [
+
+    ],
+    "sources" : {
+      "daysBySource" : {
+        "synthetic.fixture.watch" : 20
+      },
+      "sourceNames" : {
+        "synthetic.fixture.watch" : "SYNTHETIC Watch"
+      }
+    },
+    "status" : "observed_in_claimed_direction",
+    "windows" : {
+      "baseline" : {
+        "end" : "2026-10-10",
+        "start" : "2026-10-01"
+      },
+      "followUp" : {
+        "end" : "2026-10-30",
+        "start" : "2026-10-21"
+      }
+    }
+  },
+  "schemaVersion" : "1.0.0"
+}

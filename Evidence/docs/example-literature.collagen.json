@@ -1,0 +1,1651 @@
+{
+  "analysisVersion" : "1.0.0",
+  "appraisals" : [
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Included people with chronic disease as well as healthy volunteers."
+      ],
+      "citation" : "Bassila C et al. European journal of clinical nutrition. 2026",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "systematic_review",
+      "effectKind" : "between_group",
+      "findingSummary" : "Elasticity improved over placebo in 10 of 13 trials; most included trials were rated at high risk of bias.",
+      "fundingStatement" : "One author is an employee of Lumanity and reports no conflict specific to the review.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/42342959/",
+          "value" : "42342959"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1038/s41430-026-01778-3",
+          "value" : "10.1038/s41430-026-01778-3"
+        }
+      ],
+      "industryInvolvement" : "unclear",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "42342959",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "This systematic literature review (SLR) synthesizes the findings from randomized controlled trials (RCTs) evaluating the efficacy, safety, and quality of life (QoL) outcomes of HC supplementation in adults."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "42342959",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "HC supplementation demonstrated significant improvements over placebo in key skin parameters: skin hydration (improved in 10 of 15 trials), skin elasticity (10 of 13 trials), and wrinkle depth or volume (9 of 10 trials)."
+        }
+      ],
+      "riskOfBiasStatement" : "The majority of included trials were rated as having a high risk of bias.",
+      "species" : "human",
+      "studyId" : "bassila-2026",
+      "title" : "Efficacy and safety of hydrolyzed collagen supplementation on skin health outcomes: a systematic literature review of randomized controlled trials."
+    },
+    {
+      "applicability" : "direct",
+      "applicabilityNotes" : [
+
+      ],
+      "citation" : "Batool A et al. Journal of cosmetic dermatology. 2026",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "systematic_review_meta_analysis",
+      "effectKind" : "between_group",
+      "findingSummary" : "Pooled elasticity favoured collagen (SMD 0.62, 95% CI 0.15 to 1.10); the authors report elasticity gains required at least 12 weeks.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/43047141/",
+          "value" : "43047141"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/jocd.71041",
+          "value" : "10.1111/jocd.71041"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC13370842",
+          "value" : "PMC13370842"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "43047141",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Thirty-five randomized controlled trials comprising 2534 participants were included."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "43047141",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "skin elasticity (SMD = 0.62; 95% CI: 0.15-1.10)"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "43047141",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "with elasticity and barrier improvements requiring at least 12 weeks of supplementation"
+        }
+      ],
+      "reportedEffect" : {
+        "ciLevel" : 0.95,
+        "ciLower" : 0.15,
+        "ciUpper" : 1.1,
+        "metric" : "SMD",
+        "value" : 0.62
+      },
+      "sampleSize" : 2534,
+      "species" : "human",
+      "studyId" : "batool-2026",
+      "title" : "Oral Collagen Peptides and Skin Rejuvenation: A Systematic Review and an Updated Meta-Analysis of Randomized Controlled Trials."
+    },
+    {
+      "applicability" : "direct",
+      "applicabilityNotes" : [
+
+      ],
+      "citation" : "Choi SY et al. Journal of cosmetic and laser therapy : official publication of the European Society for Laser Dermatology. 2014",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "between_group",
+      "findingSummary" : "Change from baseline in cutometer readings differed significantly from the no-supplement group (p = 0.005).",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/24131075/",
+          "value" : "24131075"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.3109/14764172.2013.854119",
+          "value" : "10.3109/14764172.2013.854119"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "24131075",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Effects of collagen tripeptide supplement on skin properties: a prospective, randomized, controlled study."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "24131075",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "There were statistically significant differences in cutometer from baseline between Groups A and B (p = 0.005) and Groups A and C (p = 0.015)."
+        }
+      ],
+      "sampleSize" : 32,
+      "species" : "human",
+      "studyId" : "choi-2014",
+      "title" : "Effects of collagen tripeptide supplement on skin properties: a prospective, randomized, controlled study."
+    },
+    {
+      "applicability" : "direct",
+      "applicabilityNotes" : [
+
+      ],
+      "citation" : "Grimes DR et al. Journal of cosmetic dermatology. 2026",
+      "contribution" : "null_result",
+      "counted" : true,
+      "design" : "meta_research_reanalysis",
+      "effectKind" : "between_group",
+      "findingSummary" : "Re-analysing two major meta-analyses, the authors found inaccurate data reporting and inappropriate pooling of measures; a dose-adjusted meta-regression found no evidence of benefit.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/43047302/",
+          "value" : "43047302"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/jocd.71208",
+          "value" : "10.1111/jocd.71208"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC13618891",
+          "value" : "PMC13618891"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "43047302",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "To investigate major existing meta-analyses on oral collagen supplementation and perform a technical re-analysis of both methodology and reported results, as well as a full meta-regression of constituent collagen studies accounting for dose effects to ascertain evidence quality."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "43047302",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "In both identified meta-analyses, we find inaccurate reporting of data from primary studies and inappropriate combinations of measures likely to give rise to spurious results."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "43047302",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Meta-regression of collagen studies accounting for dose variations in primary studies found no evidence of benefit from collagen supplementation."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "43047302",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "with various trials finding conflicting results on skin parameters such as reduction in wrinkle depth, increases in hydration and elasticity"
+        }
+      ],
+      "species" : "human",
+      "studyId" : "grimes-2026",
+      "title" : "Hydrolyzed Collagen for Skin Aging Meta-Analyses Are Unreliable."
+    },
+    {
+      "applicability" : "direct",
+      "applicabilityNotes" : [
+
+      ],
+      "citation" : "Kim DU et al. Nutrients. 2018",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "between_group",
+      "findingSummary" : "Two of three elasticity parameters were significantly higher than placebo after 12 weeks; one of three improved significantly from baseline.",
+      "fundingStatement" : "The authors and the company, Newtree Co., Ltd., declare no conflict of interest to any extent.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/29949889/",
+          "value" : "29949889"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.3390/nu10070826",
+          "value" : "10.3390/nu10070826"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC6073484",
+          "value" : "PMC6073484"
+        }
+      ],
+      "industryInvolvement" : "unclear",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "29949889",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Oral Intake of Low-Molecular-Weight Collagen Peptide Improves Hydration, Elasticity, and Wrinkling in Human Skin: A Randomized, Double-Blind, Placebo-Controlled Study"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "29949889",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "In case of skin elasticity, one parameter out of three was significantly improved in the LMWCP group from the baseline after 12 weeks, while, compared with the placebo group, two parameters out of three in the LMWCP group were higher with significance after 12 weeks."
+        }
+      ],
+      "sampleSize" : 64,
+      "species" : "human",
+      "studyId" : "kim-2018",
+      "title" : "Oral Intake of Low-Molecular-Weight Collagen Peptide Improves Hydration, Elasticity, and Wrinkling in Human Skin: A Randomized, Double-Blind, Placebo-Controlled Study."
+    },
+    {
+      "applicability" : "direct",
+      "applicabilityNotes" : [
+
+      ],
+      "citation" : "Kim J et al. Journal of medicinal food. 2022",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "between_group",
+      "findingSummary" : "R2 and R7 improved significantly compared with placebo after 12 weeks (per-protocol analysis of 84 participants).",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/36516059/",
+          "value" : "36516059"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1089/jmf.2022.K.0097",
+          "value" : "10.1089/jmf.2022.K.0097"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "36516059",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "In this randomized, placebo-controlled, parallel-group, double-blinded trial, we randomly assigned study participants (n = 100) to either the test product group or placebo group at a 1:1 ratio for 12 weeks."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "36516059",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "skin elasticity (R2 and R7), skin hydration, and TEWL were significantly improved in the test product group compared to the placebo group."
+        }
+      ],
+      "sampleSize" : 100,
+      "species" : "human",
+      "studyId" : "kim-2022",
+      "title" : "Oral Supplementation of Low-Molecular-Weight Collagen Peptides Reduces Skin Wrinkles and Improves Biophysical Properties of Skin: A Randomized, Double-Blinded, Placebo-Controlled Study."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Lee M et al. Food & function. 2023",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "between_group",
+      "findingSummary" : "Elasticity was significantly improved compared with placebo after 12 weeks.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/36916504/",
+          "value" : "36916504"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1039/d2fo02958h",
+          "value" : "10.1039/d2fo02958h"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "36916504",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Oral intake of collagen peptide NS improves hydration, elasticity, desquamation, and wrinkling in human skin: a randomized, double-blinded, placebo-controlled study"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "36916504",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Compared with the placebo group, skin desquamation, hydration, skin wrinkling, and elasticity were significantly improved after 4, 4, 12, and 12 weeks of administration, respectively."
+        }
+      ],
+      "sampleSize" : 100,
+      "species" : "human",
+      "studyId" : "lee-2023",
+      "title" : "Oral intake of collagen peptide NS improves hydration, elasticity, desquamation, and wrinkling in human skin: a randomized, double-blinded, placebo-controlled study."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Morakul B et al. Journal of cosmetic dermatology. 2024",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 56,
+      "effectKind" : "between_group",
+      "findingSummary" : "Test and placebo groups differed significantly at 8 weeks for all parameters, including elasticity, except facial transepidermal water loss.",
+      "fundingStatement" : "Supported by a national research programme and Thai Union Group PCL.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/39075819/",
+          "value" : "39075819"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/jocd.16500",
+          "value" : "10.1111/jocd.16500"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC11626298",
+          "value" : "PMC11626298"
+        }
+      ],
+      "industryInvolvement" : "yes",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "39075819",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "A randomized, placebo-controlled, double-blind clinical trial was conducted on 72 women"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "39075819",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "The test and placebo groups showed statistically significant differences at 8 weeks for all parameters except for the TEWL at the face."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "39075819",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "the test group experienced a significant increase in skin hydration, elasticity, and density, along with a decrease in TEWL compared to the baseline."
+        }
+      ],
+      "sampleSize" : 72,
+      "species" : "human",
+      "studyId" : "morakul-2024",
+      "title" : "The evidence from in vitro primary fibroblasts and a randomized, double-blind, placebo-controlled clinical trial of tuna collagen peptides intake on skin health."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Proksch E et al. Skin pharmacology and physiology. 2014",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 56,
+      "effectKind" : "between_group",
+      "findingSummary" : "Both dose groups showed a statistically significant improvement in skin elasticity compared with placebo after 8 weeks.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/23949208/",
+          "value" : "23949208"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1159/000351376",
+          "value" : "10.1159/000351376"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "23949208",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "In this double-blind, placebo-controlled trial, 69 women aged 35-55 years were randomized to receive 2.5 g or 5.0 g of CH or placebo once daily for 8 weeks"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "23949208",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "At the end of the study, skin elasticity in both CH dosage groups showed a statistically significant improvement in comparison to placebo."
+        }
+      ],
+      "sampleSize" : 69,
+      "species" : "human",
+      "studyId" : "proksch-2014",
+      "title" : "Oral supplementation of specific collagen peptides has beneficial effects on human skin physiology: a double-blind, placebo-controlled study."
+    },
+    {
+      "applicability" : "direct",
+      "applicabilityNotes" : [
+
+      ],
+      "citation" : "Pu SY et al. Nutrients. 2023",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "systematic_review_meta_analysis",
+      "effectKind" : "between_group",
+      "findingSummary" : "Pooled elasticity improved compared with placebo (test for overall effect Z = 4.49, p < 0.00001). The authors identified several biases in the included trials.",
+      "fundingStatement" : "Funded by Taipei Municipal Wanfang Hospital; authors declare no conflict of interest.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/37432180/",
+          "value" : "37432180"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.3390/nu15092080",
+          "value" : "10.3390/nu15092080"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC10180699",
+          "value" : "PMC10180699"
+        }
+      ],
+      "industryInvolvement" : "no",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "37432180",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "This paper presents a systematic review and meta-analysis of 26 randomized controlled trials (RCTs) involving 1721 patients"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "37432180",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "and elasticity (test for overall effect: Z = 4.49, p < 0.00001) compared to the placebo group"
+        }
+      ],
+      "riskOfBiasStatement" : "The authors identified several biases in the included RCTs.",
+      "sampleSize" : 1721,
+      "species" : "human",
+      "studyId" : "pu-2023",
+      "title" : "Effects of Oral Collagen for Skin Anti-Aging: A Systematic Review and Meta-Analysis."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults.",
+        "Lasted 28 days, shorter than the claim's 56-day horizon."
+      ],
+      "citation" : "Sangsuwan W et al. The Journal of dermatological treatment. 2021",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 28,
+      "effectKind" : "between_group",
+      "findingSummary" : "Elasticity on both cheeks increased compared with placebo after 4 weeks and remained different 4 weeks after stopping.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/32009486/",
+          "value" : "32009486"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1080/09546634.2020.1725412",
+          "value" : "10.1080/09546634.2020.1725412"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "32009486",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "This study was a prospective, randomized, double-blind placebo-controlled trial comparing the effects of daily intake of 5-g oral CH and placebo in post-menopausal women."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "32009486",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Skin elasticity measured from left and right cheeks in participants receiving CH increased compared to placebo (p=.006, .03, respectively)."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "32009486",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Participants were evaluated for skin elasticity, using cutometer at baseline, 2 and 4 weeks after randomization and 4 weeks after discontinuation of study agents."
+        }
+      ],
+      "sampleSize" : 36,
+      "species" : "human",
+      "studyId" : "sangsuwan-2021",
+      "title" : "Four-weeks daily intake of oral collagen hydrolysate results in improved skin elasticity, especially in sun-exposed areas: a randomized, double-blind, placebo-controlled trial."
+    },
+    {
+      "applicability" : "direct",
+      "applicabilityNotes" : [
+
+      ],
+      "citation" : "Seong SH et al. Journal of cosmetic dermatology. 2024",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "between_group",
+      "findingSummary" : "Overall, net and biological elasticity were significantly improved compared with placebo at week 12.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/37822045/",
+          "value" : "37822045"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/jocd.16026",
+          "value" : "10.1111/jocd.16026"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "37822045",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "A randomized, double-blinded, placebo-controlled study was conducted to clinically evaluate the impact of low-molecular-weight collagen peptides on the human skin."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "37822045",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Parameters of skin elasticity, including overall elasticity, net elasticity, and biological elasticity, were also significantly improved in the test group at Week 12 as compared with the placebo group."
+        }
+      ],
+      "sampleSize" : 100,
+      "species" : "human",
+      "studyId" : "seong-2024",
+      "title" : "Low-molecular-weight collagen peptides supplement promotes a healthy skin: A randomized, double-blinded, placebo-controlled study."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Zague V et al. Journal of medicinal food. 2025",
+      "contribution" : "supports",
+      "counted" : true,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "between_group",
+      "findingSummary" : "Firmness and elasticity improved significantly compared with placebo (P < .05); hydration did not.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/40518844/",
+          "value" : "40518844"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1089/jmf.2024.0252",
+          "value" : "10.1089/jmf.2024.0252"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "40518844",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "a double-blind, randomized, placebo-controlled study with 85 women aged 45-60 years examined the effects of daily 2.5 g Col-OP supplementation over 84 days"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "40518844",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Clinically, Col-OP significantly enhanced skin firmness and elasticity compared with placebo (P < .05), while improvements in skin hydration did not achieve statistical significance."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "40518844",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "measuring skin hydration (Corneometer®), firmness, and elasticity (Cutometer®)"
+        }
+      ],
+      "sampleSize" : 85,
+      "species" : "human",
+      "studyId" : "zague-2025",
+      "title" : "Oral Collagen Oligopeptides as a Modulator of Skin Health: A Comprehensive Evaluation of Clinical and Molecular Effects."
+    },
+    {
+      "applicability" : "indirect",
+      "applicabilityNotes" : [
+        "Combined with acerola fruit extract, vitamin C, zinc, biotin, vitamin E complex, so the compound's own effect cannot be separated.",
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Bolke L et al. Nutrients. 2019",
+      "contribution" : "supports",
+      "counted" : false,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "between_group",
+      "findingSummary" : "Differences from placebo were statistically significant for all test parameters, including elasticity.",
+      "fundingStatement" : "Funded by Quiris Healthcare, the product's maker.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/31627309/",
+          "value" : "31627309"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.3390/nu11102494",
+          "value" : "10.3390/nu11102494"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC6835901",
+          "value" : "PMC6835901"
+        }
+      ],
+      "industryInvolvement" : "yes",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "31627309",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "The purpose of this randomized, placebo-controlled, blind study was to investigate the effects of the drinkable nutraceutical ELASTEN® (QUIRIS Healthcare, Gütersloh, Germany) on skin aging and skin health."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "31627309",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "The differences between the verum group and the placebo group were statistically significant for all test parameters."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "31627309",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "cutometry (elasticity)"
+        }
+      ],
+      "sampleSize" : 72,
+      "species" : "human",
+      "studyId" : "bolke-2019",
+      "title" : "A Collagen Supplement Improves Skin Hydration, Elasticity, Roughness, and Density: Results of a Randomized, Placebo-Controlled, Blind Study."
+    },
+    {
+      "applicability" : "not_applicable",
+      "applicabilityNotes" : [
+        "Compared against another active product, so it cannot test the compound against no treatment.",
+        "Lasted 42 days, shorter than the claim's 56-day horizon."
+      ],
+      "citation" : "Chen L et al. Food & function. 2023",
+      "contribution" : "not_counted",
+      "counted" : false,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 42,
+      "effectKind" : "none",
+      "findingSummary" : "Elasticity rose from baseline in the intervention group. The control group took a different collagen hydrolysate, so this trial cannot separate collagen from no collagen.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/37970760/",
+          "value" : "37970760"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1039/d3fo02873a",
+          "value" : "10.1039/d3fo02873a"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "37970760",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "A double-blind, randomized study was conducted on 30 healthy adult participants aged between 22 and 30."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "37970760",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Skin elasticity was evaluated using the Cutometer, revealing a significant increase in the intervention group's skin elasticity (R2 values: 0.86 to 0.92, P < 0.001; R7 values: 0.77 to 0.84, P < 0.001)."
+        }
+      ],
+      "sampleSize" : 30,
+      "species" : "human",
+      "studyId" : "chen-2023",
+      "title" : "The effect of oral supplements containing collagen peptides rich in X-Hyp or X-Hyp-Gly compared with normal collagen hydrolysates on skin elasticity and collagen holes: a randomised double-blind clinical study."
+    },
+    {
+      "applicability" : "indirect",
+      "applicabilityNotes" : [
+        "Combined with other ingredients in some of the pooled products (the review pooled 'collagen-based supplements'), so the compound's own effect cannot be separated."
+      ],
+      "citation" : "Danessa G et al. Indian journal of dermatology, venereology and leprology. 2025",
+      "contribution" : "supports",
+      "counted" : false,
+      "design" : "systematic_review_meta_analysis",
+      "effectKind" : "between_group",
+      "findingSummary" : "Pooled elasticity favoured collagen (SMD 0.61, CI 0.21 to 1.02).",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/40826844/",
+          "value" : "40826844"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.25259/IJDVL_1165_2023",
+          "value" : "10.25259/IJDVL_1165_2023"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "40826844",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "It includes ten randomised controlled trials (RCTs) with a total of 646 participants."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "40826844",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "collagen supplements were statistically effective in increasing skin hydration (SMD 1.25 (CI: 0.77-1.74)) and elasticity (SMD 0.61 (CI: 0.21-1.02))"
+        }
+      ],
+      "reportedEffect" : {
+        "ciLower" : 0.21,
+        "ciUpper" : 1.02,
+        "metric" : "SMD",
+        "value" : 0.61
+      },
+      "riskOfBiasStatement" : "Risk of bias was generally unclear and publication bias could not be assessed.",
+      "sampleSize" : 646,
+      "species" : "human",
+      "studyId" : "danessa-2025",
+      "title" : "Effects of collagen-based supplements on skin's hydration and elasticity: A systematic review and meta-analysis."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Evans M et al. Journal of cosmetic dermatology. 2021",
+      "contribution" : "uninformative",
+      "counted" : false,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "within_group",
+      "findingSummary" : "Instrument-measured elasticity improved from baseline only in a planned age subgroup (45-54 years). The abstract reports self-rated elasticity improving more than placebo but no between-group instrument result.",
+      "fundingStatement" : "Funded by Vinh Hoan Corporation.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/32799362/",
+          "value" : "32799362"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/jocd.13676",
+          "value" : "10.1111/jocd.13676"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC8176521",
+          "value" : "PMC8176521"
+        }
+      ],
+      "industryInvolvement" : "yes",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "32799362",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "The objective of this randomized, triple-blind, placebo-controlled study was to evaluate the safety and efficacy of a hydrolyzed marine collagen (Vinh Wellness Collagen, VWC) on aspects of skin health and quality in women between 45 and 60 years of age."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "32799362",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "A planned subgroup analysis based on age showed women 45-54 years had a significant 20% and 10% improvement in cheek skin elasticity from baseline to week 6 (P = .016) and 12 (P = .022), respectively."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "32799362",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "At week 12, participants in the VWC group reported greater percentage improvements in overall skin score (9%) and wrinkle (15%), elasticity (23%), hydration (14%), radiance (22%), and firmness (25%) scores vs placebo."
+        }
+      ],
+      "species" : "human",
+      "studyId" : "evans-2021",
+      "title" : "A randomized, triple-blind, placebo-controlled, parallel study to evaluate the efficacy of a freshwater marine collagen on skin wrinkles and elasticity."
+    },
+    {
+      "applicability" : "not_applicable",
+      "applicabilityNotes" : [
+        "Studied a different compound (peptides various).",
+        "Pools several routes of administration."
+      ],
+      "citation" : "Nukaly HY et al. Frontiers in medicine. 2026",
+      "contribution" : "not_counted",
+      "counted" : false,
+      "design" : "systematic_review_meta_analysis",
+      "effectKind" : "none",
+      "findingSummary" : "Effects on elasticity were inconsistent across trials of oral and topical peptides.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/41924746/",
+          "value" : "41924746"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.3389/fmed.2026.1618306",
+          "value" : "10.3389/fmed.2026.1618306"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC13037056",
+          "value" : "PMC13037056"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "41924746",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Randomized controlled trials (RCTs) assessing peptide effects on skin aging parameters were included."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "41924746",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "While effects on elasticity and density were inconsistent, peptides were well tolerated"
+        }
+      ],
+      "sampleSize" : 1341,
+      "species" : "human",
+      "studyId" : "nukaly-2026",
+      "title" : "Oral and topical peptides for skin aging: systematic review and meta-analysis of randomized controlled trials."
+    },
+    {
+      "applicability" : "direct",
+      "applicabilityNotes" : [
+
+      ],
+      "citation" : "Oba C et al. Photodermatology, photoimmunology & photomedicine. 2013",
+      "contribution" : "preclinical",
+      "counted" : false,
+      "design" : "animal_study",
+      "effectKind" : "none",
+      "findingSummary" : "Preclinical (animal study): In mice, collagen hydrolysate improved skin elasticity reduced by repeated UVB exposure.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/23815353/",
+          "value" : "23815353"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/phpp.12051",
+          "value" : "10.1111/phpp.12051"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "23815353",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Here, we investigated the loss of epidermal barrier function and skin elasticity induced by UVB irradiation in hairless mice fed collagen hydrolysate."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "23815353",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "collagen hydrolysate significantly suppressed both the increase in TEWL and the decrease in stratum corneum water content and improved skin elasticity and dermal HA content."
+        }
+      ],
+      "species" : "animal",
+      "studyId" : "oba-2013",
+      "title" : "Collagen hydrolysate intake improves the loss of epidermal barrier function and skin elasticity induced by UVB irradiation in hairless mice."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Tak YJ et al. Frontiers in medicine. 2020",
+      "contribution" : "uninformative",
+      "counted" : false,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "none",
+      "findingSummary" : "Elasticity was assessed, but the abstract reports between-group differences only for transepidermal water loss and hydration.",
+      "fundingStatement" : "Three authors are employed by Amicogen Inc.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/33521019/",
+          "value" : "33521019"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.3389/fmed.2020.608903",
+          "value" : "10.3389/fmed.2020.608903"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC7839319",
+          "value" : "PMC7839319"
+        },
+        {
+          "kind" : "nct",
+          "url" : "https://clinicaltrials.gov/study/NCT03505684",
+          "value" : "NCT03505684"
+        }
+      ],
+      "industryInvolvement" : "yes",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "33521019",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Effect of Collagen Tripeptide and Adjusting for Climate Change on Skin Hydration in Middle-Aged Women: A Randomized, Double-Blind, Placebo-Controlled Trial"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "33521019",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Skin hydration, wrinkling, and elasticity were assessed at baseline and after 6 and 12 weeks"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "33521019",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Compared with the control group, trans-epidermal water loss was reduced more in the CTP group after 12 weeks (P < 0.05)."
+        }
+      ],
+      "sampleSize" : 84,
+      "species" : "human",
+      "studyId" : "tak-2020",
+      "title" : "Effect of Collagen Tripeptide and Adjusting for Climate Change on Skin Hydration in Middle-Aged Women: A Randomized, Double-Blind, Placebo-Controlled Trial."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Vleminckx S et al. Journal of cosmetic dermatology. 2024",
+      "contribution" : "uninformative",
+      "counted" : false,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "within_group",
+      "findingSummary" : "Elasticity improved within the collagen group by day 28 and within the placebo group by day 84. The abstract reports no between-group elasticity difference at the end of the study.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/39143887/",
+          "value" : "39143887"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/jocd.16458",
+          "value" : "10.1111/jocd.16458"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "39143887",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Influence of collagen peptide supplementation on visible signs of skin and nail health and -aging in an East Asian population: A double blind, randomized, placebo-controlled trial"
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "39143887",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Positive effects on skin elasticity, wrinkle visibility, nail color, and overall beauty perception were already observed within 28 days of supplementation in the CP group, while the same effects in the placebo group were only observed after 84 days."
+        }
+      ],
+      "sampleSize" : 85,
+      "species" : "human",
+      "studyId" : "vleminckx-2024",
+      "title" : "Influence of collagen peptide supplementation on visible signs of skin and nail health and -aging in an East Asian population: A double blind, randomized, placebo-controlled trial."
+    },
+    {
+      "applicability" : "direct_with_caveats",
+      "applicabilityNotes" : [
+        "Enrolled only women; the claim is about adults."
+      ],
+      "citation" : "Wang Y et al. Journal of cosmetic dermatology. 2025",
+      "contribution" : "uninformative",
+      "counted" : false,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "none",
+      "findingSummary" : "Elasticity was measured, but the abstract reports significant differences from placebo only for dermal density, hydration and transepidermal water loss.",
+      "fundingStatement" : "Three authors are employees of Shanghai Meifute Biotechnology Co. Ltd.",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/41311286/",
+          "value" : "41311286"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/jocd.70565",
+          "value" : "10.1111/jocd.70565"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC12661388",
+          "value" : "PMC12661388"
+        },
+        {
+          "kind" : "nct",
+          "url" : "https://clinicaltrials.gov/study/NCT06847035",
+          "value" : "NCT06847035"
+        }
+      ],
+      "industryInvolvement" : "yes",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "41311286",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "A randomized, double-blind, placebo-controlled trial was conducted involving 77 healthy female participants aged."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "41311286",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "Skin parameters-including hydration, transepidermal water loss (TEWL), elasticity, and dermal/epidermal thickness and density-were measured at baseline, Week 8, Week 12, and Week 16 using non-invasive techniques."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "41311286",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "BCP significantly improved dermal density, hydration, and TEWL compared to placebo after 12 weeks (p < 0.05)."
+        }
+      ],
+      "sampleSize" : 77,
+      "species" : "human",
+      "studyId" : "wang-2025",
+      "title" : "The Sustained Effects of Bioactive Collagen Peptides on Skin Health: A Randomized, Double-Blind, Placebo-Controlled Clinical Study."
+    },
+    {
+      "applicability" : "indirect",
+      "applicabilityNotes" : [
+        "Combined with glutathione, vitamin E, so the compound's own effect cannot be separated."
+      ],
+      "citation" : "Wisutthathum S et al. Journal of cosmetic dermatology. 2026",
+      "contribution" : "supports",
+      "counted" : false,
+      "design" : "randomized_controlled_trial",
+      "durationDays" : 84,
+      "effectKind" : "between_group",
+      "findingSummary" : "R2, R5 and R7 improved more than placebo after 12 weeks (p < 0.05).",
+      "humanReviewed" : false,
+      "identifiers" : [
+        {
+          "kind" : "pmid",
+          "url" : "https://pubmed.ncbi.nlm.nih.gov/43047132/",
+          "value" : "43047132"
+        },
+        {
+          "kind" : "doi",
+          "url" : "https://doi.org/10.1111/jocd.71121",
+          "value" : "10.1111/jocd.71121"
+        },
+        {
+          "kind" : "pmcid",
+          "url" : "https://europepmc.org/article/PMC/PMC13504726",
+          "value" : "PMC13504726"
+        }
+      ],
+      "industryInvolvement" : "not_reported",
+      "passages" : [
+        {
+          "field" : "design",
+          "location" : {
+            "id" : "43047132",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "A 12-week double-blind, randomized placebo-controlled trial was conducted in 140 Thai participants aged 30-60 with mild-to-moderate facial wrinkles."
+        },
+        {
+          "field" : "outcomes[0]",
+          "location" : {
+            "id" : "43047132",
+            "kind" : "pubmed_abstract"
+          },
+          "quote" : "The test product group demonstrated greater improvements in skin elasticity; gross elasticity (R2), net elasticity (R5), and overall elasticity (R7) compared with placebo (p < 0.05)."
+        }
+      ],
+      "sampleSize" : 140,
+      "species" : "human",
+      "studyId" : "wisutthathum-2026",
+      "title" : "Safety and Efficacy of a Hydrolyzed Collagen Formulation (HYCOS) for Facial Skin Elasticity and Wrinkles: A Randomized, Double-Blind, Placebo-Controlled Trial."
+    }
+  ],
+  "claimId" : "collagen-oral-skin-elasticity",
+  "counts" : {
+    "against" : 0,
+    "indirect" : 3,
+    "mixed" : 0,
+    "noResults" : 0,
+    "notApplicable" : 2,
+    "nullResults" : 1,
+    "preclinical" : 1,
+    "supports" : 12,
+    "uninformative" : 4
+  },
+  "coverage" : {
+    "curatedStudies" : 23,
+    "europePmcOnlyRecordsBySource" : {
+      "AGR" : 4,
+      "PAT" : 8,
+      "PPR" : 2
+    },
+    "humanTrialRecords" : 32,
+    "note" : "23 of 95 retrieved PubMed records were extracted in detail. 18 trial records and 2 reviews were retrieved but not extracted. The assessment covers the extracted studies only: a documented sample of the literature, not a full systematic review. Europe PMC records not indexed in PubMed (patents, agricultural records, preprints) were not extracted.",
+    "pubmedRecords" : 95,
+    "retrievedPublications" : 109,
+    "screenedOut" : 2,
+    "uncuratedSynthesisRecords" : [
+      "PMID:30681787",
+      "PMID:33742704"
+    ],
+    "uncuratedTrialRecords" : [
+      "PMID:24955642",
+      "PMID:25283252",
+      "PMID:26840887",
+      "PMID:26904164",
+      "PMID:28528342",
+      "PMID:30122200",
+      "PMID:30513923",
+      "PMID:30834689",
+      "PMID:31221944",
+      "PMID:32017646",
+      "PMID:32195722",
+      "PMID:33774639",
+      "PMID:38931263",
+      "PMID:40806423",
+      "PMID:40935395",
+      "PMID:41613921",
+      "PMID:41788055",
+      "PMID:41918155"
+    ]
+  },
+  "evidenceBundleVersion" : "2026-11-29.b0a88485",
+  "excludedRecords" : [
+    {
+      "id" : "PMID:35223163",
+      "reason" : "Narrative review of oral and topical collagen without its own pooled analysis; it does not add data beyond the trials it cites."
+    },
+    {
+      "id" : "PMID:41809116",
+      "reason" : "Umbrella review that re-pools existing meta-analyses across skin, bone and muscle outcomes; the meta-analyses themselves are assessed directly to avoid counting the same trials twice."
+    }
+  ],
+  "headline" : "Mixed: 12 controlled studies report better skin elasticity than control, but 1 does not support it (Grimes DR et al. Journal of cosmetic dermatology. 2026).",
+  "highestCountedDesign" : "systematic_review_meta_analysis",
+  "limitations" : [
+    "Trial results compare the average of a treated group with a control group. They do not predict what any one person will experience.",
+    "Study extractions were proposed by an AI assistant and checked mechanically against verbatim source text; a person has not reviewed them yet."
+  ],
+  "operationalErrors" : [
+
+  ],
+  "qualifiers" : [
+    {
+      "code" : "industry_involvement",
+      "text" : "Industry involvement is reported for 1 of 12 supporting studies and was not reported or unclear for 10."
+    },
+    {
+      "code" : "small_trials",
+      "text" : "6 of 9 supporting trials enrolled fewer than 100 people or did not report their size."
+    },
+    {
+      "code" : "population_narrower",
+      "text" : "5 of 9 counted trials enrolled only women, while the claim is about adults."
+    },
+    {
+      "code" : "shorter_duration",
+      "text" : "1 counted study was shorter than the claim's time horizon."
+    },
+    {
+      "code" : "risk_of_bias",
+      "text" : "Evidence reviews report risk-of-bias concerns: The authors identified several biases in the included RCTs. The majority of included trials were rated as having a high risk of bias."
+    },
+    {
+      "code" : "no_between_group_result",
+      "text" : "4 applicable studies measured skin elasticity but reported no between-group result for it (Vleminckx S et al. Journal of cosmetic dermatology. 2024; Wang Y et al. Journal of cosmetic dermatology. 2025; Tak YJ et al. Frontiers in medicine. 2020; Evans M et al. Journal of cosmetic dermatology. 2021)."
+    },
+    {
+      "code" : "indirect_not_counted",
+      "text" : "3 studies of related products (for example multi-ingredient drinks) were listed but not counted."
+    },
+    {
+      "code" : "preclinical_not_counted",
+      "text" : "1 animal or laboratory study was found; it is not evidence of an effect in people."
+    },
+    {
+      "code" : "registrations",
+      "text" : "76 trial registrations matched the registry search; 0 have posted results. Registrations without results are not counted."
+    },
+    {
+      "code" : "coverage",
+      "text" : "23 of 95 retrieved PubMed records were extracted in detail. 18 trial records and 2 reviews were retrieved but not extracted. The assessment covers the extracted studies only: a documented sample of the literature, not a full systematic review. Europe PMC records not indexed in PubMed (patents, agricultural records, preprints) were not extracted."
+    },
+    {
+      "code" : "extraction_unreviewed",
+      "text" : "Study details were extracted by an AI assistant and checked against verbatim quotes; they have not been reviewed by a person."
+    }
+  ],
+  "registrations" : {
+    "linkedToCuratedStudies" : [
+      {
+        "foundByRegistrySearch" : true,
+        "nctId" : "NCT03505684",
+        "postedResultsOnRegistry" : false,
+        "studyId" : "tak-2020"
+      },
+      {
+        "foundByRegistrySearch" : false,
+        "nctId" : "NCT06847035",
+        "postedResultsOnRegistry" : false,
+        "studyId" : "wang-2025"
+      }
+    ],
+    "matched" : 76,
+    "note" : "Registrations are listed to show what was studied, not what was found. A registration without posted or published results is never counted as evidence.",
+    "possiblyRelevant" : [
+      {
+        "hasResults" : false,
+        "nctId" : "NCT03811756",
+        "overallStatus" : "COMPLETED",
+        "title" : "The Effect of 12-week Dietary Intake of Syrup Containing CoQ10 and Collagen on Dermis Density and Other Skin Parameters"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT04449159",
+        "overallStatus" : "COMPLETED",
+        "title" : "Efficacy of Vinh Wellness Collagen on Skin Health"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT04709588",
+        "overallStatus" : "COMPLETED",
+        "title" : "Hydrolyzed Collagen Combined With Djulis and Green Caviar Improve Skin Condition"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT04878536",
+        "overallStatus" : "COMPLETED",
+        "title" : "Efficacy Testing of Collagen Elixir"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT04996043",
+        "overallStatus" : "COMPLETED",
+        "title" : "Efficacy Testing of Collagen Peptide Drink"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT05182814",
+        "overallStatus" : "COMPLETED",
+        "title" : "Efficacy Testing of Collagen Drink on Skin Beauty and Sleep Aid"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT05235997",
+        "overallStatus" : "UNKNOWN",
+        "title" : "Placebo Controlled Efficacy Evaluation of the Hydrolyzed Collagen Peptide In Adult Females"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT05376657",
+        "overallStatus" : "COMPLETED",
+        "title" : "Evaluation of Antioxidant and Skin Beauty Effects of Cherry Collagen Drink"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT05613660",
+        "overallStatus" : "COMPLETED",
+        "title" : "A Proof of Science, Dose-Response Study to Evaluate the Safety, Efficacy of Different Dosages of Test Treatments"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT05670977",
+        "overallStatus" : "COMPLETED",
+        "title" : "Improved Skin Anti-aging Outcomes Associated With Collagen Fortified Consumption In 30 to 50-Year-old Women"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT05682092",
+        "overallStatus" : "COMPLETED",
+        "title" : "Study of Collagen Efficacy on Skin Anti-aging in 30 to 50-Year-Old Women"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT05789368",
+        "overallStatus" : "COMPLETED",
+        "title" : "Efficacy Testing of VeCollal Products"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT05988554",
+        "overallStatus" : "COMPLETED",
+        "title" : "Efficacy Testing of Hibiscus Sabdariffa Extract and Collagen Products"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT06194487",
+        "overallStatus" : "COMPLETED",
+        "title" : "Efficacy Evaluation of Collagen Drink Products"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT06306105",
+        "overallStatus" : "COMPLETED",
+        "title" : "Assessment of Anti-aging Efficacy of Marine Collagen Peptides"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT06321770",
+        "overallStatus" : "COMPLETED",
+        "title" : "Oral Supplementation With Active Collagen Peptides and Skin Health Improvement"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT06579742",
+        "overallStatus" : "UNKNOWN",
+        "title" : "A Clinical Trial to Examine the Efficacy of a Supplement to Support Healthy Hair and Skin"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT06603194",
+        "overallStatus" : "UNKNOWN",
+        "title" : "Benefit of Bovine or Marine Collagen Vs. Placebo on Skin, Hair, Nails and Whole Body Health in Healthy Adults"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT06771388",
+        "overallStatus" : "COMPLETED",
+        "title" : "Efficacy Evaluation of Avance QQ Collagen for Skin Beautification"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT06900660",
+        "overallStatus" : "COMPLETED",
+        "title" : "Evaluation of the Skin-Beautifying Effects of Collagen Drinks"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT07473037",
+        "overallStatus" : "NOT_YET_RECRUITING",
+        "title" : "Efficacy of a Combined Oral and Topical Collagen Regimen Compared to Topical Collagen or Oral Collagen Regimens in Women With Skin Ageing Signs"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT07516756",
+        "overallStatus" : "COMPLETED",
+        "title" : "Effect of Collagen Peptides on Skin Health: A Clinical Trial"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT07521423",
+        "overallStatus" : "COMPLETED",
+        "title" : "Effects of a Dietary Supplement on Collagen Production and Evaluation of Its Regenerative and Anti-Ageing Propertiess"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT07605871",
+        "overallStatus" : "COMPLETED",
+        "title" : "Effects of Oral Collagen Drinks on Human Skin"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT07746076",
+        "overallStatus" : "NOT_YET_RECRUITING",
+        "title" : "A Clinical Trial to Evaluate the Effects of Naila's Collagen Marine Plus Food Supplement on Skin Hydration, Elasticity, Fine Lines and Wrinkles, and Hair and Nail Health"
+      },
+      {
+        "hasResults" : false,
+        "nctId" : "NCT07946536",
+        "overallStatus" : "NOT_YET_RECRUITING",
+        "title" : "A Clinical Trial to Evaluate the Effects of Glow Shakes Premium Collagen Meal Replacement on Nutritional Adequacy, Body Composition, Skin Health, Satiety, and Overall Wellness in Adults Using GLP-1 or Dual-Incretin Medications for Weight Management"
+      }
+    ],
+    "withPostedResults" : 0
+  },
+  "retrieval" : {
+    "problems" : [
+
+    ],
+    "retrievedAt" : "2026-11-29T18:34:25Z",
+    "searches" : [
+      {
+        "hitCount" : 95,
+        "parameters" : {
+          "retmax" : "200",
+          "term" : "(\"collagen peptide\"[tiab] OR \"collagen peptides\"[tiab] OR \"collagen hydrolysate\"[tiab] OR \"collagen hydrolysates\"[tiab] OR \"hydrolyzed collagen\"[tiab] OR \"hydrolysed collagen\"[tiab] OR \"collagen tripeptide\"[tiab] OR \"collagen supplement\"[tiab] OR \"collagen supplementation\"[tiab] OR \"oral collagen\"[tiab]) AND skin[tiab] AND elasticity[tiab]"
+        },
+        "retrievedCount" : 95,
+        "source" : "pubmed",
+        "status" : "completed",
+        "truncated" : false
+      },
+      {
+        "hitCount" : 100,
+        "parameters" : {
+          "maxResults" : "200",
+          "query" : "(TITLE_ABS:\"collagen peptide\" OR TITLE_ABS:\"collagen peptides\" OR TITLE_ABS:\"collagen hydrolysate\" OR TITLE_ABS:\"hydrolyzed collagen\" OR TITLE_ABS:\"hydrolysed collagen\" OR TITLE_ABS:\"collagen tripeptide\" OR TITLE_ABS:\"collagen supplementation\" OR TITLE_ABS:\"oral collagen\") AND TITLE_ABS:skin AND TITLE_ABS:elasticity",
+          "resultType" : "core"
+        },
+        "retrievedCount" : 100,
+        "source" : "europepmc",
+        "status" : "completed",
+        "truncated" : false
+      },
+      {
+        "hitCount" : 76,
+        "parameters" : {
+          "maxResults" : "200",
+          "query.intr" : "collagen",
+          "query.outc" : "elasticity"
+        },
+        "retrievedCount" : 76,
+        "source" : "clinicaltrials.gov",
+        "status" : "completed",
+        "truncated" : false
+      }
+    ],
+    "status" : "completed"
+  },
+  "status" : "mixed",
+  "track2" : {
+    "citedIds" : [
+      "PMID:23949208",
+      "PMID:29949889",
+      "PMID:32009486",
+      "PMID:36516059",
+      "PMID:36916504",
+      "PMID:37822045",
+      "PMID:40518844",
+      "PMID:39075819",
+      "PMID:24131075",
+      "PMID:37432180",
+      "PMID:43047141",
+      "PMID:43047302",
+      "PMID:42342959"
+    ],
+    "mappingRule" : "Starter Track 2 verdicts are applied literally. supports/mixed -> rct_supported when at least one counted supporting study is a randomized trial or a synthesis of them, else human_uncontrolled. against/inconclusive -> contradicted (starter definition: \"Human studies exist and do not support the claim\"; an inconclusive status is still not a demonstration that the claim is false). preclinical_only -> animal_only. no_relevant_evidence_found -> no_evidence_found. claim_too_vague -> not_a_factual_claim. not_assessed -> no verdict (operational errors are never exported as no_evidence_found).",
+    "note" : "status=mixed; qualifiers=industry_involvement,small_trials,population_narrower,shorter_duration,risk_of_bias,no_between_group_result,indirect_not_counted,preclinical_not_counted,registrations,coverage,extraction_unreviewed",
+    "verdict" : "rct_supported"
+  }
+}

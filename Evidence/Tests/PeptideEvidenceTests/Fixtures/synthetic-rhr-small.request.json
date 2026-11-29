@@ -1,0 +1,420 @@
+{
+ "schemaVersion": "1.0.0",
+ "claimId": "synthetic-demo-rhr",
+ "exposure": {
+  "id": "synthetic-exposure-z",
+  "compound": {
+   "substanceId": "synthetic_compound_z",
+   "formulation": "synthetic_capsule",
+   "route": "oral",
+   "productName": "Compound Z (fictional)"
+  },
+  "startDate": "2026-10-11",
+  "endDate": null,
+  "isOngoing": true,
+  "amount": {
+   "value": 1,
+   "unit": "capsule",
+   "frequency": "daily"
+  },
+  "source": "synthetic_fixture"
+ },
+ "windows": {
+  "baseline": {
+   "start": "2026-10-01",
+   "end": "2026-10-10"
+  },
+  "followUp": {
+   "start": "2026-10-21",
+   "end": "2026-10-30"
+  }
+ },
+ "asOf": "2026-11-01",
+ "timeZoneIdentifier": "America/New_York",
+ "observations": [
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-01",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 64,
+    "unit": "count/min"
+   },
+   "start": "2026-10-01T06:00:00.000-04:00",
+   "end": "2026-10-01T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-02",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 63,
+    "unit": "count/min"
+   },
+   "start": "2026-10-02T06:00:00.000-04:00",
+   "end": "2026-10-02T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-03",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 65,
+    "unit": "count/min"
+   },
+   "start": "2026-10-03T06:00:00.000-04:00",
+   "end": "2026-10-03T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-04",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 64,
+    "unit": "count/min"
+   },
+   "start": "2026-10-04T06:00:00.000-04:00",
+   "end": "2026-10-04T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-05",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 66,
+    "unit": "count/min"
+   },
+   "start": "2026-10-05T06:00:00.000-04:00",
+   "end": "2026-10-05T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-06",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 63,
+    "unit": "count/min"
+   },
+   "start": "2026-10-06T06:00:00.000-04:00",
+   "end": "2026-10-06T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-07",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 64,
+    "unit": "count/min"
+   },
+   "start": "2026-10-07T06:00:00.000-04:00",
+   "end": "2026-10-07T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-08",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 65,
+    "unit": "count/min"
+   },
+   "start": "2026-10-08T06:00:00.000-04:00",
+   "end": "2026-10-08T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-09",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 64,
+    "unit": "count/min"
+   },
+   "start": "2026-10-09T06:00:00.000-04:00",
+   "end": "2026-10-09T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-10",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 63,
+    "unit": "count/min"
+   },
+   "start": "2026-10-10T06:00:00.000-04:00",
+   "end": "2026-10-10T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-21",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 60,
+    "unit": "bpm"
+   },
+   "start": "2026-10-21T06:00:00.000-04:00",
+   "end": "2026-10-21T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-22",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 59,
+    "unit": "bpm"
+   },
+   "start": "2026-10-22T06:00:00.000-04:00",
+   "end": "2026-10-22T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-23",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 61,
+    "unit": "bpm"
+   },
+   "start": "2026-10-23T06:00:00.000-04:00",
+   "end": "2026-10-23T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-24",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 60,
+    "unit": "bpm"
+   },
+   "start": "2026-10-24T06:00:00.000-04:00",
+   "end": "2026-10-24T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-25",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 58,
+    "unit": "bpm"
+   },
+   "start": "2026-10-25T06:00:00.000-04:00",
+   "end": "2026-10-25T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-26",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 60,
+    "unit": "bpm"
+   },
+   "start": "2026-10-26T06:00:00.000-04:00",
+   "end": "2026-10-26T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-27",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 61,
+    "unit": "bpm"
+   },
+   "start": "2026-10-27T06:00:00.000-04:00",
+   "end": "2026-10-27T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-28",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 59,
+    "unit": "bpm"
+   },
+   "start": "2026-10-28T06:00:00.000-04:00",
+   "end": "2026-10-28T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-29",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 60,
+    "unit": "bpm"
+   },
+   "start": "2026-10-29T06:00:00.000-04:00",
+   "end": "2026-10-29T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  },
+  {
+   "sampleId": "synthetic-small-rhr-2026-10-30",
+   "metric": "resting_heart_rate",
+   "value": {
+    "kind": "quantity",
+    "value": 60,
+    "unit": "bpm"
+   },
+   "start": "2026-10-30T06:00:00.000-04:00",
+   "end": "2026-10-30T06:00:00.000-04:00",
+   "source": {
+    "sourceId": "synthetic.fixture.watch",
+    "name": "SYNTHETIC Watch"
+   },
+   "provenance": {
+    "origin": "synthetic_fixture",
+    "recordedTimeZone": "America/New_York"
+   }
+  }
+ ],
+ "accessBoundaries": {},
+ "policy": {
+  "minCoveredDays": 7
+ }
+}
