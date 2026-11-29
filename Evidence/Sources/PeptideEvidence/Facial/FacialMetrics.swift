@@ -10,8 +10,9 @@ public struct FacialMetricValues: Codable, Sendable, Equatable {
     /// deep (W*.016-.045) lightness bands fall more than 1.5 levels below the local mean,
     /// weighted by the wrinkle zones (other skin at half weight), hair excluded.
     public var wrinkleIndex: Double
-    /// critic `severity`: share of wrinkle-zone area (hair excluded) whose crease depth
-    /// -(mid + 0.7 deep) exceeds 4 levels (about 1.6 L*).
+    /// critic `severity` (round 7): share of wrinkle-zone area (hair excluded) whose crease depth
+    /// -(mid + 0.7 deep) exceeds 4 levels (about 1.6 L*), raised in proportion where local
+    /// contrast exceeds 0.13 (strong light on dark skin no longer reads as maximal severity).
     public var wrinkleAreaFraction: Double
     /// critic `rough`: rms of the W*.0015-.008 lightness band on hair-free skin.
     public var roughnessIndex: Double
@@ -133,13 +134,24 @@ enum FacialMetricsComputer {
         let masks = hairMasks(lightness: lab.L, fine: f, mid: m, skin: sk, W: W, mode: hairMode)
         let zrh = zr.combined(with: masks.crease, *)
 
+        // critic.py round 7: the area threshold rises with local contrast, 4 x max(1, c / 0.13), where
+        // c = rms(L - b3) over W*.045 / max(b3, 20) and b3 = L blurred at W*.045 (= L - f - m - d).
+        var hp2 = Plane(width: f.width, height: f.height)
+        for i in 0..<f.count {
+            let hp = f.values[i] + m.values[i] + d.values[i]
+            hp2.values[i] = hp * hp
+        }
+        let spread = ImageFilters.gaussianBlur(hp2, sigma: W * 0.045)
+
         var creaseMap = Plane(width: f.width, height: f.height)
         var deepMask = Plane(width: f.width, height: f.height)
         var spots = Plane(width: f.width, height: f.height)
         for i in 0..<f.count {
             let mi = m.values[i], di = d.values[i]
             creaseMap.values[i] = max(-mi - 1.5, 0) + 0.7 * max(-di - 1.5, 0)
-            deepMask.values[i] = (-mi - 0.7 * di) > 4 ? 1 : 0
+            let b3 = lab.L.values[i] - f.values[i] - mi - di
+            let c = spread.values[i].squareRoot() / max(b3, 20)
+            deepMask.values[i] = (-mi - 0.7 * di) > 4 * max(1, c / 0.13) ? 1 : 0
             spots.values[i] = max(-mi - 3, 0)
         }
         let crease = ImageFilters.weightedMean(creaseMap, zrh)
