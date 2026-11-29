@@ -4,7 +4,7 @@ Usage, contracts and rules are in [README.md](README.md). The newest work comes 
 
 ## Branch `feature/facial-measurements` (2026-11-29): skin metrics from check-in photos
 
-Based on `main` at `5d50b19`. Fetch on the host: `git fetch sandbox-peptide.hack feature/facial-measurements`. Details are in README › "Facial measurements from check-in photos".
+Based on `main` at `5d50b19`; checked against `main` at `a33f37c` (2026-11-29): merges without conflicts (`project.yml` auto-merges the display-name change with the HealthKit entitlement), and the merged tree passes every check below. Fetch on the host: `git fetch sandbox-peptide.hack feature/facial-measurements`. Details are in README › "Facial measurements from check-in photos".
 
 ### Commits
 
@@ -32,11 +32,12 @@ Based on `main` at `5d50b19`. Fetch on the host: `git fetch sandbox-peptide.hack
 | `swift test` | 133 XCTest cases, 0 failures (36 of them new for photos: 23 core, 13 comparison and storage) |
 | Package in Swift 6 language mode | builds clean |
 | `uv run pytest` (pipeline) | 49 passed with the local abstract text; 40 passed and 9 skipped (they need `fetch-sources`) in a fresh clone without it |
-| critic.py parity (`tools/facial_parity.py parity`) | all four metrics within 0.21% on the 18 validation photos |
+| critic.py parity (`tools/facial_parity.py parity`) | all four metrics within 0.5% on the 18 validation photos (worst 0.44% with critic.py round 7 from `a33f37c`; the wrinkle area follows its contrast-normalised threshold) |
 | Monotonicity (synthetic, 5 crease depths) | wrinkle index and area rise with every step under the crease-safe mask (critic's per-photo mask fails it) |
 | `facial-demo` (SYNTHETIC) | 12 photos: 9 measured, a smiling and a blurred photo rejected with reasons, a back-camera photo excluded; literature "not assessed: 262 records retrieved"; personal result −0.25 (−28.8%), clear, framed as a description not a cause |
 | App screen (`ClaimEvidenceView.swift`) | type-checked against SwiftUI/SwiftData/HealthKit stand-ins (an injected error is caught); not built with Xcode |
 | Photo reader (`ApplePhotoReader.swift`) | type-checked against ImageIO/Vision/CoreGraphics stand-ins written from Apple's documentation: 0 errors, 0 warnings; 16 deliberately broken copies all fail there. Review fixes applied: landmarks are matched to a face only within a quarter face width, pixel memory is read inside the context's lifetime, and the primary image index is used for HEIF. Later: `CGContext(...bitmapInfo: UInt32)` is deprecated from iOS 27.3; switch to `CGBitmapInfo` once the minimum Xcode has that overload |
+| Merged with `main` `a33f37c` (scratch copy) | 133 Swift tests pass; pipeline 49 passed and `check` OK; parity as above; XcodeGen 2.46.0 regenerates the merged project, Info.plist and entitlements byte for byte; the app screen type-checks against the merged sources |
 | Fresh clone of the branch | `git clone` of the branch: 133 Swift tests pass, pipeline 40 passed / 9 skipped, `facial-demo` gives the same result |
 
 ### Not verified here (needs the Mac)
