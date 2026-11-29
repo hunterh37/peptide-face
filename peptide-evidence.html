@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PeptideEvidence, the scientific evidence and personal observation engine for Pepsimulation.">
+<meta name="theme-color" content="#0d0e13">
+<link rel="icon" href="data:,">
+<title>PeptideEvidence | Pepsimulation</title>
+<style>
+/* The lab palette keeps metadata quiet and uses cyan for actions and geometry. */
+:root {
+  color-scheme: dark;
+  --bg: #0d0e13;
+  --panel: #11141b;
+  --deep: #0a0c11;
+  --ink: #e7ecf2;
+  --muted: #a6aebb;
+  --quiet: #929dac;
+  --cyan: #a2ddf1;
+  --line: #292e38;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.68 "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 max(12px, calc((100vw - 1240px) / 2));
+  border-inline: 1px solid #20242d;
+  pointer-events: none;
+}
+a { color: inherit; }
+a:focus-visible, input:focus-visible + label, summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+.wrap { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
+header { border-bottom: 1px solid #1d2129; }
+header nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.brand, .nav-links, .lab-link { font: .8rem/1.5 var(--mono); }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.brand-context, .nav-links, .lab-link { color: var(--quiet); }
+.mark {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #8bcde5;
+  border-radius: 50%;
+  position: relative;
+  margin-right: 4px;
+}
+.mark::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--cyan);
+  transform: rotate(45deg);
+  inset: 5px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: clamp(12px, 2.5vw, 34px); }
+.nav-links a, .lab-link { text-decoration: none; }
+.nav-links a:hover, .lab-link:hover { color: var(--cyan); }
+.lab-link { border: 1px solid var(--line); padding: 5px 9px; }
+.hero {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+  padding-block: clamp(55px, 7vw, 100px);
+}
+.kicker, .caption, .meta {
+  font: .8rem/1.5 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.kicker { color: var(--quiet); margin: 0 0 15px; }
+h1, h2, h3, p, figure { margin: 0; }
+h1 { font-size: clamp(3.3rem, 7.5vw, 7.2rem); line-height: .94; letter-spacing: -.062em; font-weight: 440; }
+h1 span { display: block; }
+.lede { margin-top: 24px; max-width: 46ch; color: var(--muted); font-size: clamp(1.04rem, 1.5vw, 1.16rem); }
+.index { display: grid; border-top: 1px solid var(--line); margin-top: 26px; }
+.index a { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.index a:hover { color: var(--cyan); }
+.leader { flex: 1; border-bottom: 1px dotted #434d5a; }
+.index small { font: .72rem/1.5 var(--mono); color: var(--quiet); }
+.figure { overflow: hidden; border: 1px solid var(--line); background: var(--deep); }
+.figure-head, .figure figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 11px 14px; }
+.figure-head { border-bottom: 1px solid var(--line); }
+.figure .caption, .figure figcaption { color: var(--quiet); font: .74rem/1.55 var(--mono); }
+.figure-head .caption:first-child { color: var(--cyan); }
+.figure figcaption { border-top: 1px solid var(--line); }
+canvas { width: 100%; height: auto; display: block; }
+.section { padding-block: 60px; border-top: 1px solid var(--line); }
+h2 { font-size: clamp(2.05rem, 4.2vw, 3.5rem); line-height: 1.07; letter-spacing: -.05em; font-weight: 460; }
+.intro { max-width: 68ch; margin-top: 14px; color: var(--muted); }
+.demo { background: #0b0d12; }
+.scenarios { border: 0; padding: 0; margin: 25px 0 0; min-width: 0; }
+.scenarios legend { padding: 0; margin-bottom: 10px; font: .83rem/1.5 var(--mono); color: var(--quiet); }
+.scenarios input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.scenarios label {
+  display: inline-block;
+  padding: 9px 12px;
+  margin: 0 5px 10px 0;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  background: var(--panel);
+  font: .85rem/1.45 var(--mono);
+}
+.scenarios label:hover { border-color: #6a92a4; }
+.scenarios input:checked + label { background: #182830; color: var(--cyan); border-color: #558095; }
+.case { display: none; margin-top: 10px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
+#collagen:checked ~ #case-collagen, #wrinkles:checked ~ #case-wrinkles, #heart:checked ~ #case-heart { display: block; }
+.case-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; background: #141820; }
+.case-head h3 { font-size: 1.15rem; font-weight: 540; }
+.case-head .meta, .result .meta { color: var(--cyan); }
+.results, .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.result, .stat { padding: 19px; border-inline-end: 1px solid var(--line); }
+.result:last-child, .stat:last-child { border-inline-end: 0; }
+.result .meta { margin: 0; letter-spacing: 0; text-transform: none; }
+.result strong { display: block; font-size: 1.15rem; font-weight: 560; margin: 7px 0; }
+.result p, .note { color: var(--muted); }
+.note { margin-top: 14px; max-width: 79ch; }
+.columns { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-top: 25px; }
+.card { background: var(--panel); border: 1px solid var(--line); padding: 22px; }
+.card h3 { font-size: 1.35rem; font-weight: 520; letter-spacing: -.025em; margin-bottom: 10px; }
+.card p, .card li { color: var(--muted); }
+.card p + p { margin-top: 12px; }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; list-style: none; padding: 0; margin: 17px 0; }
+.flow li { background: #111b23; border: 1px solid #30434e; padding: 9px; color: var(--cyan); font: .77rem/1.45 var(--mono); }
+details { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 13px; }
+summary { cursor: pointer; color: var(--cyan); font: .85rem/1.5 var(--mono); }
+details ul { padding-left: 21px; margin: 9px 0; }
+.evidence { margin-top: 16px; }
+.verify { background: var(--deep); }
+.stats { margin-top: 25px; border: 1px solid var(--line); background: var(--panel); }
+.stat strong { display: block; color: var(--cyan); font: 400 clamp(1.75rem, 5vw, 3.85rem)/1.15 var(--mono); letter-spacing: -.055em; }
+.stat span { display: block; margin-top: 5px; color: var(--muted); }
+footer { padding-block: 22px; border-top: 1px solid var(--line); font: .8rem/1.5 var(--mono); color: var(--quiet); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.skip { position: absolute; top: 6px; left: 6px; transform: translateY(-150%); padding: 8px; background: var(--panel); z-index: 1; }
+.skip:focus { transform: none; }
+@media (max-width: 800px) {
+  .hero, .columns { grid-template-columns: 1fr; }
+  .hero { gap: 30px; }
+  .figure { max-width: 620px; }
+  .section { padding-block: 45px; }
+}
+@media (max-width: 560px) {
+  body::before { inset-inline: 6px; }
+  .wrap { width: calc(100% - 32px); }
+  header nav { flex-wrap: wrap; gap: 8px; padding-block: 12px; }
+  .nav-links { order: 3; flex-basis: 100%; gap: 16px; }
+  .index a { gap: 7px; }
+  .results { grid-template-columns: 1fr; }
+  .result { border-inline-end: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; }
+  .result:last-child { border-bottom: 0; }
+  .stat { padding: 10px 7px; }
+  .stat span { font-size: .8rem; }
+  .flow { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true"></span> peptide evidence <span class="brand-context">/ lab</span></a>
+<div class="nav-links"><a href="#demo">claim demo</a><a href="#methods">methods</a><a href="#verification">verification</a></div>
+<a class="lab-link" href="https://albusxiao.dev/">albus xiao / lab</a>
+</nav></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="headline">
+<div><p class="kicker">Pepsimulation / Project demo</p>
+<h1 id="headline">Peptide<span>Evidence</span></h1>
+<p class="lede">PeptideEvidence checks what studies support, what your data can measure, and what changed between baseline and follow-up.</p>
+<nav class="index" aria-label="Project sections">
+<a href="#demo"><span>claim demo</span><span class="leader" aria-hidden="true"></span><small>three assessments</small></a>
+<a href="#methods"><span>methods</span><span class="leader" aria-hidden="true"></span><small>photos &amp; health data</small></a>
+<a href="#verification"><span>verification</span><span class="leader" aria-hidden="true"></span><small>tests &amp; limits</small></a>
+</nav></div>
+<figure class="figure">
+<div class="figure-head"><span class="caption">Facial measurement</span><span class="caption">Schematic</span></div>
+<canvas id="mesh" width="1000" height="704" role="img" aria-label="Illustrative facial mesh with markers at the forehead, around the eyes, and on the cheeks.">Illustrative facial measurement regions at the forehead, around the eyes, and on the cheeks.</canvas>
+<figcaption><span>Illustrative facial geometry</span><span>On-device analysis</span></figcaption>
+</figure>
+</section>
+
+<section class="section demo" id="demo" aria-labelledby="demo-title"><div class="wrap">
+<p class="kicker">Interactive demo</p>
+<h2 id="demo-title">Three questions for every claim</h2>
+<p class="intro">Switch examples to see how literature, measurement fit, and personal observations can lead to different answers for the same claim.</p>
+<fieldset class="scenarios">
+<legend>Choose a claim</legend>
+<input type="radio" name="claim" id="collagen" aria-controls="case-collagen" checked><label for="collagen">Collagen &amp; elasticity</label>
+<input type="radio" name="claim" id="wrinkles" aria-controls="case-wrinkles"><label for="wrinkles">Facial wrinkles</label>
+<input type="radio" name="claim" id="heart" aria-controls="case-heart"><label for="heart">Resting heart rate</label>
+<article class="case" id="case-collagen" aria-labelledby="collagen-title">
+<div class="case-head"><h3 id="collagen-title">Does oral collagen improve skin elasticity?</h3><span class="meta">Literature example</span></div>
+<div class="results">
+<div class="result"><h4 class="meta">What did studies find?</h4><strong>Mixed evidence</strong><p>Extracted findings were checked against source materials. Independent human review is pending.</p></div>
+<div class="result"><h4 class="meta">Can the data measure it?</h4><strong>No direct measurement</strong><p>Ordinary photos and Apple Health records do not directly measure skin elasticity.</p></div>
+<div class="result"><h4 class="meta">What changed?</h4><strong>Comparison unavailable</strong><p>A baseline and follow-up comparison requires a compatible elasticity measurement.</p></div>
+</div></article>
+<article class="case" id="case-wrinkles" aria-labelledby="wrinkles-title">
+<div class="case-head"><h3 id="wrinkles-title">Did facial wrinkle measurements change?</h3><span class="meta">Synthetic photo example</span></div>
+<div class="results">
+<div class="result"><h4 class="meta">What did studies find?</h4><strong>Not assessed</strong><p>Wrinkle literature was retrieved and still awaits curation.</p></div>
+<div class="result"><h4 class="meta">Can the data measure it?</h4><strong>Photo-derived proxy</strong><p>The wrinkle index is a computational proxy. The comparison uses photos that pass quality and compatibility checks.</p></div>
+<div class="result"><h4 class="meta">What changed?</h4><strong>−28.8% wrinkle index</strong><p>The synthetic demo measured 9 photos, rejected 2, and excluded 1.</p></div>
+</div></article>
+<article class="case" id="case-heart" aria-labelledby="heart-title">
+<div class="case-head"><h3 id="heart-title">Did resting heart rate change?</h3><span class="meta">Synthetic data · Fictional compound</span></div>
+<div class="results">
+<div class="result"><h4 class="meta">What did studies find?</h4><strong>Fictional claim</strong><p>This example demonstrates how a comparison is reported for an invented compound.</p></div>
+<div class="result"><h4 class="meta">Can the data measure it?</h4><strong>Direct measurement fit</strong><p>Resting heart rate records match the outcome being compared.</p></div>
+<div class="result"><h4 class="meta">What changed?</h4><strong>−8.1% in the median</strong><p>The synthetic median went from 62.1 bpm at baseline to 57.1 bpm at follow-up.</p></div>
+</div></article>
+</fieldset>
+<p class="note">The comparison considers coverage, variability, and measurement compatibility. An observed change leaves causation unresolved.</p>
+</div></section>
+
+<section class="section wrap" id="methods" aria-labelledby="methods-title">
+<p class="kicker">Methods</p><h2 id="methods-title">How observations become comparable</h2>
+<div class="columns">
+<article class="card">
+<h3>Facial measurement</h3>
+<p>Apple Vision locates facial landmarks. ImageIO reads capture metadata, and a portable Swift pipeline normalizes geometry and extracts measurements.</p>
+<ol class="flow" aria-label="Facial measurement steps"><li>Find landmarks</li><li>Check quality</li><li>Align geometry</li><li>Extract metrics</li></ol>
+<p>Quality gates reject unsuitable captures, including smiles, blur, and poor lighting. Longitudinal comparisons use compatible photos with at least three usable photo days on each side of the selected date.</p>
+<details><summary>View the six measurements</summary><ul><li>Wrinkle index and wrinkle area</li><li>Roughness and blotchiness indices</li><li>Skin lightness and photo sharpness</li></ul><p>A crease-safe hair mask helps prevent deepening creases from being masked out across photo sessions.</p></details>
+</article>
+<article class="card">
+<h3>Apple Health and local privacy</h3>
+<p>With permission, the native app can read resting heart rate, sleep, and step count. Access is optional and read-only.</p>
+<p>Incremental imports handle duplicates, deleted or revised samples, time zones, and overlapping sleep records.</p>
+<p>Personal photos and health records are processed and stored on the device with protected local storage and deletion controls. This web demo uses embedded examples and requests no device data.</p>
+</article></div>
+<article class="card evidence"><h3>Claim-specific literature</h3><p>The preparation pipeline retrieves research from PubMed, Europe PMC, and ClinicalTrials.gov. It deduplicates papers, links trial registrations to publications, and checks extracted quotes, numbers, and citations against source materials. Assessment matches studies to the compound, formulation, route, population, endpoint, and duration. Retrieval failures stay distinct from an absence of evidence. A versioned evidence bundle supports offline use.</p></article>
+</section>
+<section class="section verify" id="verification" aria-labelledby="verification-title"><div class="wrap">
+<p class="kicker">Engineering verification</p><h2 id="verification-title">Recorded test results</h2>
+<div class="stats">
+<div class="stat"><strong>133</strong><span>Swift tests passed</span></div>
+<div class="stat"><strong>49</strong><span>Python tests passed with the research source cache</span></div>
+<div class="stat"><strong>0.44%</strong><span>Maximum parity deviation across 18 validation photos</span></div>
+</div>
+<p class="note">Parity measures agreement between implementations. Clinical validation of the facial indices, native iOS testing, and live HealthKit imports remain unverified in the project handoff.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Albus Xiao / PeptideEvidence</span><a href="#top">Back to top</a></div></footer>
+<script>
+const canvas = document.querySelector('#mesh');
+const ctx = canvas.getContext('2d');
+ctx.scale(2, 2);
+const width = 500;
+const height = 352;
+const glow = ctx.createRadialGradient(250, 163, 5, 250, 163, 250);
+glow.addColorStop(0, '#182c37');
+glow.addColorStop(1, '#0a0c11');
+ctx.fillStyle = glow;
+ctx.fillRect(0, 0, width, height);
+function line(points, color, weight = 1) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = weight;
+  ctx.beginPath();
+  points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.stroke();
+}
+for (let x = 10; x < width; x += 24) line([[x, 0], [x, height]], '#9ccee418');
+for (let y = 8; y < height; y += 24) line([[0, y], [width, y]], '#9ccee418');
+
+const profile = [[48, 31], [59, 62], [78, 83], [103, 94], [127, 95], [153, 94], [180, 92], [208, 85], [233, 73], [257, 61], [280, 45], [298, 22], [303, 6]];
+const rows = profile.map(([y, radius], row) => Array.from({length: 19}, (_, i) => {
+  const angle = (i - 9) * Math.PI / 18;
+  const x = 250 + radius * Math.sin(angle);
+  const z = Math.cos(angle);
+  const nose = 13 * Math.exp(-((x - 250) ** 2) / 200 - ((y - 187) ** 2) / 850);
+  return [x, y + 10 * (1 - z) * Math.sin(row / 2) + nose];
+}));
+rows.forEach((row, j) => {
+  line(row, '#93d6f095');
+  if (j === 0) return;
+  row.forEach((point, i) => {
+    line([rows[j - 1][i], point], '#8dc9e180');
+    if (i) line([rows[j - 1][i - 1], point], '#8dc9e12d');
+  });
+});
+function feature(points, color = '#c7e8f5') {
+  line(points, color, 1.15);
+  line(points.map(([x, y]) => [500 - x, y]), color, 1.15);
+}
+feature([[176,144],[191,138],[205,139],[224,146]]);
+feature([[177,160],[189,153],[204,153],[220,162],[207,168],[192,169],[177,160]]);
+feature([[241,156],[238,181],[229,200],[236,207],[247,208]]);
+feature([[220,239],[235,232],[244,233],[250,235]]);
+feature([[220,239],[236,246],[250,247]]);
+function marker(x, y, route, label, tx, ty) {
+  line([[x, y], ...route], '#85ddff');
+  ctx.beginPath();
+  ctx.arc(x, y, 4, 0, Math.PI * 2);
+  ctx.fillStyle = '#b1eaff';
+  ctx.shadowColor = '#8edbfa';
+  ctx.shadowBlur = 12;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.font = '13px monospace';
+  ctx.fillStyle = '#e2efff';
+  ctx.fillText(label, tx, ty);
+}
+marker(255, 105, [[314, 70], [373, 70]], 'Forehead', 380, 74);
+marker(187, 161, [[134, 144], [89, 144]], 'Eye area', 17, 148);
+marker(304, 210, [[359, 233], [398, 233]], 'Cheek', 405, 237);
+</script>
+</body>
+</html>
