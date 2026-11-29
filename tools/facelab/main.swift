@@ -26,6 +26,8 @@ if let geo {
     let e = CGRect(x: 0, y: 0, width: cg.width, height: cg.height)
     if let m = FaceCore.context.createCGImage(geo.mask, from: e) { save(m, "\(name)_mask.png", png: true) }
     if let z = FaceCore.context.createCGImage(geo.zones, from: e) { save(z, "\(name)_zones.png", png: true) }
+    let g: [String: Double] = ["W": geo.width, "h": Double(cg.height), "j1x": geo.jowls.0.x, "j1y": geo.jowls.0.y, "j2x": geo.jowls.1.x, "j2y": geo.jowls.1.y]
+    try? JSONSerialization.data(withJSONObject: g).write(to: out.appendingPathComponent("\(name)_geo.json"))
 }
 for t in Timepoint.standard {
     save(FaceCore.render(cg, geometry: geo, profile: profile, weeks: t.weeks), "\(name)_\(pid)_w\(Int(t.weeks.rounded())).jpg")
