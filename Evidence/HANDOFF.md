@@ -78,7 +78,7 @@ None of these could run in this sandbox (no macOS, Xcode, simulator or device). 
 
 1. **Build the app** on a Mac with Xcode per `notes/CONTEXT.md` (`~/.claude/scripts/buildq -- xcodebuild … -derivedDataPath …`, one build): `xcodegen generate`, then `xcodebuild -project PeptideFace.xcodeproj -scheme PeptideFace -destination 'generic/platform=iOS Simulator' build`. First compile of `ClaimEvidenceView.swift` and of the HealthKit adapter against the real SDK.
 2. `cd Evidence && swift test` on macOS (compiles the HealthKit adapter natively; tests do not call HealthKit).
-3. **Enable the HealthKit capability** (README › "Enabling the HealthKit capability"), regenerate, and install on an iPhone with Health data. Without it, "Connect Apple Health" reports that Health could not be connected. That is expected, and it is also what currently happens on `main`.
+3. **Install on an iPhone with Health data**, or use the iOS Simulator after adding a few samples in its Health app. The HealthKit capability is enabled again (README › "HealthKit capability"). On a build without it, "Connect Apple Health" reports that Health could not be connected.
 4. **On device**, with a watch that records resting heart rate and sleep:
    1. Grant all three types: tap Check-in › Apple Health › "Connect Apple Health" and check the per-type sample counts. The collagen claim screen deliberately does not offer Health access, because Health data cannot measure skin elasticity.
    2. Deny all: expect "no accessible data", not an error.
@@ -100,7 +100,7 @@ None of these could run in this sandbox (no macOS, Xcode, simulator or device). 
 
 ## Pre-existing issues found (not caused by this work)
 
-- **HealthKit entitlement.** It was removed in `5661d9e`, so the original `HealthStore.connect()` could not read Health on `main` either. It was left as is because enabling it is the team's call; the fix is documented in the README.
+- **HealthKit entitlement.** It was removed in `5661d9e`, so `HealthStore.connect()` could not read Health on `main`. Hunter confirmed the removal was an accident; branch `feature/facial-measurements` restores it (README › "HealthKit capability").
 - **Outdated notes.** `notes/HANDOFF.md` says the Xcode project is not committed; it is (since `f1617c7`).
 - **No tests or CI.** The repository has no test target or CI, so there was no app baseline to run. The baseline established was that XcodeGen 2.46.0 regenerates the committed project byte for byte.
 - **Placeholder data.** `peptides.json` has placeholder "probabilities" and effect strengths (already noted in `notes/HANDOFF.md`). This subsystem does not use them and never produces probabilities.

@@ -202,20 +202,23 @@ Daily values (one per calendar day, missing days stay missing, never zero):
 - **Local protection.** Data is stored in `Application Support/PeptideEvidence/{observations,exposures}.json`, written atomically with `.completeFileProtection` and excluded from backups. Nothing is logged or sent. `LocalPersonalData.removeAll()` and the screen's "Delete imported Health data" remove the app's copies only; Apple Health is untouched.
 - **Not implemented:** HRV. No current claim needs it. If added, keep the SDNN definition and its milliseconds unit.
 
-### Enabling the HealthKit capability
+### HealthKit capability
 
-Commit `5661d9e` ("Drop HealthKit entitlement for dev install") deliberately removed the entitlement so a teammate could install the app. This subsystem leaves that decision in place. Without the entitlement, the permission request fails and the app shows "Apple Health could not be connected…". Literature checks, the synthetic demo and all tests still work.
-
-To enable live Health access, add the capability back in `project.yml` and regenerate:
+The app target has the HealthKit capability again. Commit `5661d9e` ("Drop HealthKit entitlement for dev install") removed it by accident (Hunter confirmed this on 2026-11-29). The restore puts back exactly what that commit removed, in `project.yml`:
 
 ```yaml
     entitlements:
       path: App/PeptideFace.entitlements
       properties:
         com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
 ```
 
-Then run `xcodegen generate`. Apple lists HealthKit as available to free and paid developer accounts. The removed version also set `com.apple.developer.healthkit.access: []`, which is only for clinical records and is not needed here. `NSHealthShareUsageDescription` is already set. Do not add `healthkit` to `UIRequiredDeviceCapabilities`: Health is optional.
+`App/PeptideFace.entitlements` is the file XcodeGen 2.46.0 generates from that, identical to the version before `5661d9e`. The empty `healthkit.access` list is the default Xcode adds: it requests no clinical records. The project file does not change, because the entitlements path was already set.
+
+- `NSHealthShareUsageDescription` is set. Do not add `healthkit` to `UIRequiredDeviceCapabilities`: Health is optional.
+- Apple lists HealthKit as available to free and paid developer accounts. If a device install fails on this capability, fix the team in Xcode's Signing & Capabilities rather than removing the entitlement again.
+- Without the capability (for example on a build from before the restore), the permission request fails and the app shows "Apple Health could not be connected…". Literature checks, the synthetic demo and all tests work either way.
 
 ## Connecting your storage and UI
 
