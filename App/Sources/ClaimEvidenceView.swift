@@ -79,7 +79,7 @@ struct ClaimEvidenceView: View {
                 photoMeasurements.deleteAll()
             }
         } message: {
-            Text("Deletes imported Health data and photo measurements stored by PeptideFace on this iPhone. Your photos and Apple Health are not changed.")
+            Text("Deletes imported Health data and photo measurements stored by this app on this iPhone. Your photos and Apple Health are not changed.")
         }
     }
 }
