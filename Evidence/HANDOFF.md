@@ -1,8 +1,68 @@
-# Handoff: claim evidence, Apple Health, evidence-to-observation comparison
+# Handoff: claim evidence, Apple Health, photo measurements, evidence-to-observation comparison
 
-Branch `feature/claim-evidence-health`. Usage, contracts and rules are in [README.md](README.md).
+Usage, contracts and rules are in [README.md](README.md). The newest work comes first.
 
-## What was built
+## Branch `feature/facial-measurements` (2026-11-29): skin metrics from check-in photos
+
+Based on `main` at `5d50b19`. Fetch on the host: `git fetch sandbox-peptide.hack feature/facial-measurements`. Details are in README › "Facial measurements from check-in photos".
+
+### Commits
+
+| Commit | Step |
+|---|---|
+| `8e152a6` | Restore the HealthKit entitlement removed by accident in `5661d9e` (exactly what it removed; the project file is unchanged) |
+| `30b3ce0` | Facial measurement core: gates, standardisation, zones, critic.py metrics, EXIF time and camera; parity tool |
+| `04ea7cb` | iPhone photo reader (ImageIO + Vision) |
+| `5f39933` | Record store and comparison rules for photo metrics; CLI `facial-demo` |
+| `2650e46` | Collagen and facial wrinkles claim: retrieved, not curated; uncurated claims report "not assessed" |
+| `40287bb` | Evidence check screen: measure check-in photos, per-photo results, gating by data type |
+
+### What a demo can show
+
+1. **On the phone:** Peptides › Collagen › Evidence check › the wrinkle claim › "Measure my check-in photos". Each photo is measured on the device and listed as measured (with its wrinkle index) or not used (with the reason and how to retake it). With a start date and at least 3 photo days on each side, the personal result compares the two periods; otherwise it says what is missing.
+   - Quick setup for a live demo: photos imported from the Library keep their EXIF capture dates. Import 3 or more older selfies taken on different days and 3 or more recent ones, all from the same phone's front camera, and set the start date between them. In-app camera photos are dated when they are taken, so they can only build the period from today onwards.
+   - The elasticity claim still shows "cannot be measured" for photos and Health: that is the expected, honest result.
+2. **Offline fallback:** `swift run peptide-evidence facial-demo`: SYNTHETIC rendered faces through the whole chain (gates, metrics, camera-setup rule, comparison with the claim).
+3. **Parity:** `uv run tools/facial_parity.py parity`: Hunter's critic.py functions and the Swift metrics on the 18 validation photos.
+
+### Verification run here (Linux arm64, Swift 6.0.3)
+
+| Check | Result |
+|---|---|
+| `swift test` | 133 XCTest cases, 0 failures (36 of them new for photos: 23 core, 13 comparison and storage) |
+| Package in Swift 6 language mode | builds clean |
+| `uv run pytest` (pipeline) | 49 passed with the local abstract text; 40 passed and 9 skipped (they need `fetch-sources`) in a fresh clone without it |
+| critic.py parity (`tools/facial_parity.py parity`) | all four metrics within 0.21% on the 18 validation photos |
+| Monotonicity (synthetic, 5 crease depths) | wrinkle index and area rise with every step under the crease-safe mask (critic's per-photo mask fails it) |
+| `facial-demo` (SYNTHETIC) | 12 photos: 9 measured, a smiling and a blurred photo rejected with reasons, a back-camera photo excluded; literature "not assessed: 262 records retrieved"; personal result −0.25 (−28.8%), clear, framed as a description not a cause |
+| App screen (`ClaimEvidenceView.swift`) | type-checked against SwiftUI/SwiftData/HealthKit stand-ins (an injected error is caught); not built with Xcode |
+| Photo reader (`ApplePhotoReader.swift`) | compiles to nothing on Linux; a type-check against ImageIO/Vision/CoreGraphics stand-ins was still running at this commit (result in the next commit or the session report) |
+| Fresh clone of the branch | `git clone` of the branch: 133 Swift tests pass, pipeline 40 passed / 9 skipped, `facial-demo` gives the same result |
+
+### Not verified here (needs the Mac)
+
+1. **Build the app.** `main` now depends on the local package `../HumanHD` (Hunter's Mac: `~/Dev/HumanHD`), which is not in the repository. Anyone without that folder cannot build `main` or this branch until it is committed, vendored or made optional. XcodeGen also refuses to generate without it. Then build per `notes/CONTEXT.md` (buildq, one build). First native compile of `ApplePhotoReader.swift` and the new `ClaimEvidenceView.swift` code.
+2. **Real photos:** take 3 or more check-in photos with the in-app camera following the on-screen guidance, measure them, and confirm they are accepted; take one smiling, one blurred and one with flash and confirm each is rejected with the right reason. Then check repeatability: 3 photos in a row should give wrinkle indices within a few percent of each other. The gate thresholds are provisional and should be tuned on these photos.
+3. **HealthKit in the Simulator:** add a few samples in the Simulator's Health app, then Check-in › Connect Apple Health.
+4. **Speed:** measuring takes roughly 0.5–1 s per photo on a recent iPhone (estimate: 0.27 s of analysis on one Linux arm64 core plus decoding and Vision).
+
+### Cut this round (demo deadline)
+
+- Literature curation for the wrinkle claim: it is retrieved and listed, reported as "not assessed", never as "no evidence". Grading it needs study extraction with verified quotes (the elasticity claim's process).
+- The export package for a later server analysis (records are already export-ready: pseudonymous id, no images or geometry); consent screen and upload.
+- A side-by-side view of the earliest and latest photo (the Library's Compare already exists).
+- Reported effect sizes from papers shown as context next to personal changes.
+
+### Field agreements to request
+
+- `CheckInPhoto` has no source field, so an imported photo without EXIF time is dated by when it was added. Either add `source` ("camera" / "library") and `capturedAt`, or keep the camera's metadata when saving (`info[.mediaMetadata]` from `UIImagePickerController` written with `CGImageDestination`). Both are in Hunter's files (`Models.swift`, `LibraryView.swift`, `CameraPicker.swift`).
+- `PeptidesView` theme: `Theme.swift` has hand-written project IDs from the reskin; the next `xcodegen generate` replaces them with generated ones (harmless).
+
+---
+
+## Earlier branch `feature/claim-evidence-health`
+
+### What was built
 
 | Part | Where |
 |---|---|

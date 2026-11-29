@@ -29,17 +29,20 @@ public enum ApplePhotoReader {
         }
     }
 
-    /// Decode, read metadata and detect faces.
+    /// Decode, read metadata and detect faces. Runs in its own autorelease pool so a batch of
+    /// full-resolution photos never holds more than one decoded image and its Vision buffers.
     public static func read(_ data: Data) throws -> Output {
-        guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-              CGImageSourceGetCount(source) > 0 else { throw ReadError.unreadable }
-        let meta = metadata(from: source)
-        guard let upright = uprightImage(source, metadata: meta), let rgb = rgb8(upright) else {
-            throw ReadError.unreadable
+        try autoreleasepool {
+            guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+                  CGImageSourceGetCount(source) > 0 else { throw ReadError.unreadable }
+            let meta = metadata(from: source)
+            guard let upright = uprightImage(source, metadata: meta), let rgb = rgb8(upright) else {
+                throw ReadError.unreadable
+            }
+            let faces: [DetectedFace]
+            do { faces = try detectFaces(upright) } catch { throw ReadError.faceDetectionFailed(String(describing: error)) }
+            return Output(image: rgb, faces: faces, metadata: meta)
         }
-        let faces: [DetectedFace]
-        do { faces = try detectFaces(upright) } catch { throw ReadError.faceDetectionFailed(String(describing: error)) }
-        return Output(image: rgb, faces: faces, metadata: meta)
     }
 
     /// Measure one photo end to end.

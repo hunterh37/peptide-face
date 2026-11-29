@@ -3,7 +3,7 @@
 This folder is the PeptideFace subsystem that answers three separate questions about a specific peptide claim:
 
 1. **Literature assessment.** What do the retrieved studies establish about this exact claim (compound, formulation, route, endpoint, population, time horizon)?
-2. **Measurement compatibility.** Can the person's available observations (Apple Health: resting heart rate, sleep, steps) measure the claim's endpoint at all?
+2. **Measurement compatibility.** Can the person's available observations (check-in photos measured on the phone; Apple Health: resting heart rate, sleep, steps) measure the claim's endpoint at all?
 3. **Personal observation.** What changed in the person's own data over the chosen period, described rather than explained?
 
 The three answers are never merged into a score, a "works / doesn't work" label, or a probability.
@@ -14,11 +14,14 @@ Everything personal runs on the phone. Only public research retrieval (developme
 Evidence/
   Package.swift                    Swift package "PeptideEvidence" (iOS 17+/macOS 13+, builds and tests on Linux)
   Sources/PeptideEvidence/         contracts, assessment, aggregation, analysis, local store, import logic
+    Facial/                        skin metrics from one check-in photo (portable, tested on Linux)
+      Apple/                       ImageIO + Vision photo reader (compiled only on Apple platforms)
     HealthKit/                     HealthKit adapter (compiled only where HealthKit exists)
     Resources/evidence-bundle.json versioned offline evidence bundle (public data, generated)
   Sources/peptide-evidence/        command-line demo / export tool
   Tests/PeptideEvidenceTests/      XCTest suite + synthetic fixtures
   pipeline/                        Python (uv) evidence retrieval, curation checks, bundle builder
+  tools/facial_parity.py           checks the facial metrics against docs/validation/critic.py (uv run)
   docs/                            example outputs (JSON)
   HANDOFF.md                       status, verification evidence, remaining native checks
 ```
@@ -31,12 +34,15 @@ Requirements: Swift 5.9+ (Xcode 15+ on macOS, or a Swift toolchain on Linux) and
 
 ```bash
 cd Evidence
-swift test                                  # 90 tests: contracts, assessment, aggregation, import logic
+swift test                                  # contracts, assessment, aggregation, import, facial measurement
 swift run peptide-evidence demo             # the four offline demonstrations
 swift run peptide-evidence assess collagen-oral-skin-elasticity [--json]
 swift run peptide-evidence compare Tests/PeptideEvidenceTests/Fixtures/synthetic-rhr-small.request.json [--json]
 swift run peptide-evidence track2           # starter-compatible Track 2 JSONL
 swift run peptide-evidence validate-bundle
+swift run peptide-evidence facial-demo      # SYNTHETIC check-in photos -> wrinkle claim comparison
+swift run peptide-evidence facial-synthetic depth=0.8 smile=0.2   # measure one SYNTHETIC face, see the gates
+uv run tools/facial_parity.py parity        # critic.py's own functions (OpenCV) vs the Swift metrics
 
 cd pipeline
 uv sync                                     # pinned starter clients + pytest
@@ -220,6 +226,38 @@ The app target has the HealthKit capability again. Commit `5661d9e` ("Drop Healt
 - Apple lists HealthKit as available to free and paid developer accounts. If a device install fails on this capability, fix the team in Xcode's Signing & Capabilities rather than removing the entitlement again.
 - Without the capability (for example on a build from before the restore), the permission request fails and the app shows "Apple Health could not be connected…". Literature checks, the synthetic demo and all tests work either way.
 
+## Facial measurements from check-in photos (`Facial/`)
+
+The main personal data for skin claims. Each check-in photo is measured on the phone; the result is a set of indices with a capture time, not a picture.
+
+**Pipeline for one photo** (`FacialAnalyzer.analyze`, deterministic):
+
+1. Read (`ApplePhotoReader`): decode upright at full resolution, convert to sRGB (iPhone photos are Display P3), read EXIF/TIFF capture time, offset, camera, lens and flash. GPS is never read. Vision finds faces, landmarks and head pose.
+2. Gates, each with a reason and how to fix it (`FacialQualityCode`): one face (smaller background faces ignored), landmarks found, face at least 600 px wide, face inside the frame, head roll ≤ 15°, yaw ≤ 12°, pitch ≤ 15°, eyes open, mouth closed, not smiling, no flash, highlight and shadow clipping ≤ 5%, cheek lighting imbalance ≤ 25%, sharpness ≥ 0.22, skin coverage ≥ 60%. The thresholds are PROVISIONAL engineering values; the skin lightness floor is low (L* 12) so dark skin in ordinary light is never rejected for its tone.
+3. Standardise: rotate so the eyes are level, scale the face box to 600 px (area downsampling plus a Gaussian pre-filter), crop with a margin wider than every blur.
+4. Zones, mirroring `FaceCore.geometry(for:)` (Hunter's What-if engine): skin outline with eyes, lips and brows removed, colour gate from the cheeks, wrinkle zones (forehead, glabella, crow's feet, under-eye, nasolabial, perioral; nose removed).
+5. Metrics, defined as in `docs/validation/critic.py` (OpenCV 8-bit Lab units; band blurs are fractions of face width W):
+
+| Metric (`MetricID`) | Definition | Use |
+|---|---|---|
+| `facial_wrinkle_index` | critic `crease`: how far the mid (W·0.0035–0.016) and deep (W·0.016–0.045) lightness bands fall more than 1.5 levels below the local mean; wrinkle zones count fully, other skin half | proxy for wrinkle endpoints |
+| `facial_wrinkle_area` | critic `severity`: share of wrinkle-zone area with crease depth −(mid + 0.7·deep) > 4 levels | context |
+| `facial_roughness_index` | critic `rough`: rms of the W·0.0015–0.008 band on hair-free skin | proxy for roughness endpoints |
+| `facial_blotchiness_index` | critic `blotch`: √(mid + deep band energy of a and b) + dark-spot term | proxy for tone evenness |
+| `photo_skin_lightness`, `photo_sharpness` | mean skin L*; fine-to-mid detail around the eyes | capture conditions only |
+
+**One deliberate deviation from critic.py.** critic computes its hair mask once on the control render and reuses it for every time point. Computed per photo, the same test also hides deep creases, so a crease that becomes shallower can raise the index: on synthetic faces the critic-masked index fell from 0.91 to 0.68 as creases deepened. The two wrinkle metrics therefore use a crease-safe mask (critic's test only where the fine band dominates the mid band, times a darkness gate that removes hair edges, nostrils and deep shadow). It reproduces critic's values where critic is well behaved (0.26 vs 0.24, 0.71 vs 0.77) and stays monotonic beyond. Roughness keeps critic's mask.
+
+**Verification.** `tools/facial_parity.py parity` runs critic.py's own functions (extracted with `ast`, so it follows the current file) with OpenCV on all 18 validation photos (6 subjects × before, control, collagen w26) and compares them with the Swift CLI: every metric agrees within 0.21%. Per-pixel 8-bit Lab differs by at most 2 levels (OpenCV uses interpolated tables). Unit tests check the OpenCV kernel, borders and Lab values, rasterised areas, that each metric rises with what it claims to measure and not the others, stability under 9° roll and 1.5× scale, every gate, and EXIF parsing. Speed: about 0.27 s per photo on one Linux arm64 core in release mode, before decoding and Vision.
+
+**What photos cannot measure.** Elasticity, firmness, hydration and dermal density need contact instruments (Cutometer, corneometer, ultrasound). The elasticity claim stays "cannot be measured" with photos.
+
+**Capture time and camera.** Capture time is EXIF DateTimeOriginal with its offset (`exif_original`). Photos taken with the in-app camera are re-encoded by `UIImage.jpegData` and carry no EXIF time; they use `CheckInPhoto.date`, the moment the app saved them (`app_record_date`, labelled in the UI). An imported photo whose file lost its metadata cannot yet be told apart from an in-app photo (see field agreements below). The camera setup (make, model, lens, 35 mm focal length) becomes a hashed key; photos are compared only within the main setup.
+
+**Comparison rules** (photo metrics, `ObservationAnalyzer`): day value = median of that day's accepted photos from the main camera setup (several photos at one check-in reduce noise but count as one day); each period needs at least 3 such days; a change is clear only if it exceeds 10% of the baseline median and half the baseline interquartile range; periods whose photos differ by more than 6 L* in skin lightness or 25% in sharpness are "not comparable" rather than compared. Literature effect sizes are not placed next to personal changes, and What-if predictions are never shown beside measured values.
+
+**Storage** (`FacialMeasurementStore`): `Application Support/PeptideEvidence/facial-measurements.json`, one record per photo (scores, gate results, capture time and source, camera setup, algorithm and app version, a random participant id kept in `participant.json`), complete file protection, excluded from backup. Re-measuring replaces a record; records of deleted photos are removed; `LocalPersonalData.removeAll()` deletes both files. No image, landmark coordinates or other face geometry is stored, and there is no network code. A later server upload would need consent and its own review.
+
 ## Connecting your storage and UI
 
 - **Literature only:** `try ClaimComparisonEngine.bundled().assessLiterature(claimId:)`. Bundle claims for a substance come from `engine.bundle.claims(forSubstance:)`.
@@ -261,16 +299,17 @@ The app does not yet store which peptide a person takes or since when. Until it 
   Values computed by code (days from weeks) are labelled as computed. No person has reviewed these extractions yet (`humanReviewed: false`).
 - **Build.** `pe-pipeline build` is deterministic: same inputs produce the same bytes. The version is `<retrieval date>.<content hash>`, and `check` fails when the committed bundle is stale.
 - **Adding a claim:**
-  1. Add it to `data/claims.json` with its searches.
-  2. Run `retrieve`, then `screen`/`show` to read the records.
-  3. Add extractions with quotes to `data/curation/<id>.json`.
+  1. Add it to `data/claims.json` with its searches and `"curation": "not_started"`.
+  2. Run `retrieve`, then `screen`/`show` to read the records. Built now, the claim reports literature "not assessed: N records retrieved, not yet extracted and reviewed", never "no relevant evidence found".
+  3. Add extractions with quotes to `data/curation/<id>.json` and set `"curation": "curated"` (the build refuses a claim marked not started that already has extractions).
   4. Run `check`, then `build`, then commit the snapshot, curation and bundle. `.cache/` is never committed.
+- **Current claims:** `collagen-oral-skin-elasticity` (curated, 23 studies), `collagen-oral-facial-wrinkles` (retrieved 2026-11-29: PubMed 85, Europe PMC 94, ClinicalTrials.gov 83; 102 publications after deduplication; not yet curated), `collagen-vague-skin-health` (too vague, no retrieval). Photo endpoints: `skin_wrinkles`, `skin_roughness` and `skin_tone_unevenness` (expressed as unevenness so that lower is better for both the endpoint and its blotchiness proxy; the analyzer compares the claim's direction with the raw change).
 
 ## Privacy summary
 
-- Personal data (observations, exposure dates) never leaves the device. There is no backend, analytics, or LLM call on personal data, and none of it is written to logs or crash metadata.
+- Personal data (observations, photo measurements, exposure dates) never leaves the device. There is no backend, analytics, or LLM call on personal data, and none of it is written to logs or crash metadata.
 - Research retrieval sends only public search terms.
 - Fixtures and demos are synthetic and labelled as such.
-- The cache is protected, excluded from backups, and deletable from the app.
+- The cache is protected, excluded from backups, and deletable from the app. Photos are measured on the phone; only indices are stored, never the image or face geometry.
 
 *Informational only. Not medical advice.*
