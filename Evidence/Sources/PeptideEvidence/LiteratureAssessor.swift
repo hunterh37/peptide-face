@@ -18,7 +18,9 @@ import Foundation
 ///     Publication counts never decide the status: one informative non-supporting study is
 ///     enough to make it "mixed", and many supporting ones do not make it "supports" alone.
 ///  4. Operational state. Failed or missing retrieval gives "not_assessed", never
-///     "no_relevant_evidence_found". Absence of evidence is only reported after a completed search.
+///     "no_relevant_evidence_found". So does a claim whose retrieved records nobody has extracted
+///     yet (curation "not_started"), even after a completed search. Absence of evidence is only
+///     reported after a completed search whose records were curated.
 public struct LiteratureAssessor: Sendable {
     public let bundle: EvidenceBundle
 
@@ -35,13 +37,15 @@ public struct LiteratureAssessor: Sendable {
         }
         return assess(claim: claim.spec, retrieval: claim.retrieval, studies: bundle.studies(for: claim),
                       registrations: claim.registrations, coverage: claim.coverage,
-                      excludedRecords: claim.excludedRecords)
+                      excludedRecords: claim.excludedRecords, curation: claim.curationStatus)
     }
 
     /// Assess any claim against an explicit set of studies (used for synthetic claims and tests).
+    /// `curation` other than `.curated` means the studies were never extracted: "not assessed".
     public func assess(claim: ClaimSpec, retrieval: RetrievalRecord, studies: [StudyRecord],
                        registrations: RegistrationSummary? = nil, coverage: Coverage? = nil,
-                       excludedRecords: [ExcludedRecord] = []) -> LiteratureAssessment {
+                       excludedRecords: [ExcludedRecord] = [],
+                       curation: CurationStatus = .curated) -> LiteratureAssessment {
         if !claim.assessable {
             let first = claim.vaguenessReasons.first ?? "It names no checkable outcome."
             var a = base(claim.id, .claimTooVague, retrieval, headline: "Too vague to check. \(first)")
@@ -66,6 +70,10 @@ public struct LiteratureAssessor: Sendable {
                                operational: ["No retrieval snapshot for this claim."])
         case .completed, .partial:
             break
+        }
+        if curation != .curated {
+            return notCurated(claimId: claim.id, retrieval: retrieval, registrations: registrations,
+                              coverage: coverage)
         }
         guard let endpointRef = claim.endpoint, let endpoint = bundle.endpoint(endpointRef.endpointId) else {
             return notAssessed(claimId: claim.id, retrieval: retrieval,
@@ -126,11 +134,7 @@ public struct LiteratureAssessor: Sendable {
         } else {
             status = .inconclusive
         }
-        if retrieval.status == .partial {
-            let detail = retrieval.searches.filter { $0.status != "completed" || $0.truncated }
-                .map { "\($0.source): \($0.error ?? ($0.truncated ? "results truncated" : $0.status))" }
-            operational.append(contentsOf: (detail + retrieval.problems).map { "Partial retrieval - \($0)" })
-        }
+        operational.append(contentsOf: partialRetrievalDetails(retrieval))
 
         let qualifiers = makeQualifiers(claim: claim, endpoint: endpoint, appraisals: appraisals, counted: counted,
                                         usingIndirect: usingIndirect, retrieval: retrieval,
@@ -404,6 +408,45 @@ public struct LiteratureAssessor: Sendable {
         a.operationalErrors = operational
         a.track2 = track2(status: .notAssessed, counted: [], qualifiers: [])
         return a
+    }
+
+    /// Retrieval ran but no record has been extracted or reviewed. Zero curated studies says
+    /// nothing about the claim, so this is "not assessed", never "no relevant evidence found".
+    func notCurated(claimId: String, retrieval: RetrievalRecord, registrations: RegistrationSummary?,
+                    coverage: Coverage?) -> LiteratureAssessment {
+        let total = retrieval.searches.reduce(0) { $0 + $1.retrievedCount }
+        let reason = total > 0
+            ? "\(total) \(plural(total, "record was", "records were")) retrieved for this claim but \(plural(total, "has", "have")) not been extracted and reviewed yet."
+            : "The searches returned no records and the claim has not been curated, so absence of evidence has not been confirmed."
+        var a = notAssessed(claimId: claimId, retrieval: retrieval, reason: reason,
+                            operational: partialRetrievalDetails(retrieval))
+        if retrieval.status == .partial {
+            a.qualifiers.append(.init(code: "retrieval_partial",
+                                      text: "Evidence retrieval was incomplete, so relevant studies may be missing."))
+        }
+        let perSource = retrieval.searches.map { "\($0.source) \($0.retrievedCount)" }.joined(separator: ", ")
+        var distinct: [String] = []
+        if let c = coverage {
+            distinct.append("\(c.retrievedPublications) \(plural(c.retrievedPublications, "publication", "publications"))")
+        }
+        if let r = registrations {
+            distinct.append("\(r.matched) trial \(plural(r.matched, "registration", "registrations"))")
+        }
+        let deduplicated = distinct.isEmpty ? "" : " After removing duplicates: \(distinct.joined(separator: " and "))."
+        a.qualifiers.append(.init(code: "not_curated",
+                                  text: "Records retrieved per source: \(perSource).\(deduplicated) None has been extracted or reviewed, so no study result is reported for this claim."))
+        a.registrations = registrations
+        a.coverage = coverage
+        a.limitations = ["Retrieved records are not evidence until they are extracted and reviewed; nothing is concluded from them in either direction."]
+        a.track2 = track2(status: .notAssessed, counted: [], qualifiers: a.qualifiers)
+        return a
+    }
+
+    func partialRetrievalDetails(_ retrieval: RetrievalRecord) -> [String] {
+        guard retrieval.status == .partial else { return [] }
+        let detail = retrieval.searches.filter { $0.status != "completed" || $0.truncated }
+            .map { "\($0.source): \($0.error ?? ($0.truncated ? "results truncated" : $0.status))" }
+        return (detail + retrieval.problems).map { "Partial retrieval - \($0)" }
     }
 }
 

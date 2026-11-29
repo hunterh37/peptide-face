@@ -138,6 +138,22 @@ public enum RetrievalStatus: String, Codable, Sendable {
     }
 }
 
+/// Whether a claim's retrieved records have been extracted into study records (pipeline `curation`).
+public enum CurationStatus: String, Codable, Sendable {
+    /// Records were retrieved but none has been extracted or reviewed. The literature is
+    /// "not assessed": zero curated studies is not a finding about the claim.
+    case notStarted = "not_started"
+    /// Studies were extracted for this claim; the assessment rules apply.
+    case curated
+    /// A state this app version does not know. Treated as not curated.
+    case unknown
+
+    public init(from decoder: Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+        self = CurationStatus(rawValue: raw) ?? .unknown
+    }
+}
+
 public enum MetricRoleKind: String, Codable, Sendable {
     /// The observation measures the endpoint itself.
     case direct
@@ -256,11 +272,16 @@ public struct BundleClaim: Hashable, Codable, Sendable, Identifiable {
     public var assessable: Bool
     public var vaguenessReasons: [String]
     public var isSynthetic: Bool
+    /// As written by the pipeline. Absent from bundles built before the field existed; those
+    /// shipped only curated claims, so a missing value reads as `.curated` (see `curationStatus`).
+    public var curation: CurationStatus?
     public var retrieval: RetrievalRecord
     public var studyIds: [String]
     public var excludedRecords: [ExcludedRecord]
     public var coverage: Coverage?
     public var registrations: RegistrationSummary?
+
+    public var curationStatus: CurationStatus { curation ?? .curated }
 
     public var spec: ClaimSpec {
         ClaimSpec(id: id, text: text, compound: compound, endpoint: endpoint, population: population,

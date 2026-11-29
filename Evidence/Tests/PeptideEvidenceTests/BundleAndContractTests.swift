@@ -34,6 +34,55 @@ final class BundleAndContractTests: XCTestCase {
         XCTAssertEqual(claim.retrieval.searches.map(\.source), ["pubmed", "europepmc", "clinicaltrials.gov"])
     }
 
+    func testWrinkleClaimIsDefinedButNotCurated() throws {
+        let b = try bundled()
+        let claim = try XCTUnwrap(b.claim("collagen-oral-facial-wrinkles"))
+        XCTAssertEqual(claim.compound, collagenOral)
+        XCTAssertEqual(claim.endpoint, EndpointRef(endpointId: "skin_wrinkles", claimedDirection: .decrease))
+        XCTAssertEqual(claim.timeHorizon?.minDays, 56)
+        XCTAssertEqual(claim.timeHorizon?.maxDays, 84)
+        XCTAssertEqual(claim.curation, .notStarted)
+        XCTAssertTrue(claim.studyIds.isEmpty)
+        XCTAssertEqual(claim.retrieval.searches.map(\.source), ["pubmed", "europepmc", "clinicaltrials.gov"])
+        XCTAssertEqual(b.claim("collagen-oral-skin-elasticity")?.curationStatus, .curated)
+    }
+
+    func testSkinEndpointsGivePhotoMetricsTheirRoles() throws {
+        let b = try bundled()
+        func roles(_ id: String) throws -> [String: MetricRoleKind] {
+            let e = try XCTUnwrap(b.endpoint(id), id)
+            return Dictionary(uniqueKeysWithValues: e.metricRoles.map { ($0.metricId, $0.role) })
+        }
+        let wrinkles = try XCTUnwrap(b.endpoint("skin_wrinkles"))
+        XCTAssertEqual(wrinkles.label, "Facial wrinkles")
+        XCTAssertEqual(wrinkles.improvementDirection, .decrease)
+        XCTAssertEqual(try roles("skin_wrinkles"), ["facial_wrinkle_index": .proxy, "facial_wrinkle_area": .context,
+                                                    "facial_roughness_index": .context])
+        XCTAssertEqual(try roles("skin_roughness"), ["facial_roughness_index": .proxy])
+        XCTAssertEqual(try roles("skin_tone_unevenness"), ["facial_blotchiness_index": .proxy])
+        // A photo index is never the study endpoint itself.
+        for id in ["skin_wrinkles", "skin_roughness", "skin_tone_unevenness"] {
+            XCTAssertFalse(try XCTUnwrap(b.endpoint(id)).metricRoles.contains { $0.role == .direct }, id)
+        }
+        let elasticity = try XCTUnwrap(b.endpoint("skin_elasticity"))
+        XCTAssertTrue(elasticity.metricRoles.isEmpty)
+        XCTAssertTrue(elasticity.notMeasurableExplanation?.contains("Photos cannot measure it") ?? false)
+        XCTAssertTrue(elasticity.notMeasurableExplanation?.contains("Cutometer") ?? false)
+    }
+
+    func testBundlesWithoutTheCurationFieldStillLoad() throws {
+        let data = try PEJSON.encoder().encode(try bundled())
+        var object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        var claims = try XCTUnwrap(object["claims"] as? [[String: Any]])
+        XCTAssertTrue(claims.contains { $0["curation"] as? String == "not_started" })
+        for i in claims.indices { claims[i].removeValue(forKey: "curation") }
+        object["claims"] = claims
+        let old = try EvidenceBundle.decode(JSONSerialization.data(withJSONObject: object))
+        // Older bundles shipped only curated claims.
+        XCTAssertTrue(old.claims.allSatisfy { $0.curation == nil && $0.curationStatus == .curated })
+        XCTAssertEqual(try JSONDecoder().decode([CurationStatus].self, from: Data(#"["in_review"]"#.utf8)), [.unknown])
+    }
+
     func testUnsupportedSchemaIsRejected() throws {
         var b = try bundled()
         b.schemaVersion = "2.0.0"

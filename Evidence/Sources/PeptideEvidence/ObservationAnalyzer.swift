@@ -323,7 +323,12 @@ public enum ObservationAnalyzer {
     }
 
     /// One decimal, rounding half away from zero, so every rendering of a value agrees.
+    /// Values below 2 in magnitude (photo indices) get up to two decimals, trailing zeros trimmed.
     static func format(_ x: Double) -> String {
+        if abs(x) < 2 {
+            let r2 = (x * 100).rounded() / 100
+            if r2 != (r2 * 10).rounded() / 10 { return String(format: "%.2f", r2) }
+        }
         let r = (x * 10).rounded() / 10
         if r == r.rounded() && abs(r) < 1e9 { return String(Int(r)) }
         return String(format: "%.1f", r)

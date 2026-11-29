@@ -12,7 +12,76 @@
         "Other instrument-based viscoelasticity measurements on facial or forearm skin"
       ],
       "metricRoles": [],
-      "notMeasurableExplanation": "Studies measure skin elasticity with an instrument applied to the skin, usually in a clinic. No Apple Health data type measures skin mechanics, so resting heart rate, sleep or step data cannot show whether skin elasticity changed."
+      "notMeasurableExplanation": "Studies measure skin elasticity with a suction or torsion device applied to the skin, such as a Cutometer, usually in a clinic. No Apple Health data type measures skin mechanics, so resting heart rate, sleep or step data cannot show whether skin elasticity changed. Photos cannot measure it either: a photo shows the skin surface, not how the skin stretches and recoils."
+    },
+    {
+      "id": "skin_wrinkles",
+      "label": "Facial wrinkles",
+      "category": "skin_topography",
+      "unit": null,
+      "improvementDirection": "decrease",
+      "measurementMethods": [
+        "3D skin surface topography (fringe-projection or stereo imaging such as PRIMOS or Antera 3D, or Visioscan skin surface imaging), reporting wrinkle depth, volume or surface parameters",
+        "Standardised facial image analysis (for example VISIA), reporting wrinkle counts or scores",
+        "Expert visual grading of wrinkles against a photographic or descriptive scale"
+      ],
+      "metricRoles": [
+        {
+          "metricId": "facial_wrinkle_index",
+          "role": "proxy",
+          "rationale": "Crease energy in the wrinkle zones of standardised iPhone photos taken with one camera setup. It is an index, not wrinkle depth or volume measured by 3D skin topography, so it stands in for the endpoint without measuring it."
+        },
+        {
+          "metricId": "facial_wrinkle_area",
+          "role": "context",
+          "rationale": "Share of the wrinkle-zone area with visible creases in the same photos. Shown next to the result to explain it, never used as the result."
+        },
+        {
+          "metricId": "facial_roughness_index",
+          "role": "context",
+          "rationale": "Fine surface texture in the same photos. Shown next to the result to explain it, never used as the result."
+        }
+      ],
+      "notMeasurableExplanation": null
+    },
+    {
+      "id": "skin_roughness",
+      "label": "Skin roughness",
+      "category": "skin_topography",
+      "unit": null,
+      "improvementDirection": "decrease",
+      "measurementMethods": [
+        "3D skin surface topography (PRIMOS, Antera 3D) or skin surface imaging (Visioscan), reporting roughness parameters such as Ra or Rz",
+        "Profilometry of silicone skin replicas"
+      ],
+      "metricRoles": [
+        {
+          "metricId": "facial_roughness_index",
+          "role": "proxy",
+          "rationale": "Fine-texture energy in standardised iPhone photos taken with one camera setup. It is an index, not a roughness parameter measured by skin topography, so it stands in for the endpoint without measuring it."
+        }
+      ],
+      "notMeasurableExplanation": null
+    },
+    {
+      "id": "skin_tone_unevenness",
+      "label": "Skin tone unevenness (blotches, spots, redness)",
+      "category": "skin_pigmentation",
+      "unit": null,
+      "improvementDirection": "decrease",
+      "measurementMethods": [
+        "Standardised facial image analysis (for example VISIA spots, brown spots or red areas)",
+        "Colorimetry or spectrophotometry (for example melanin and erythema indices)",
+        "Expert visual grading of pigmentation or redness"
+      ],
+      "metricRoles": [
+        {
+          "metricId": "facial_blotchiness_index",
+          "role": "proxy",
+          "rationale": "Colour blotchiness and dark spots in standardised iPhone photos taken with one camera setup; lower is more even, the same direction as this endpoint. It is an index, not a colorimeter or VISIA measurement, so it stands in for the endpoint without measuring it."
+        }
+      ],
+      "notMeasurableExplanation": null
     },
     {
       "id": "skin_hydration",
