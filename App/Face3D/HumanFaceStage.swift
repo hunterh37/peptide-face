@@ -73,6 +73,9 @@ final class HumanFaceStage {
         e.model?.materials = [m]
     }
 
+    /// Drops live-render textures (keys >= 1000) after a peptide change.
+    func clearLive() { cache = cache.filter { $0.key < 1000 } }
+
     /// Head center in root space (camera framing).
     var headCenter: SIMD3<Float> {
         guard let ch = character, let a = FaceTransfer.anchors(ch.body.skeleton) else { return SIMD3(0, 1.6, 0) }

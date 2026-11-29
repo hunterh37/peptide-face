@@ -91,23 +91,27 @@ struct EvidenceTag: View {
 struct UnderlineTabs<T: Hashable>: View {
     let items: [(T, String)]
     @Binding var selection: T
+    @Namespace private var underline
 
     var body: some View {
         HStack(spacing: 0) {
             ForEach(items.indices, id: \.self) { i in
                 let value = items[i].0
                 let on = value == selection
-                Button { selection = value } label: {
+                Button { withAnimation(.snappy(duration: 0.3)) { selection = value } } label: {
                     Text(items[i].1)
                         .font(.subheadline.weight(on ? .semibold : .regular))
                         .foregroundStyle(on ? Color.ink : Color.muted)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                         .overlay(alignment: .bottom) {
-                            Rectangle().fill(on ? Color.ink : .clear).frame(height: 2)
+                            if on {
+                                Rectangle().fill(Color.ink).frame(height: 2)
+                                    .matchedGeometryEffect(id: "underline", in: underline)
+                            }
                         }
                 }
-                .buttonStyle(.plain)
+                .plainHover()
             }
         }
         .overlay(alignment: .bottom) { Rectangle().fill(Color.rule).frame(height: 1) }
@@ -123,5 +127,25 @@ struct PrimaryButtonStyle: ButtonStyle {
             .padding(.vertical, 14)
             .background(Capsule().fill(Color.ink))
             .opacity(configuration.isPressed ? 0.8 : 1)
+    }
+}
+
+extension View {
+    /// Screen ground: paper on iOS, window glass on visionOS.
+    @ViewBuilder func screenBackground() -> some View {
+        #if os(visionOS)
+        self
+        #else
+        background(Color.paper.ignoresSafeArea())
+        #endif
+    }
+
+    /// Plain button style with gaze highlight on visionOS.
+    @ViewBuilder func plainHover() -> some View {
+        #if os(visionOS)
+        buttonStyle(.plain).hoverEffect(.highlight)
+        #else
+        buttonStyle(.plain)
+        #endif
     }
 }

@@ -1,28 +1,39 @@
 import SwiftUI
 import SwiftData
 
+#if os(iOS)
 @main
+#endif
 struct PeptideFaceApp: App {
     var body: some Scene {
-        WindowGroup { LaunchGate() }
+        WindowGroup { LaunchGate().seedDemoPhotos() }
             .modelContainer(for: [CheckInPhoto.self, SurveyEntry.self])
     }
 }
 
 struct RootView: View {
     @AppStorage("seenDataPromise") private var seenDataPromise = false
+    @State private var nav = AppNav.shared
     var body: some View {
-        TabView {
-            LibraryView().tabItem { Label("Library", systemImage: "photo.on.rectangle") }
-            PeptidesView().tabItem { Label("Peptides", systemImage: "list.number") }
-            EvidenceView().tabItem { Label("Evidence", systemImage: "checkmark.shield") }
-            CheckInView().tabItem { Label("Check-in", systemImage: "checklist") }
+        TabView(selection: $nav.tab) {
+            LibraryView().tabItem { Label("Home", systemImage: "face.smiling") }.tag(0)
+            PeptidesView().tabItem { Label("Peptides", systemImage: "list.number") }.tag(1)
+            EvidenceView().tabItem { Label("Evidence", systemImage: "checkmark.shield") }.tag(2)
+            CheckInView().tabItem { Label("Check-in", systemImage: "checklist") }.tag(3)
         }
         .tint(.ink)
         .sheet(isPresented: Binding(get: { !seenDataPromise }, set: { if !$0 { seenDataPromise = true } })) {
             DataPromiseSheet()
         }
     }
+}
+
+/// Tab and Home push state, driven by demo routes.
+@Observable @MainActor
+final class AppNav {
+    static let shared = AppNav()
+    var tab = 0
+    var whatIf: Peptide?
 }
 
 // MARK: - Launch
@@ -251,5 +262,208 @@ enum FaceMesh {
             }
         }
         return pts
+    }
+}
+
+// MARK: - Loading
+
+/// Face build loader: particles converge from a scattered cloud into the head mesh,
+/// the source photo dissolves into them, a beam sweeps and landmarks lock.
+struct FaceBuildLoader: View {
+    var photo: UIImage? = nil
+    var stage: String = "Building face"
+    var opaque: Bool = true
+    var steps: [String] = ["SAMPLING PIXELS", "FINDING LANDMARKS", "FITTING MESH", "APPLYING PEPTIDE MODEL", "RENDERING"]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var start = Date()
+
+    private static let mesh = FaceMesh.build()
+    private static let seeds: [(SIMD3<Double>, Double)] = mesh.indices.map { i in
+        let a = hash(i, 1) * 2 * .pi, b = acos(2 * hash(i, 2) - 1), r = 1.6 + hash(i, 3) * 1.4
+        let dir = SIMD3(sin(b) * cos(a), cos(b), sin(b) * sin(a))
+        return (dir * r, hash(i, 4))
+    }
+    private let bg = Color(red: 0.035, green: 0.035, blue: 0.031)
+    private let fg = Color(red: 0.953, green: 0.945, blue: 0.918)
+    private let beam = Color(red: 0.56, green: 0.78, blue: 0.60)
+
+    static func hash(_ i: Int, _ k: Int) -> Double {
+        let v = sin(Double(i) * 12.9898 + Double(k) * 78.233) * 43758.5453
+        return v - floor(v)
+    }
+
+    var body: some View {
+        TimelineView(.animation(paused: reduceMotion)) { tl in
+            let t = reduceMotion ? 3.0 : tl.date.timeIntervalSince(start)
+            ZStack {
+                if opaque { bg }
+                if let photo {
+                    Color.clear.overlay {
+                        Image(uiImage: photo).resizable().scaledToFill()
+                            .grayscale(1)
+                            .blur(radius: min(12, t * 8))
+                            .opacity(max(0, 0.55 - t * 0.4))
+                    }
+                    .clipped()
+                }
+                Canvas { ctx, size in draw(ctx, size, t) }
+                VStack(spacing: 6) {
+                    Spacer()
+                    Text(stage.uppercased())
+                        .font(.system(size: 13, weight: .black, design: .serif)).kerning(2)
+                        .foregroundStyle(fg)
+                    HStack(spacing: 8) {
+                        Text(steps[Int(t / 0.9) % steps.count])
+                        Text(String(format: "%02d%%", Int(99 * (1 - exp(-t / 2.5)))))
+                            .monospacedDigit().foregroundStyle(beam)
+                    }
+                    .font(.system(size: 9, weight: .medium, design: .monospaced))
+                    .foregroundStyle(fg.opacity(0.55))
+                }
+                .padding(.bottom, 14)
+            }
+        }
+        .clipShape(.rect(cornerRadius: 14))
+        .onAppear { start = Date() }
+        .accessibilityElement()
+        .accessibilityLabel(stage)
+        .accessibilityAddTraits(.updatesFrequently)
+    }
+
+    private func draw(_ ctx: GraphicsContext, _ size: CGSize, _ t: Double) {
+        let center = CGPoint(x: size.width / 2, y: size.height * 0.44)
+        let scale = min(size.width * 0.36, size.height * 0.30)
+        let yaw = t * 0.6 + sin(t * 0.9) * 0.3, pitch = sin(t * 0.5) * 0.08
+        let cy = cos(yaw), sy = sin(yaw), cp = cos(pitch), sp = sin(pitch)
+        let beamY = 1.2 - 2.4 * ((t * 0.55).truncatingRemainder(dividingBy: 1))
+        let light = SIMD3<Double>(-0.4, 0.5, 0.77)
+        var assembled = 0.0
+
+        func project(_ p: SIMD3<Double>) -> (CGPoint, Double, Double) {
+            let x1 = p.x * cy + p.z * sy, z1 = -p.x * sy + p.z * cy
+            let y2 = p.y * cp - z1 * sp, z2 = p.y * sp + z1 * cp
+            let persp = 1 + z2 * 0.18
+            return (CGPoint(x: center.x + x1 * scale * persp, y: center.y - y2 * scale * persp), y2, z2)
+        }
+
+        for (i, p) in Self.mesh.enumerated() {
+            let (seed, jitter) = Self.seeds[i]
+            let delay = jitter * 1.1 + (1 - p.pos.y) * 0.25
+            let raw = min(1, max(0, (t - delay) / 1.3))
+            let e = raw * raw * (3 - 2 * raw)
+            assembled += raw
+            // Swirl in around Y while converging.
+            let swirl = (1 - e) * 2.4
+            let s = SIMD3(seed.x * cos(swirl) - seed.z * sin(swirl), seed.y, seed.x * sin(swirl) + seed.z * cos(swirl))
+            let pos = s + (p.pos - s) * e
+            let (pt, y2, z2) = project(pos)
+            if e > 0.98, z2 < -0.15 { continue }
+            let n = p.normal
+            let nx = n.x * cy + n.z * sy, nz1 = -n.x * sy + n.z * cy
+            let ny = n.y * cp - nz1 * sp, nz = n.y * sp + nz1 * cp
+            let lit = max(0, nx * light.x + ny * light.y + nz * light.z)
+            let inBeam = e > 0.9 && abs(y2 - beamY) < 0.06
+            let twinkle = 0.75 + 0.25 * sin(t * 6 + Double(i))
+            let alpha = e < 0.98 ? 0.35 + 0.5 * e : (0.25 + 0.75 * lit) * twinkle
+            let r = inBeam ? 1.8 : 0.7 + 0.8 * e * lit + (1 - e) * 0.6
+            let color = inBeam || e < 0.6 ? beam : fg
+            ctx.fill(Path(ellipseIn: CGRect(x: pt.x - r, y: pt.y - r, width: r * 2, height: r * 2)),
+                     with: .color(color.opacity(alpha)))
+        }
+
+        let built = assembled / Double(Self.mesh.count)
+        if built > 0.85 {
+            let y = center.y - beamY * scale
+            ctx.fill(Path(CGRect(x: 0, y: y - 20, width: size.width, height: 20)),
+                     with: .linearGradient(Gradient(colors: [beam.opacity(0), beam.opacity(0.14)]),
+                                           startPoint: CGPoint(x: 0, y: y - 20), endPoint: CGPoint(x: 0, y: y)))
+            var line = Path(); line.move(to: CGPoint(x: 0, y: y)); line.addLine(to: CGPoint(x: size.width, y: y))
+            ctx.stroke(line, with: .color(beam.opacity(0.5)), lineWidth: 1)
+        }
+
+        // Landmarks lock and link once the head holds shape.
+        if built > 0.95 {
+            let a = min(1, (built - 0.95) * 20)
+            let pts = FaceMesh.landmarks.map { project($0) }
+            var web = Path()
+            for (j, (p, _, _)) in pts.enumerated() {
+                let pulse = 6 + 3 * sin(t * 4 + Double(j))
+                ctx.stroke(Path(ellipseIn: CGRect(x: p.x - pulse, y: p.y - pulse, width: pulse * 2, height: pulse * 2)),
+                           with: .color(beam.opacity(0.8 * a)), lineWidth: 1)
+                if j == 0 { web.move(to: p) } else { web.addLine(to: p) }
+            }
+            ctx.stroke(web, with: .color(beam.opacity(0.25 * a)), style: StrokeStyle(lineWidth: 0.5, dash: [2, 3]))
+        }
+
+        // Corner brackets close in as the build completes.
+        let inset = (1 - min(1, built)) * 20
+        let box = CGRect(x: center.x - scale * 1.1 - inset, y: center.y - scale * 1.35 - inset,
+                         width: scale * 2.2 + inset * 2, height: scale * 2.6 + inset * 2)
+        var br = Path(); let l: CGFloat = 14
+        for (c, dx, dy) in [(CGPoint(x: box.minX, y: box.minY), 1.0, 1.0), (CGPoint(x: box.maxX, y: box.minY), -1.0, 1.0),
+                            (CGPoint(x: box.minX, y: box.maxY), 1.0, -1.0), (CGPoint(x: box.maxX, y: box.maxY), -1.0, -1.0)] {
+            br.move(to: CGPoint(x: c.x + l * dx, y: c.y)); br.addLine(to: c); br.addLine(to: CGPoint(x: c.x, y: c.y + l * dy))
+        }
+        ctx.stroke(br, with: .color(fg.opacity(0.5)), lineWidth: 1)
+    }
+}
+
+/// Inline loader for lists and small slots: a scanning bar with a decoding readout.
+struct ScanLineLoader: View {
+    var label: String = "Loading"
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private static let noise = Array("01<>/|#%+=-:")
+
+    var body: some View {
+        TimelineView(.animation(paused: reduceMotion)) { tl in
+            let t = tl.date.timeIntervalSinceReferenceDate
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 6) {
+                    Text(label.uppercased())
+                    Text(String((0..<6).map { Self.noise[(Int(t * 18) + $0 * 5) % Self.noise.count] }))
+                        .foregroundStyle(Color.muted)
+                }
+                .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                .foregroundStyle(Color.ink)
+                GeometryReader { g in
+                    let p = (t * 0.7).truncatingRemainder(dividingBy: 1)
+                    ZStack(alignment: .leading) {
+                        Rectangle().fill(Color.rule)
+                        Rectangle().fill(LinearGradient(colors: [.clear, Color.ink, .clear], startPoint: .leading, endPoint: .trailing))
+                            .frame(width: g.size.width * 0.3)
+                            .offset(x: (g.size.width * 1.3) * p - g.size.width * 0.3)
+                    }
+                    .clipped()
+                }
+                .frame(height: 2)
+            }
+            .padding(.vertical, 6)
+        }
+        .accessibilityElement()
+        .accessibilityLabel(label)
+    }
+}
+
+// DEBUG: SEED_PHOTOS="a.jpg:b.jpg" inserts camera-flow photos once (oldest first, 1 week apart).
+extension View {
+    func seedDemoPhotos() -> some View { modifier(SeedDemoPhotos()) }
+}
+
+private struct SeedDemoPhotos: ViewModifier {
+    @Environment(\.modelContext) private var context
+    func body(content: Content) -> some View {
+        content.task {
+            #if DEBUG
+            guard let list = ProcessInfo.processInfo.environment["SEED_PHOTOS"],
+                  ((try? context.fetchCount(FetchDescriptor<CheckInPhoto>())) ?? 0) == 0 else { return }
+            let paths = list.split(separator: ":").map(String.init)
+            for (i, path) in paths.enumerated() {
+                guard let data = FileManager.default.contents(atPath: path) else { continue }
+                let date = Calendar.current.date(byAdding: .day, value: -7 * (paths.count - 1 - i), to: Date()) ?? Date()
+                context.insert(CheckInPhoto(date: date, imageData: data))
+            }
+            try? context.save()
+            #endif
+        }
     }
 }

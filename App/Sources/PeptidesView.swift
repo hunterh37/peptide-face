@@ -21,16 +21,30 @@ struct PeptidesView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(alignment: .top, spacing: 14) {
+                            ForEach(SkinParameter.allCases) { p in
+                                VStack(alignment: .leading, spacing: 6) {
+                                    EffectArtView(parameter: p).frame(width: 220, height: 96)
+                                    Text(p.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 18)
+                    }
+                    .padding(.bottom, 14)
                     UnderlineTabs(items: PeptideSort.allCases.map { ($0, $0.rawValue) }, selection: $sort)
                         .padding(.horizontal, 18)
                         .padding(.bottom, 4)
                     ForEach(Array(ranked.enumerated()), id: \.element.id) { index, peptide in
                         NavigationLink(value: peptide) { PeptideRow(index: index, peptide: peptide) }
-                            .buttonStyle(.plain)
+                            .buttonStyle(PressScaleStyle())
                     }
                 }
             }
-            .background(Color.paper)
+            .animation(.smooth(duration: 0.4), value: sort)
+            .sensoryFeedback(.selection, trigger: sort)
+            .screenBackground()
             .navigationTitle("Peptides")
             .navigationDestination(for: Peptide.self) { PeptideDetailView(peptide: $0) }
         }
@@ -52,12 +66,15 @@ private struct PeptideRow: View {
                     .font(.rowName)
                     .foregroundStyle(Color.ink)
                     .multilineTextAlignment(.leading)
-                HStack(spacing: 8) {
-                    EvidenceTag(level: peptide.evidenceLevel, text: peptide.evidenceTagText)
-                    if let route = peptide.route {
-                        Text(route).font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) {
+                        tagAndRoute
+                        EvidenceChip(peptideID: peptide.id)
                     }
-                    EvidenceChip(peptideID: peptide.id)
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack(spacing: 8) { tagAndRoute }
+                        EvidenceChip(peptideID: peptide.id)
+                    }
                 }
                 Text(peptide.goal ?? peptide.summary)
                     .font(.footnote)
@@ -66,11 +83,32 @@ private struct PeptideRow: View {
                     .multilineTextAlignment(.leading)
             }
             Spacer(minLength: 0)
+            PeptideGlyphView(id: peptide.id)
+                .frame(width: 52, height: 52)
+                .alignmentGuide(.firstTextBaseline) { $0[.top] + 18 }
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 14)
         .contentShape(Rectangle())
         .overlay(alignment: .top) { Rectangle().fill(Color.rule).frame(height: 1) }
+    }
+
+    @ViewBuilder private var tagAndRoute: some View {
+        EvidenceTag(level: peptide.evidenceLevel, text: peptide.evidenceTagText)
+        if let route = peptide.route {
+            Text(route).font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
+                .lineLimit(1)
+        }
+    }
+}
+
+extension Peptide {
+    /// Trial-endpoint effects with a nonzero value, in display order.
+    var skinEffects: [SkinEffectValue] {
+        guard let p = profile else { return [] }
+        let all: [(SkinParameter, Double)] = [(.wrinkle, p.wrinkle), (.elasticity, p.elasticity), (.hydration, p.hydration),
+                                              (.texture, p.texture), (.evenness, p.evenness)]
+        return all.filter { $0.1 > 0 }.map { SkinEffectValue(parameter: $0.0, percent: $0.1) }
     }
 }
 
@@ -82,7 +120,7 @@ struct PeptideDetailView: View {
         if let v = peptide.route { out.append(("Route", v)) }
         if let v = peptide.goal { out.append(("Goal", v)) }
         if let l = peptide.evidenceLabel {
-            out.append(("Evidence", peptide.evidenceScore.map { "\(l) (\($0)/5)" } ?? l))
+            out.append(("Evidence", l))
         }
         if let v = peptide.dose { out.append(("Typical use", v)) }
         if let v = peptide.timeToAssess { out.append(("Time to assess", v)) }
@@ -94,12 +132,23 @@ struct PeptideDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 10) {
+                    PeptideGlyphView(id: peptide.id).frame(width: 112, height: 112)
                     EvidenceTag(level: peptide.evidenceLevel, text: peptide.evidenceTagText)
                     Text(peptide.name).font(.display).foregroundStyle(Color.ink)
                     Text(peptide.summary).font(.callout).foregroundStyle(Color.muted)
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 4)
+
+                section("Skin effect") {
+                    if peptide.skinEffects.isEmpty {
+                        Text("No measured skin change in human trials.")
+                            .font(.subheadline).foregroundStyle(Color.muted)
+                    } else {
+                        PeptideEffectBoard(effects: peptide.skinEffects, weeks: Int(peptide.profile?.refWeeks ?? 12))
+                    }
+                }
+                .padding(.top, 14)
 
                 NavigationLink { WhatIfView(peptide: peptide) } label: {
                     Text("Preview on my face")
@@ -120,24 +169,36 @@ struct PeptideDetailView: View {
                                     Text("Grade \(e.grade)/100").font(.caption.weight(.bold)).monospacedDigit()
                                         .foregroundStyle(Color.ink)
                                 }
-                                Text("\(e.claimCheck.human_rct) human RCTs · \(e.census.total) PubMed papers · \(e.trials.registered ?? 0) registered trials")
-                                    .font(.caption2).foregroundStyle(Color.muted)
+                                HStack(spacing: 8) {
+                                    CountStatTile(kind: .rct, value: e.claimCheck.human_rct, label: "Human RCTs")
+                                    CountStatTile(kind: .papers, value: e.census.total, label: "PubMed papers")
+                                    CountStatTile(kind: .trials, value: e.trials.registered ?? 0, label: "Trials")
+                                }
+                                .padding(.top, 2)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PressScaleStyle())
                     }
                 }
 
                 if !facts.isEmpty || peptide.caution != nil {
                     section("At a glance") {
                         ForEach(facts.indices, id: \.self) { i in
-                            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                            HStack(alignment: .top, spacing: 12) {
+                                StatGlyphView(kind: StatKind.forFact(facts[i].0), color: .muted)
+                                    .frame(width: 20, height: 20)
                                 Text(facts[i].0)
                                     .font(.subheadline)
                                     .foregroundStyle(Color.muted)
-                                    .frame(width: 110, alignment: .leading)
-                                Text(facts[i].1).font(.subheadline).foregroundStyle(Color.ink)
+                                    .frame(width: 96, alignment: .leading)
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(facts[i].1).font(.subheadline).foregroundStyle(Color.ink)
+                                    if facts[i].0 == "Evidence", let score = peptide.evidenceScore {
+                                        ScorePips(score: score)
+                                    }
+                                }
                             }
+                            .padding(.vertical, 2)
                         }
                         if let caution = peptide.caution {
                             Text(caution).font(.footnote).foregroundStyle(Color.muted).padding(.top, 2)
@@ -164,7 +225,7 @@ struct PeptideDetailView: View {
                             Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.muted)
                         }
                     }
-                    .buttonStyle(.plain)
+                    .plainHover()
                 }
 
                 Text("Informational only. Not medical advice. Previews are simulated edits.")
@@ -174,7 +235,7 @@ struct PeptideDetailView: View {
                     .padding(.vertical, 16)
             }
         }
-        .background(Color.paper)
+        .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
     }
 

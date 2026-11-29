@@ -1,35 +1,28 @@
 import SwiftUI
+import SwiftData
+#if DEBUG
+import DicyaninStageDirector
+#endif
 
+/// visionOS entry. Same tabs, data and flows as the iPhone app (LaunchGate -> RootView),
+/// plus a volumetric window for the 3D face.
 @main
 struct PeptideFaceVisionApp: App {
-    @State private var selection: Peptide?
-
     var body: some Scene {
-        WindowGroup {
-            PickerWindow(selection: $selection)
+        WindowGroup(id: "main") {
+            LaunchGate().seedDemoPhotos()
+            #if DEBUG
+                .director(VisionRoutes.register)
+            #endif
         }
-        WindowGroup(id: "face3d") {
-            Face3DView(peptide: selection)
+        .modelContainer(for: [CheckInPhoto.self, SurveyEntry.self])
+        .defaultSize(width: 720, height: 940)
+
+        WindowGroup(id: "face3d", for: UUID.self) { $id in
+            let launch = id.flatMap { Face3DLaunch.pending[$0] } ?? Face3DLaunch.latest
+            Face3DView(initialImage: launch?.image, peptide: launch?.peptide)
         }
         .windowStyle(.volumetric)
         .defaultSize(width: 0.6, height: 0.6, depth: 0.6, in: .meters)
-    }
-}
-
-private struct PickerWindow: View {
-    @Binding var selection: Peptide?
-    @Environment(\.openWindow) private var openWindow
-
-    var body: some View {
-        NavigationStack {
-            List(Peptide.all, selection: $selection) { p in
-                Text(p.name).tag(p)
-            }
-            .navigationTitle("PeptideFace")
-            .toolbar {
-                Button("Import face") { openWindow(id: "face3d") }
-                    .disabled(selection == nil)
-            }
-        }
     }
 }

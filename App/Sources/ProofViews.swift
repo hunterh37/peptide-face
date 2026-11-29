@@ -144,7 +144,7 @@ struct ReceiptsCard: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color.wash, in: RoundedRectangle(cornerRadius: 10))
                     }
-                    .buttonStyle(.plain)
+                    .plainHover()
                 }
             }
             .card()
@@ -241,7 +241,7 @@ struct EvidenceStrip: View {
             .padding(12)
             .background(evidence.verdict.color.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
         }
-        .buttonStyle(.plain)
+        .plainHover()
     }
     private func stat(_ v: String, _ l: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {

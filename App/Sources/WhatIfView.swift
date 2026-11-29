@@ -40,7 +40,8 @@ struct WhatIfView: View {
                 if source == nil, photos.isEmpty {
                     emptyState
                 } else if working && result == nil {
-                    ProgressView().frame(maxWidth: .infinity, minHeight: 240)
+                    FaceBuildLoader(photo: source, stage: "Simulating \(peptide.name)")
+                        .frame(maxWidth: .infinity).frame(height: 360)
                 } else if let result {
                     CompareSlider(before: result.original, after: afterImage, split: $split)
                         .overlay(alignment: .bottomLeading) { corner("Now") }
@@ -86,13 +87,16 @@ struct WhatIfView: View {
                         .padding(.vertical, 10)
                         .overlay(alignment: .top) { Rectangle().fill(Color.rule).frame(height: 1) }
                     }
-                    .buttonStyle(.plain)
+                    .plainHover()
                 }
+
+                ResultsGallerySection(peptide: peptide,
+                                      focusWeek: timeline.isEmpty ? nil : [2, 4, 13, 26][min(frameIndex, 3)])
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 24)
         }
-        .background(Color.paper)
+        .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -102,9 +106,7 @@ struct WhatIfView: View {
             }
         }
         .sheet(isPresented: $showAbout) { aboutSheet }
-        .sheet(isPresented: $show3D) {
-            if let cg = source?.cgImage { Face3DView(initialImage: cg, peptide: peptide) }
-        }
+        .face3D(isPresented: $show3D, image: source?.cgImage, peptide: peptide)
         .onAppear {
             if source == nil, let first = photos.first { source = UIImage(data: first.imageData); run() }
         }
@@ -141,7 +143,7 @@ struct WhatIfView: View {
                 Spacer()
             }
             .padding(18)
-            .background(Color.paper)
+            .screenBackground()
             .navigationTitle("About this preview")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { showAbout = false } } }

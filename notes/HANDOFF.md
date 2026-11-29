@@ -61,3 +61,14 @@ Open: exclude pigment spots (chroma-dark, round blobs) from the wrinkle mid-band
 All critic3d checks a-h pass on 6 photos x ghk-cu, matrixyl, argireline, bpc-157 (24/24). See docs/validation3d/FINDINGS.md "Round 2".
 PDF docs/validation3d/PeptideFace-Validation3D.pdf. Lab: docs/validation3d/run_all.sh (subjects' sex/age inside).
 Open: HumanHD hair cards (buzz used); turned-head photos stretch on far cheek; iris preset heuristic.
+
+## Effect art (Nov 29)
+App/Sources/EffectArt.swift: Canvas vector art, no UIKit. SkinArt (wrinkle, elasticity, hydration, texture, evenness; before/after panels,
+4.6 s loop, reduce-motion static), PeptideGlyph (9 ids, real residue letters), EffectArtView, PeptideGlyphView, PeptideEffectBoard.
+Amount per row = trial % / SkinParameter.fullScale. Used in PeptidesView (measure strip, row glyph, detail "Skin effect"), LibraryView tile.
+Harness: buildq -- swiftc -O App/Sources/EffectArt.swift tools/artlab/main.swift -o <bin>; <bin> App/Resources/peptides.json <outdir>.
+Sheets in docs/art/ (params, glyphs, boards). Viewed 2 passes: pass 1 layer fills broken (Path.addLines subpaths), lattice heavy, helix
+clumped; pass 2 clean. iOS target not built after wiring.
+
+## Round 8 (realism)
+FaceCore.render: post-solve blend toward source, realism PF_R=0.45 (collagen on man read airbrushed: spots, pores, stubble wiped). midKeep pass PF_M default 0. Critic scores not rerun.
