@@ -38,12 +38,14 @@
 		C981FA1A6DD7B2BCBA9C03EC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B485876AFA20405786701B /* LibraryView.swift */; };
 		CE877444C905EA7D90AE8EBA /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E510E0F6848FF5D32BA11B67 /* HealthStore.swift */; };
 		DE7ED13CAA0161B7F3DC3E0D /* HumanHD in Frameworks */ = {isa = PBXBuildFile; productRef = EC208D5397037604B558C684 /* HumanHD */; };
+		A1D1E5000000000000000001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D1E5000000000000000002 /* Theme.swift */; };
 		F1E0BC774D6CEC2EE7EEC2ED /* PeptidesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */; };
 		FDFD378107CF4EFA231A14AD /* HumanHD in Frameworks */ = {isa = PBXBuildFile; productRef = 7C1CBE3A8D8BE4AF4991AB74 /* HumanHD */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0EADD89861CB4925C3D24826 /* FaceTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceTransfer.swift; sourceTree = "<group>"; };
+		A1D1E5000000000000000002 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptidesView.swift; sourceTree = "<group>"; };
 		14B485876AFA20405786701B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		1884F9BD68021A5638E5E1A0 /* Evidence */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Evidence; path = Evidence; sourceTree = SOURCE_ROOT; };
@@ -160,6 +162,7 @@
 				495F591E4702D7CEA3E9C0C9 /* Peptide.swift */,
 				B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */,
 				128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */,
+				A1D1E5000000000000000002 /* Theme.swift */,
 				44DA9E46C4C86A009F297C79 /* WhatIfEngine.swift */,
 				559ED09427E7790B5D02C1A8 /* WhatIfView.swift */,
 			);
@@ -305,6 +308,7 @@
 				4950C91B605EA8005C2B2BB0 /* Peptide.swift in Sources */,
 				7B7A09E0CB9E0233CDA17D80 /* PeptideFaceApp.swift in Sources */,
 				F1E0BC774D6CEC2EE7EEC2ED /* PeptidesView.swift in Sources */,
+				A1D1E5000000000000000001 /* Theme.swift in Sources */,
 				5C712B07BC9CDCCE8E9451C4 /* WhatIfEngine.swift in Sources */,
 				750BAEC169043068B18524F4 /* WhatIfView.swift in Sources */,
 			);

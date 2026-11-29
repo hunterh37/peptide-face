@@ -19,94 +19,184 @@ struct PeptidesView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Picker("Sort", selection: $sort) {
-                    ForEach(PeptideSort.allCases) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .listRowSeparator(.hidden)
-
-                ForEach(Array(ranked.enumerated()), id: \.element.id) { index, peptide in
-                    NavigationLink(value: peptide) {
-                        HStack {
-                            Text("\(index + 1)").monospacedDigit().foregroundStyle(.secondary).frame(width: 28)
-                            VStack(alignment: .leading) {
-                                Text(peptide.name)
-                                if let route = peptide.route {
-                                    Text(route).font(.caption).foregroundStyle(.secondary)
-                                }
-                                EvidenceChip(peptideID: peptide.id)
-                            }
-                            Spacer()
-                            Text(sort == .popularity ? "\(peptide.popularity)"
-                                 : "\(Int(peptide.recommendation(concern: concern)))")
-                                .monospacedDigit().foregroundStyle(.secondary)
-                        }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    UnderlineTabs(items: PeptideSort.allCases.map { ($0, $0.rawValue) }, selection: $sort)
+                        .padding(.horizontal, 18)
+                        .padding(.bottom, 4)
+                    ForEach(Array(ranked.enumerated()), id: \.element.id) { index, peptide in
+                        NavigationLink(value: peptide) { PeptideRow(index: index, peptide: peptide) }
+                            .buttonStyle(.plain)
                     }
                 }
             }
-            .listStyle(.plain)
+            .background(Color.paper)
             .navigationTitle("Peptides")
             .navigationDestination(for: Peptide.self) { PeptideDetailView(peptide: $0) }
         }
     }
 }
 
-struct PeptideDetailView: View {
+private struct PeptideRow: View {
+    let index: Int
     let peptide: Peptide
 
     var body: some View {
-        List {
-            Section("Summary") { Text(peptide.summary) }
-            if let e = EvidenceBundle.forPeptide(peptide.id) {
-                Section("Measured evidence") {
-                    NavigationLink { EvidenceDossierView(peptide: peptide, evidence: e) } label: {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(e.claim).font(.subheadline)
-                            HStack {
-                                VerdictBadge(verdict: e.verdict)
-                                Spacer()
-                                Text("Grade \(e.grade)/100").font(.caption.weight(.bold)).monospacedDigit()
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text("\(index + 1)")
+                .font(.footnote).monospacedDigit()
+                .foregroundStyle(Color.muted)
+                .frame(width: 18, alignment: .leading)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(peptide.name)
+                    .font(.rowName)
+                    .foregroundStyle(Color.ink)
+                    .multilineTextAlignment(.leading)
+                HStack(spacing: 8) {
+                    EvidenceTag(level: peptide.evidenceLevel, text: peptide.evidenceTagText)
+                    if let route = peptide.route {
+                        Text(route).font(.caption.weight(.semibold)).foregroundStyle(Color.muted)
+                    }
+                    EvidenceChip(peptideID: peptide.id)
+                }
+                Text(peptide.goal ?? peptide.summary)
+                    .font(.footnote)
+                    .foregroundStyle(Color.muted)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 14)
+        .contentShape(Rectangle())
+        .overlay(alignment: .top) { Rectangle().fill(Color.rule).frame(height: 1) }
+    }
+}
+
+struct PeptideDetailView: View {
+    let peptide: Peptide
+
+    private var facts: [(String, String)] {
+        var out: [(String, String)] = []
+        if let v = peptide.route { out.append(("Route", v)) }
+        if let v = peptide.goal { out.append(("Goal", v)) }
+        if let l = peptide.evidenceLabel {
+            out.append(("Evidence", peptide.evidenceScore.map { "\(l) (\($0)/5)" } ?? l))
+        }
+        if let v = peptide.dose { out.append(("Typical use", v)) }
+        if let v = peptide.timeToAssess { out.append(("Time to assess", v)) }
+        if let v = peptide.priority { out.append(("Priority", v)) }
+        return out
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 10) {
+                    EvidenceTag(level: peptide.evidenceLevel, text: peptide.evidenceTagText)
+                    Text(peptide.name).font(.display).foregroundStyle(Color.ink)
+                    Text(peptide.summary).font(.callout).foregroundStyle(Color.muted)
+                }
+                .padding(.horizontal, 18)
+                .padding(.top, 4)
+
+                NavigationLink { WhatIfView(peptide: peptide) } label: {
+                    Text("Preview on my face")
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .padding(.horizontal, 18)
+                .padding(.vertical, 20)
+
+                if let e = EvidenceBundle.forPeptide(peptide.id) {
+                    section("Measured evidence") {
+                        NavigationLink { EvidenceDossierView(peptide: peptide, evidence: e) } label: {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(e.claim).font(.subheadline).foregroundStyle(Color.ink)
+                                    .multilineTextAlignment(.leading)
+                                HStack {
+                                    VerdictBadge(verdict: e.verdict)
+                                    Spacer()
+                                    Text("Grade \(e.grade)/100").font(.caption.weight(.bold)).monospacedDigit()
+                                        .foregroundStyle(Color.ink)
+                                }
+                                Text("\(e.claimCheck.human_rct) human RCTs · \(e.census.total) PubMed papers · \(e.trials.registered ?? 0) registered trials")
+                                    .font(.caption2).foregroundStyle(Color.muted)
                             }
-                            Text("\(e.claimCheck.human_rct) human RCTs · \(e.census.total) PubMed papers · \(e.trials.registered ?? 0) registered trials")
-                                .font(.caption2).foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                if !facts.isEmpty || peptide.caution != nil {
+                    section("At a glance") {
+                        ForEach(facts.indices, id: \.self) { i in
+                            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                Text(facts[i].0)
+                                    .font(.subheadline)
+                                    .foregroundStyle(Color.muted)
+                                    .frame(width: 110, alignment: .leading)
+                                Text(facts[i].1).font(.subheadline).foregroundStyle(Color.ink)
+                            }
+                        }
+                        if let caution = peptide.caution {
+                            Text(caution).font(.footnote).foregroundStyle(Color.muted).padding(.top, 2)
+                        }
+                        if let s = peptide.source, let url = URL(string: s) {
+                            Link("Source", destination: url)
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Color.ink)
+                                .underline()
                         }
                     }
                 }
-            }
-            if peptide.route != nil {
-                Section("Summary card") {
-                    row("Route", peptide.route)
-                    row("Goal", peptide.goal)
-                    row("Evidence", peptide.evidenceLabel.map { l in peptide.evidenceScore.map { "\(l) (\($0)/5)" } ?? l })
-                    row("Typical use", peptide.dose)
-                    row("Time to assess", peptide.timeToAssess)
-                    row("Priority", peptide.priority)
-                    if let c = peptide.caution { Text(c).font(.footnote).foregroundStyle(.secondary) }
-                    if let s = peptide.source, let url = URL(string: s) { Link("Source", destination: url) }
+
+                section("What studies found") { bullets(peptide.studies) }
+                if !peptide.realSideEffectNotes.isEmpty {
+                    section("Reported side effects") { bullets(peptide.realSideEffectNotes) }
                 }
-            }
-            Section("Research") {
-                ForEach(peptide.studies, id: \.self) { Text($0) }
-            }
-            Section("Community notes on side effects") {
-                ForEach(peptide.sideEffectNotes, id: \.self) { Text($0).foregroundStyle(.secondary) }
-                Text("Community notes will appear here in a later version.").foregroundStyle(.secondary)
-            }
-            Section {
-                NavigationLink("What-if preview") { WhatIfView(peptide: peptide) }
-                NavigationLink("Evidence check") { ClaimEvidenceView(peptide: peptide) }
-            }
-            Section {
+
+                section("Evidence check") {
+                    NavigationLink { ClaimEvidenceView(peptide: peptide) } label: {
+                        HStack {
+                            Text("Check a claim").font(.subheadline).foregroundStyle(Color.ink)
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.muted)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+
                 Text("Informational only. Not medical advice. Previews are simulated edits.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.caption)
+                    .foregroundStyle(Color.muted)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 16)
             }
         }
-        .navigationTitle(peptide.name)
+        .background(Color.paper)
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    @ViewBuilder private func row(_ label: String, _ value: String?) -> some View {
-        if let value { LabeledContent(label, value: value) }
+    private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title.uppercased())
+                .font(.caption2.weight(.bold)).tracking(0.8)
+                .foregroundStyle(Color.muted)
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 14)
+        .overlay(alignment: .top) { Rectangle().fill(Color.rule).frame(height: 1) }
+    }
+
+    private func bullets(_ items: [String]) -> some View {
+        ForEach(items, id: \.self) { item in
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("•").foregroundStyle(Color.muted)
+                Text(item).font(.subheadline).foregroundStyle(Color.ink)
+            }
+        }
     }
 }

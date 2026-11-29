@@ -17,5 +17,6 @@ struct RootView: View {
             EvidenceView().tabItem { Label("Evidence", systemImage: "checkmark.shield") }
             CheckInView().tabItem { Label("Check-in", systemImage: "checklist") }
         }
+        .tint(.ink)
     }
 }
