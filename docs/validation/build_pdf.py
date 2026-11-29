@@ -1,11 +1,11 @@
 """Build PeptideFace-Validation.pdf from img/ and metrics.json. Run from docs/validation."""
 import json, subprocess, os
-M = {p: json.load(open(f"critic_{p}.json")) for p in ("collagen", "ghk-cu", "argireline", "matrixyl")}
+M = {p: json.load(open(f"critic_{p}.json")) for p in ("collagen", "ghk-cu", "argireline", "matrixyl", "collagen-lmw", "matrixyl-3000", "collagen-cream")}
 V = json.load(open("vision.json"))
 SUBJ = [("venezuelan", "A, female, 94"), ("gambian", "B, female, elderly"), ("oldman", "C, male, elderly"),
         ("grayman", "D, male, 70s"), ("woman", "E, female, 30s"), ("man", "F, male, 30s")]
 TIMES = [("before", "Before"), ("w2", "2 weeks"), ("w4", "1 month"), ("w13", "3 months"), ("w26", "6 months")]
-PEP = [("collagen", "Collagen"), ("ghk-cu", "GHK-Cu"), ("argireline", "Argireline"), ("matrixyl", "Matrixyl")]
+PEP = [("collagen", "Collagen"), ("ghk-cu", "GHK-Cu"), ("argireline", "Argireline"), ("matrixyl", "Matrixyl"), ("collagen-lmw", "Collagen LMW"), ("matrixyl-3000", "Matrixyl 3000"), ("collagen-cream", "Collagen cream")]
 def img(n, p, t): return f"img2/{n}_before.jpg" if t == "before" else f"img2/{n}_{p}_{t}.jpg"
 def strip(n, p, label):
     cells = "".join(f'<figure><img src="{img(n,p,t)}"><figcaption>{l}</figcaption></figure>' for t, l in TIMES)

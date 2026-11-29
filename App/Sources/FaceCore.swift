@@ -358,10 +358,11 @@ enum FaceCore {
 
     // Visible crease energy (mid + 0.7 deep darker than 1.5 levels) in wrinkle zones.
     private static let creaseEKernel: CIColorKernel? = CIColorKernel(source: """
-    kernel vec4 pfCreaseE(__sample b1, __sample b2, __sample b3, __sample z) {
+    kernel vec4 pfCreaseE(__sample b1, __sample b2, __sample b3, __sample z, __sample h) {
         float m = b1.r - b2.r, d = b2.r - b3.r;
         float e = max(-m - 1.5, 0.0) + 0.7 * max(-d - 1.5, 0.0);
         float zr = z.r <= 0.0031308 ? 12.92 * z.r : 1.055 * pow(z.r, 1.0 / 2.4) - 0.055;   // zone weights as stored in zones.png (sRGB-encoded)
+        zr *= 1.0 - clamp(h.r, 0.0, 1.0);                          // round 6: hair excluded, as in critic.py
         return vec4(e * zr, zr, 0.0, 1.0);
     }
     """)
@@ -490,10 +491,11 @@ enum FaceCore {
         return Double(px[0]) / max(Double(px[1]), 1e-9)
     }
 
-    static func creaseEnergy(_ i: CIImage, zones: CIImage, W: CGFloat) -> Double {
+    static func creaseEnergy(_ i: CIImage, zones: CIImage, W: CGFloat, hair: CIImage? = nil) -> Double {
         let e = i.extent
+        let hair = hair ?? CIImage(color: .black).cropped(to: e)
         let i = lKernel?.apply(extent: e, arguments: [i]) ?? i
-        return areaRatio(creaseEKernel?.apply(extent: e, arguments: [gblur(i, W * 0.0035, e), gblur(i, W * 0.016, e), gblur(i, W * 0.045, e), zones]), e)
+        return areaRatio(creaseEKernel?.apply(extent: e, arguments: [gblur(i, W * 0.0035, e), gblur(i, W * 0.016, e), gblur(i, W * 0.045, e), zones, hair]), e)
     }
 
     /// Severity 0.35...1: crease area fraction relative to the venezuelan reference (0.24), power 1.5, floor 0.35.
@@ -647,30 +649,32 @@ enum FaceCore {
         var wr = tg.wrinkle * sev / 100 * 2.2, kt = tg.texture / 100 * 1.5
         let solveW = tg.wrinkle > 0.05, solveT = tg.texture > 0.05
         // 8-bit JPEG output with 4:2:0 chroma keeps less of the float-measured chroma change, so evenness aims 1.2x.
-        let te = ev6 > 0 ? min(45, 1.2 * min(35, max(15, ev6))) * share(profile, weeks) * sev : 0
+        let te = ev6 > 0 ? min(45, 1.4 * min(35, max(15, ev6))) * share(profile, weeks) * sev : 0
         let solveE = te > 0.05
         var evk = ev
         if !solveW { wr = 0 }
         if !solveT { kt = 0 }
         let debug = ProcessInfo.processInfo.environment["PF_DEBUG"] != nil
         if geo != nil, solveW || solveT || solveE {
-            let c0 = creaseEnergy(src, zones: zones, W: W), r0 = roughness(src, zones: zones, W: W, hair: hair), e0 = blotch(src, zones: zones, W: W)
+            let c0 = creaseEnergy(src, zones: zones, W: W, hair: hair), r0 = roughness(src, zones: zones, W: W, hair: hair), e0 = blotch(src, zones: zones, W: W)
             func measure(_ w: Double, _ t: Double, _ e: Double) -> (Double, Double, Double) {
                 let o = full(w, t, e)
-                return (100 * (1 - creaseEnergy(o, zones: zones, W: W) / max(c0, 1e-9)),
+                return (100 * (1 - creaseEnergy(o, zones: zones, W: W, hair: hair) / max(c0, 1e-9)),
                         100 * (1 - roughness(o, zones: zones, W: W, hair: hair) / max(r0, 1e-9)),
                         100 * (1 - blotch(o, zones: zones, W: W) / max(e0, 1e-9)))
             }
-            var tw = tg.wrinkle * sev, tt = tg.texture
+            // round 6: wrinkle aims 1.1x (8-bit JPEG keeps less of the float-measured change); roughness scales with severity
+            // (floor 0.5) so low-crease faces ramp instead of saturating the roughness cap by 1 month.
+            var tw = tg.wrinkle * sev * 1.1, tt = tg.texture > 0 ? max(tg.texture * max(0.5, sev), 14 * share(profile, weeks)) : 0
             // Boost cap by measured crease severity: deep-creased faces may take more, low-crease faces stay photographic.
-            let wCap = min(maxWrinkle, max(0.6, (c0 - 1) * 0.9))
+            let wCap = min(maxWrinkle, max(0.6, (c0 - 1) * 0.9, 3.2 * sev))   // round 6: hair-free c0 runs lower; severity keeps deep-crease caps
             if debug { FileHandle.standardError.write("c0 \(c0) wCap \(wCap) sev \(sev)\n".data(using: .utf8)!) }
             if solveW {
                 // Ceiling: hair, stubble and edges are protected, so some faces cannot reach 45%.
                 // The whole timeline is scaled to 95% of what this face can show, keeping the curve shape.
                 let (rmax, _, _) = measure(wCap, solveT ? maxTexture : 0, solveE ? maxEvenness : 0)   // fixed probe at the strength caps: same ceiling every timepoint
                 let w6 = min(45, profile.wrinkle * profile.progress(weeks: 26) * g0) * sev
-                if rmax * 0.85 < w6 { tw = tg.wrinkle * sev * rmax * 0.85 / w6 }
+                if rmax * 0.95 < w6 * 1.1 { tw = tg.wrinkle * sev * rmax * 0.95 / w6 }
             }
             var wLo = 0.0, wHi = wCap, tLo = 0.0, tHi = maxTexture, eLo = 0.0, eHi = maxEvenness  // realism caps: no airbrush on low-crease faces
             var best = (wr, kt, evk, Double.infinity)
