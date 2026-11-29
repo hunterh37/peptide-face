@@ -322,6 +322,24 @@ public enum MetricID: String, Codable, Sendable, CaseIterable {
     case sleepAnalysis = "sleep_analysis"
     /// HealthKit `stepCount`, count; analysed as steps per day.
     case stepCount = "step_count"
+    /// Measured from the person's check-in photos on the device (see Facial/). Indices, not
+    /// clinical units; comparable only between photos from the same camera setup.
+    /// critic.py crease energy (`FacialMetricValues.wrinkleIndex`).
+    case facialWrinkleIndex = "facial_wrinkle_index"
+    /// Share of wrinkle-zone area with visible creases (`wrinkleAreaFraction`).
+    case facialWrinkleArea = "facial_wrinkle_area"
+    case facialRoughnessIndex = "facial_roughness_index"
+    case facialBlotchinessIndex = "facial_blotchiness_index"
+    /// Capture conditions of the same photos, used to check that two periods are comparable.
+    case photoSkinLightness = "photo_skin_lightness"
+    case photoSharpness = "photo_sharpness"
+
+    /// Types read from Apple Health. Everything else comes from photos.
+    public static let healthKitMetrics: [MetricID] = [.restingHeartRate, .sleepAnalysis, .stepCount]
+    public static let facialMetrics: [MetricID] = [.facialWrinkleIndex, .facialWrinkleArea, .facialRoughnessIndex,
+                                                   .facialBlotchinessIndex]
+    public static let photoConditionMetrics: [MetricID] = [.photoSkinLightness, .photoSharpness]
+    public var isFromPhotos: Bool { !MetricID.healthKitMetrics.contains(self) }
 }
 
 /// `HKCategoryValueSleepAnalysis`, by meaning rather than raw integer.
@@ -402,6 +420,8 @@ public enum ObservationOrigin: String, Codable, Sendable {
     case healthKit = "healthkit"
     case syntheticFixture = "synthetic_fixture"
     case manualEntry = "manual_entry"
+    /// Measured on the device from a check-in photo (`FacialAnalyzer`).
+    case photoAnalysis = "photo_analysis"
 }
 
 public struct Provenance: Hashable, Codable, Sendable {
@@ -480,12 +500,23 @@ public struct AnalysisPolicy: Hashable, Codable, Sendable {
     /// Resting heart rate readings outside this range are treated as implausible and excluded.
     public var plausibleRestingHeartRateMin: Double
     public var plausibleRestingHeartRateMax: Double
+    /// Photo metrics: each window needs at least this many days with an accepted photo
+    /// (the fraction rule above does not apply: nobody photographs their face daily).
+    public var minPhotoDays: Int
+    /// Per metric, the smallest change worth calling clear as a share of the baseline median.
+    public var minimumRelativeChange: [String: Double]
+    /// Photo metrics: periods whose photos differ more than this in median skin L* ...
+    public var maxLightnessShift: Double
+    /// ... or in median sharpness (as a share) were taken in different conditions and are not compared.
+    public var maxSharpnessShift: Double
 
     public init(baselineDays: Int = 28, followUpDays: Int = 28, minCoveredDays: Int = 7,
                 minCoverageFraction: Double = 0.5, spreadFactor: Double = 0.5,
                 minimumDifference: [String: Double] = AnalysisPolicy.defaultMinimumDifference,
                 sleepDayBoundaryHour: Int = 12, plausibleRestingHeartRateMin: Double = 25,
-                plausibleRestingHeartRateMax: Double = 220) {
+                plausibleRestingHeartRateMax: Double = 220, minPhotoDays: Int = 3,
+                minimumRelativeChange: [String: Double] = AnalysisPolicy.defaultMinimumRelativeChange,
+                maxLightnessShift: Double = 6, maxSharpnessShift: Double = 0.25) {
         self.baselineDays = baselineDays
         self.followUpDays = followUpDays
         self.minCoveredDays = minCoveredDays
@@ -495,6 +526,19 @@ public struct AnalysisPolicy: Hashable, Codable, Sendable {
         self.sleepDayBoundaryHour = sleepDayBoundaryHour
         self.plausibleRestingHeartRateMin = plausibleRestingHeartRateMin
         self.plausibleRestingHeartRateMax = plausibleRestingHeartRateMax
+        self.minPhotoDays = minPhotoDays
+        self.minimumRelativeChange = minimumRelativeChange
+        self.maxLightnessShift = maxLightnessShift
+        self.maxSharpnessShift = maxSharpnessShift
+    }
+
+    /// Photo indices: 10% of the baseline median. PROVISIONAL (engineering default), to be
+    /// replaced by measured repeatability once real repeated photos exist.
+    public static let defaultMinimumRelativeChange: [String: Double] = Dictionary(
+        uniqueKeysWithValues: MetricID.facialMetrics.map { ($0.rawValue, 0.10) })
+
+    public func minimumRelativeChange(for metric: MetricID) -> Double {
+        minimumRelativeChange[metric.rawValue] ?? AnalysisPolicy.defaultMinimumRelativeChange[metric.rawValue] ?? 0
     }
 
     public static let defaultMinimumDifference: [String: Double] = [
@@ -523,6 +567,11 @@ public struct AnalysisPolicy: Hashable, Codable, Sendable {
             ?? d.plausibleRestingHeartRateMin
         plausibleRestingHeartRateMax = try c.decodeIfPresent(Double.self, forKey: .plausibleRestingHeartRateMax)
             ?? d.plausibleRestingHeartRateMax
+        minPhotoDays = try c.decodeIfPresent(Int.self, forKey: .minPhotoDays) ?? d.minPhotoDays
+        minimumRelativeChange = try c.decodeIfPresent([String: Double].self, forKey: .minimumRelativeChange)
+            ?? d.minimumRelativeChange
+        maxLightnessShift = try c.decodeIfPresent(Double.self, forKey: .maxLightnessShift) ?? d.maxLightnessShift
+        maxSharpnessShift = try c.decodeIfPresent(Double.self, forKey: .maxSharpnessShift) ?? d.maxSharpnessShift
     }
 }
 

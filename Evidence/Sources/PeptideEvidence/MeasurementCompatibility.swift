@@ -8,7 +8,8 @@ public struct MetricDefinition: Sendable, Hashable {
     public let canonicalUnit: String
     public let dailyValueUnit: String
     public let dailyValueDescription: String
-    public let healthKitTypeIdentifier: String
+    /// nil for metrics measured from photos.
+    public let healthKitTypeIdentifier: String?
 }
 
 public enum MetricCatalog {
@@ -25,13 +26,46 @@ public enum MetricCatalog {
         dailyValueDescription: "step total from the single source with the most steps that day (devices are never added together)",
         healthKitTypeIdentifier: "HKQuantityTypeIdentifierStepCount")
 
-    public static let all: [MetricDefinition] = [restingHeartRate, sleepAnalysis, stepCount]
+    static let photoDay = "median of that day's accepted check-in photos from the main camera setup"
+    public static let facialWrinkleIndex = MetricDefinition(
+        id: .facialWrinkleIndex, label: "Wrinkle index (photos)", canonicalUnit: "index", dailyValueUnit: "index",
+        dailyValueDescription: "\(photoDay): crease energy in the wrinkle zones (critic.py definition)",
+        healthKitTypeIdentifier: nil)
+    public static let facialWrinkleArea = MetricDefinition(
+        id: .facialWrinkleArea, label: "Wrinkle area (photos)", canonicalUnit: "fraction", dailyValueUnit: "fraction",
+        dailyValueDescription: "\(photoDay): share of wrinkle-zone area with visible creases",
+        healthKitTypeIdentifier: nil)
+    public static let facialRoughnessIndex = MetricDefinition(
+        id: .facialRoughnessIndex, label: "Roughness index (photos)", canonicalUnit: "index", dailyValueUnit: "index",
+        dailyValueDescription: "\(photoDay): fine skin texture (critic.py definition)", healthKitTypeIdentifier: nil)
+    public static let facialBlotchinessIndex = MetricDefinition(
+        id: .facialBlotchinessIndex, label: "Tone unevenness index (photos)", canonicalUnit: "index",
+        dailyValueUnit: "index", dailyValueDescription: "\(photoDay): colour and dark-spot variation (critic.py blotch)",
+        healthKitTypeIdentifier: nil)
+    public static let photoSkinLightness = MetricDefinition(
+        id: .photoSkinLightness, label: "Photo skin lightness", canonicalUnit: "L*", dailyValueUnit: "L*",
+        dailyValueDescription: "\(photoDay): mean skin L* (a capture condition)", healthKitTypeIdentifier: nil)
+    public static let photoSharpness = MetricDefinition(
+        id: .photoSharpness, label: "Photo sharpness", canonicalUnit: "ratio", dailyValueUnit: "ratio",
+        dailyValueDescription: "\(photoDay): fine-to-mid detail around the eyes (a capture condition)",
+        healthKitTypeIdentifier: nil)
+
+    /// Metrics that can measure a claim's endpoint (listed in every compatibility result).
+    /// Capture conditions are not listed: they only check comparability.
+    public static let all: [MetricDefinition] = [restingHeartRate, sleepAnalysis, stepCount, facialWrinkleIndex,
+                                                 facialWrinkleArea, facialRoughnessIndex, facialBlotchinessIndex]
 
     public static func definition(_ id: MetricID) -> MetricDefinition {
         switch id {
         case .restingHeartRate: return restingHeartRate
         case .sleepAnalysis: return sleepAnalysis
         case .stepCount: return stepCount
+        case .facialWrinkleIndex: return facialWrinkleIndex
+        case .facialWrinkleArea: return facialWrinkleArea
+        case .facialRoughnessIndex: return facialRoughnessIndex
+        case .facialBlotchinessIndex: return facialBlotchinessIndex
+        case .photoSkinLightness: return photoSkinLightness
+        case .photoSharpness: return photoSharpness
         }
     }
 

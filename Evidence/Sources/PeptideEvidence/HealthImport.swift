@@ -80,6 +80,8 @@ public enum HealthSampleMapper {
         case .sleepAnalysis:
             guard let raw = r.categoryValue else { return .failure(.missingValue) }
             value = .category(sleepCategory(rawValue: raw)?.rawValue ?? "unknown_\(raw)")
+        default:
+            return .failure(.unexpectedType) // photo metrics never come from Health
         }
         return .success(HealthObservation(
             sampleId: r.uuid, metric: metric, value: value, start: r.startDate, end: r.endDate,
@@ -177,7 +179,7 @@ public final class HealthObservationImporter {
     private let clock: () -> Date
 
     public init(provider: HealthSampleProvider, store: ObservationStore, historyDays: Int = 120,
-                metrics: [MetricID] = MetricID.allCases, clock: @escaping () -> Date = Date.init) {
+                metrics: [MetricID] = MetricID.healthKitMetrics, clock: @escaping () -> Date = Date.init) {
         self.provider = provider
         self.store = store
         self.historyDays = historyDays

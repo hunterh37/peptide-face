@@ -9,6 +9,7 @@ import PeptideEvidence
 //   swift run peptide-evidence track2               JSONL for the starter's Track 2 scorer
 //   swift run peptide-evidence validate-bundle [PATH]
 //   swift run peptide-evidence fixtures DIR         write synthetic request fixtures
+//   swift run peptide-evidence facial-demo          SYNTHETIC check-in photos -> wrinkle claim comparison
 //   swift run peptide-evidence facial-synthetic [key=value ...]   measure a SYNTHETIC rendered face
 //   swift run peptide-evidence facial-metrics IMAGE.ppm ZONES.pfm W  critic.py metrics on given zones
 
@@ -21,6 +22,7 @@ let usage = """
       validate-bundle [path]
       fixtures <dir>            write synthetic ComparisonRequest JSON files
       claims                    list claim ids
+      facial-demo               SYNTHETIC check-in photos measured and compared with the wrinkle claim
       facial-synthetic [k=v ...] render and measure a SYNTHETIC face (depth, rough, blotch, roll, face,
                                 std, blur, bright, gradient, open, mouth, smile, seed, dark=1,
                                 hair=crease_safe|critic|none, out=FILE.ppm)
@@ -185,6 +187,58 @@ func runFacialSynthetic(_ pairs: [String]) {
                      seconds: (elapsed * 1000).rounded() / 1000))
 }
 
+/// SYNTHETIC: rendered faces stand in for check-in photos. Baseline creases are deeper than
+/// follow-up creases (a simulated improvement); some photos fail the gates on purpose.
+func runFacialDemo() {
+    let engine = loadEngine()
+    let claimId = "collagen-oral-facial-wrinkles"
+    guard engine.bundle.claims.contains(where: { $0.id == claimId }) else {
+        fail("the evidence bundle has no \(claimId) claim; rebuild the bundle")
+    }
+    let tz = TimeZone(identifier: "America/New_York")!
+    let front = PhotoMetadata(make: "Apple", model: "SYNTHETIC phone", lensModel: "SYNTHETIC front camera 2.7mm f/2.2",
+                              focalLength35mm: 23)
+    var back = front
+    back.lensModel = "SYNTHETIC back camera 6.8mm f/1.8"
+    back.focalLength35mm = 24
+    // (day, crease depth, tweak, camera)
+    let plan: [(String, Double, String, PhotoMetadata)] = [
+        ("2026-01-05", 0.62, "", front), ("2026-01-05", 0.60, "", front), ("2026-01-11", 0.61, "", front),
+        ("2026-01-17", 0.59, "smile", front), ("2026-01-18", 0.60, "", front), ("2026-01-24", 0.63, "", front),
+        ("2026-03-02", 0.44, "", front), ("2026-03-08", 0.42, "blur", front), ("2026-03-09", 0.43, "", front),
+        ("2026-03-15", 0.41, "", front), ("2026-03-20", 0.30, "", back), ("2026-03-21", 0.42, "", front),
+    ]
+    print("SYNTHETIC demo: rendered faces stand in for check-in photos. Nothing here is a real person.")
+    print("Measuring \(plan.count) photos at the standard face width (600 px)...\n")
+    var records: [FacialMeasurementRecord] = []
+    for (i, (day, depth, tweak, camera)) in plan.enumerated() {
+        var o = SyntheticFaceOptions()
+        o.faceWidth = 700; o.imageWidth = 1330; o.imageHeight = 1645
+        o.creaseDepth = depth; o.seed = UInt32(i + 1)
+        if tweak == "smile" { o.smile = 0.2 }
+        if tweak == "blur" { o.blurSigma = 4 }
+        let (image, face) = SyntheticFace.render(o)
+        var meta = camera
+        meta.dateTimeOriginal = day.replacingOccurrences(of: "-", with: ":") + " 08:\(String(format: "%02d", i)):00"
+        meta.offsetTimeOriginal = "-05:00"
+        let analysis = FacialAnalyzer.analyze(image: image, faces: [face], metadata: meta)
+        let r = FacialMeasurementRecord.make(photoId: "synthetic-\(i)", participantId: "synthetic-participant",
+                                             analysis: analysis, metadata: meta, appRecordDate: Date(), timeZone: tz)
+        records.append(r)
+        let status = r.accepted ? String(format: "measured  wrinkle index %.2f", r.metrics!.wrinkleIndex)
+            : "not used: " + r.issues.map(\.code.title).joined(separator: "; ")
+        let lens = r.camera.lens == .front ? "front" : "back "
+        print("  \(day)  \(lens)  \(status)")
+    }
+    let exposure = ExposureRecord(id: "synthetic-collagen", compound: AppCatalogAdapter.compound(forPeptideId: "collagen")!,
+                                  startDate: LocalDate("2026-01-29")!, endDate: nil, isOngoing: true,
+                                  amount: ReportedAmount(value: 10, unit: "g", frequency: "daily"))
+    let request = ComparisonRequest(claimId: claimId, exposure: exposure, asOf: LocalDate("2026-03-27")!,
+                                    timeZoneIdentifier: tz.identifier, observations: records.flatMap { $0.observations() })
+    print("")
+    print(ReportRenderer.render(engine.compare(request)))
+}
+
 func readFile(_ path: String) -> Data {
     do { return try Data(contentsOf: URL(fileURLWithPath: path)) } catch { fail("cannot read \(path): \(error)") }
 }
@@ -221,6 +275,8 @@ case "validate-bundle":
 case "fixtures":
     guard args.count >= 2 else { fail(usage) }
     writeFixtures(args[1])
+case "facial-demo":
+    runFacialDemo()
 case "facial-synthetic":
     runFacialSynthetic(Array(args.dropFirst()))
 case "facial-metrics":

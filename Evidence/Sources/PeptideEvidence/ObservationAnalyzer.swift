@@ -20,13 +20,16 @@ public enum ObservationAnalyzer {
         } ?? 0
         let covered = vals.count
         let coverage = window.dayCount > 0 ? Double(covered) / Double(window.dayCount) : 0
+        let meets = series.metric.isFromPhotos
+            ? covered >= policy.minPhotoDays
+            : covered >= policy.minCoveredDays && coverage >= policy.minCoverageFraction
         return WindowSummary(
             window: window, dayCount: window.dayCount, coveredDays: covered, coverage: coverage,
             inaccessibleDays: inaccessible, unit: series.unit,
             median: vals.isEmpty ? nil : Stats.median(vals), mean: Stats.mean(vals),
             p25: Stats.quantile(vals, 0.25), p75: Stats.quantile(vals, 0.75),
             min: vals.min(), max: vals.max(),
-            meetsCoverageRule: covered >= policy.minCoveredDays && coverage >= policy.minCoverageFraction)
+            meetsCoverageRule: meets)
     }
 
     public static func change(baseline: WindowSummary, followUp: WindowSummary, metric: MetricID,
@@ -35,15 +38,17 @@ public enum ObservationAnalyzer {
         let absolute = f - b
         let iqr = (baseline.p75 ?? b) - (baseline.p25 ?? b)
         let minDiff = policy.minimumDifference(for: metric)
-        let threshold = max(minDiff, policy.spreadFactor * iqr)
+        let relFloor = policy.minimumRelativeChange(for: metric)
+        let threshold = max(minDiff, policy.spreadFactor * iqr, relFloor * abs(b))
         let relative: Double? = b != 0 ? 100 * absolute / abs(b) : nil
+        let floorText = relFloor > 0 ? ", \(format(relFloor * 100))% of the baseline median" : ""
         return ObservedChange(
             absolute: absolute, relativePercent: relative,
             relativeNote: b == 0 ? "The baseline median is zero, so a relative change is undefined." : nil,
             unit: baseline.unit,
             observedDirection: absolute > 0 ? "increase" : (absolute < 0 ? "decrease" : "none"),
             threshold: threshold,
-            thresholdRule: "A change is called clear when the difference between window medians is at least the larger of \(format(minDiff)) \(baseline.unit) and \(format(policy.spreadFactor)) x the baseline interquartile range (\(format(iqr)) \(baseline.unit)). Engineering default, not a clinical threshold.",
+            thresholdRule: "A change is called clear when the difference between window medians is at least the largest of \(format(minDiff)) \(baseline.unit)\(floorText) and \(format(policy.spreadFactor)) x the baseline interquartile range (\(format(iqr)) \(baseline.unit)). Engineering default, not a clinical threshold.",
             isClear: absolute != 0 && abs(absolute) >= threshold)
     }
 
@@ -225,7 +230,9 @@ public enum ObservationAnalyzer {
             result.limitations.append("More than one device or app supplied the values.")
         }
 
-        let coverageRule = "at least \(policy.minCoveredDays) days and \(Int(policy.minCoverageFraction * 100))% of each window"
+        let coverageRule = metric.isFromPhotos
+            ? "at least \(policy.minPhotoDays) days with an accepted photo in each window"
+            : "at least \(policy.minCoveredDays) days and \(Int(policy.minCoverageFraction * 100))% of each window"
         if !baseline.meetsCoverageRule || !followUp.meetsCoverageRule {
             for (name, w) in [("baseline", baseline), ("follow-up", followUp)] where !w.meetsCoverageRule {
                 var reason = "The \(name) window has data on \(w.coveredDays) of \(w.dayCount) days; the rule needs \(coverageRule)."
@@ -243,6 +250,40 @@ public enum ObservationAnalyzer {
         }
         result.checks.append(.init(code: "coverage", outcome: .passed,
                                    detail: "Baseline \(baseline.coveredDays)/\(baseline.dayCount) days, follow-up \(followUp.coveredDays)/\(followUp.dayCount) days."))
+
+        // 5b. Photos: one camera setup, and comparable capture conditions in both windows.
+        if metric.isFromPhotos {
+            let other = series.excluded[.otherCameraSetup] ?? 0
+            let setup = series.sourceNames[used.keys.first ?? ""] ?? "one camera"
+            result.checks.append(.init(code: "camera_setup", outcome: other > 0 ? .warning : .passed,
+                                       detail: "Photos from one camera setup (\(setup)) are compared." + (other > 0 ? " \(other) photo(s) from other camera setups were left out." : "")))
+            result.limitations.append("Photo indices come from ordinary phone photos. Light, distance, focus and expression change them, and they are not the 3D wrinkle or skin measurements used in trials.")
+            var drift: [String] = []
+            var compared: [String] = []
+            for (m, limit) in [(MetricID.photoSkinLightness, policy.maxLightnessShift), (.photoSharpness, policy.maxSharpnessShift)] {
+                let s = DailyAggregator.series(metric: m, observations: request.observations, timeZone: timeZone, policy: policy)
+                let b = s.values(in: windows.baseline).map(\.value), f = s.values(in: windows.followUp).map(\.value)
+                guard !b.isEmpty, !f.isEmpty else { continue }
+                let mb = Stats.median(b), mf = Stats.median(f)
+                let label = MetricCatalog.definition(m).label.lowercased()
+                if m == .photoSkinLightness {
+                    compared.append("\(label) \(format(mb)) vs \(format(mf)) L*")
+                    if abs(mf - mb) > limit { drift.append("\(label) moved \(signed(mf - mb)) L* (limit \(format(limit)))") }
+                } else if mb > 0 {
+                    let shift = mf / mb - 1
+                    compared.append("\(label) \(String(format: "%.2f", mb)) vs \(String(format: "%.2f", mf))")
+                    if abs(shift) > limit { drift.append("\(label) changed \(signed(shift * 100))% (limit \(format(limit * 100))%)") }
+                }
+            }
+            if !drift.isEmpty {
+                result.checks.append(.init(code: "capture_conditions", outcome: .failed, detail: drift.joined(separator: "; ")))
+                result.reasons.append("The photos in the two periods were taken in different conditions: \(drift.joined(separator: "; ")). A change in the index could come from the light or focus rather than the skin.")
+                result.missingInputs.append("Photos taken the same way in both periods (same place, light, distance and camera)")
+                return finish(.notComparable, "Cannot be compared: the photos in the two periods were taken in different conditions.")
+            }
+            result.checks.append(.init(code: "capture_conditions", outcome: compared.isEmpty ? .warning : .passed,
+                                       detail: compared.isEmpty ? "Capture conditions were not recorded." : "Similar conditions: \(compared.joined(separator: "; "))."))
+        }
 
         // 6. Describe the change.
         guard let change = change(baseline: baseline, followUp: followUp, metric: metric, policy: policy),
