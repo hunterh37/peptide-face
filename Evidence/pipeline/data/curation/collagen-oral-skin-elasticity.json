@@ -1,0 +1,652 @@
+{
+  "claimId": "collagen-oral-skin-elasticity",
+  "curation": {
+    "method": "An AI assistant (Claude) screened titles and publication types from the claim's retrieval snapshot, read the abstracts and open-access funding statements of the records below, and proposed these structured extractions. Every value is tied to a verbatim quote that `pe-pipeline check` verifies against the snapshot.",
+    "humanReviewed": false,
+    "selection": "All systematic reviews/meta-analyses that report a skin-elasticity result for oral collagen, a sample of single-ingredient randomized trials (including every trial found whose abstract does not report an elasticity benefit), two multi-ingredient trials, one active-comparator trial and one animal study. Other retrieved records are listed as uncurated in the bundle's coverage section."
+  },
+  "studies": [
+    {
+      "id": "proksch-2014",
+      "pmid": "23949208",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Women aged 35-55 years", "sex": "female", "ageMin": 35, "ageMax": 55, "healthStatus": "not_reported", "n": 69},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": null, "dose": "2.5 g or 5.0 g once daily", "doseValues": [2.5, 5.0], "coInterventions": []},
+      "duration": {"value": 8, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity (primary outcome; instrument not named in the abstract)", "method": null, "direction": "improved", "comparison": "vs_placebo", "resultSummary": "Both dose groups showed a statistically significant improvement in skin elasticity compared with placebo after 8 weeks."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "Funding and author affiliations were not in the retrieved text.", "origin": "pipeline"}],
+      "evidence": {
+        "design": "In this double-blind, placebo-controlled trial, 69 women aged 35-55 years were randomized to receive 2.5 g or 5.0 g of CH or placebo once daily for 8 weeks",
+        "comparator": "In this double-blind, placebo-controlled trial",
+        "population.n": "69 women aged 35-55 years were randomized",
+        "population.age": "69 women aged 35-55 years were randomized",
+        "duration": "2.5 g or 5.0 g of CH or placebo once daily for 8 weeks",
+        "intervention": "Oral supplementation of specific collagen peptides has beneficial effects on human skin physiology",
+        "intervention.dose": "2.5 g or 5.0 g of CH or placebo once daily for 8 weeks",
+        "outcomes[0]": "At the end of the study, skin elasticity in both CH dosage groups showed a statistically significant improvement in comparison to placebo."
+      }
+    },
+    {
+      "id": "kim-2018",
+      "pmid": "29949889",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Individuals (sex and age not reported in the abstract)", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": 64},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Low-molecular-weight collagen peptide (LMWCP)", "dose": "1000 mg once daily", "doseValues": [1000], "coInterventions": []},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Three skin elasticity parameters", "method": null, "direction": "improved", "comparison": "vs_placebo", "resultSummary": "Two of three elasticity parameters were significantly higher than placebo after 12 weeks; one of three improved significantly from baseline."}
+      ],
+      "funding": {"industryInvolvement": "unclear", "statement": "The authors and the company, Newtree Co., Ltd., declare no conflict of interest to any extent."},
+      "limitations": [{"text": "Only two of three elasticity parameters differed from placebo.", "origin": "source"}],
+      "evidence": {
+        "design": "Oral Intake of Low-Molecular-Weight Collagen Peptide Improves Hydration, Elasticity, and Wrinkling in Human Skin: A Randomized, Double-Blind, Placebo-Controlled Study",
+        "comparator": "Individuals (n = 64) were randomly assigned to receive either placebo or 1000 mg of LMWCP once daily for 12 weeks.",
+        "population.n": "Individuals (n = 64) were randomly assigned to receive either placebo or 1000 mg of LMWCP once daily for 12 weeks.",
+        "duration": "Individuals (n = 64) were randomly assigned to receive either placebo or 1000 mg of LMWCP once daily for 12 weeks.",
+        "intervention": "Oral Intake of Low-Molecular-Weight Collagen Peptide",
+        "intervention.dose": "receive either placebo or 1000 mg of LMWCP once daily",
+        "outcomes[0]": "In case of skin elasticity, one parameter out of three was significantly improved in the LMWCP group from the baseline after 12 weeks, while, compared with the placebo group, two parameters out of three in the LMWCP group were higher with significance after 12 weeks.",
+        "funding": [
+          {"quote": "The authors and the company, Newtree Co., Ltd., declare no conflict of interest to any extent.", "kind": "pubmed_coi", "id": "29949889"},
+          {"quote": "This research received no external funding.", "kind": "europepmc_fulltext", "id": "PMC6073484"}
+        ]
+      }
+    },
+    {
+      "id": "sangsuwan-2021",
+      "pmid": "32009486",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Post-menopausal women", "sex": "female", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": 36},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Marine collagen hydrolysate", "dose": "5 g daily", "doseValues": [5], "coInterventions": []},
+      "duration": {"value": 4, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Cheek skin elasticity", "method": "Cutometer", "direction": "improved", "comparison": "vs_placebo", "resultSummary": "Elasticity on both cheeks increased compared with placebo after 4 weeks and remained different 4 weeks after stopping."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "Only 4 weeks of intake, shorter than the 8 to 12 weeks in the claim.", "origin": "pipeline"}],
+      "evidence": {
+        "design": "This study was a prospective, randomized, double-blind placebo-controlled trial comparing the effects of daily intake of 5-g oral CH and placebo in post-menopausal women.",
+        "comparator": "randomized, double-blind placebo-controlled trial",
+        "population.n": "A total of 36 participants were enrolled.",
+        "duration": "To evaluate the effect of collagen hydrolysate (CH) ingestion for 4 weeks on skin elasticity.",
+        "intervention": "comparing the effects of daily intake of 5-g oral CH and placebo",
+        "intervention.dose": "daily intake of 5-g oral CH",
+        "outcomes[0]": [
+          "Skin elasticity measured from left and right cheeks in participants receiving CH increased compared to placebo (p=.006, .03, respectively).",
+          "Participants were evaluated for skin elasticity, using cutometer at baseline, 2 and 4 weeks after randomization and 4 weeks after discontinuation of study agents."
+        ]
+      }
+    },
+    {
+      "id": "kim-2022",
+      "pmid": "36516059",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Adults with photoaged and dry skin (sex and age not reported in the abstract)", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": 100},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Low-molecular-weight collagen peptides", "dose": null, "coInterventions": []},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Overall elasticity (R2) and ratio of elastic recovery to total deformation (R7)", "method": null, "direction": "improved", "comparison": "vs_placebo", "resultSummary": "R2 and R7 improved significantly compared with placebo after 12 weeks (per-protocol analysis of 84 participants)."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "Efficacy was analysed per protocol (84 of 100 randomized), not by intention to treat.", "origin": "source"}],
+      "evidence": {
+        "design": "In this randomized, placebo-controlled, parallel-group, double-blinded trial, we randomly assigned study participants (n = 100) to either the test product group or placebo group at a 1:1 ratio for 12 weeks.",
+        "comparator": "In this randomized, placebo-controlled, parallel-group, double-blinded trial",
+        "population.n": "we randomly assigned study participants (n = 100) to either the test product group or placebo group",
+        "duration": "to either the test product group or placebo group at a 1:1 ratio for 12 weeks.",
+        "intervention": "Oral Supplementation of Low-Molecular-Weight Collagen Peptides Reduces Skin Wrinkles and Improves Biophysical Properties of Skin",
+        "outcomes[0]": "skin elasticity (R2 and R7), skin hydration, and TEWL were significantly improved in the test product group compared to the placebo group.",
+        "limitations": "Efficacy assessments of data from 84 participants were conducted as the per-protocol analysis."
+      }
+    },
+    {
+      "id": "lee-2023",
+      "pmid": "36916504",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Women aged 30 to 60 years", "sex": "female", "ageMin": 30, "ageMax": 60, "healthStatus": "not_reported", "n": 100},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Collagen peptide NS (CPNS)", "dose": "1650 mg per day", "doseValues": [1650], "coInterventions": []},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity", "method": null, "direction": "improved", "comparison": "vs_placebo", "resultSummary": "Elasticity was significantly improved compared with placebo after 12 weeks."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [],
+      "evidence": {
+        "design": "Oral intake of collagen peptide NS improves hydration, elasticity, desquamation, and wrinkling in human skin: a randomized, double-blinded, placebo-controlled study",
+        "comparator": "Compared with the placebo group, skin desquamation, hydration, skin wrinkling, and elasticity were significantly improved",
+        "population.n": "in a cohort of women aged from 30 to 60 years (n = 100)",
+        "population.age": "in a cohort of women aged from 30 to 60 years (n = 100)",
+        "duration": "an intake of 1650 mg per day of CPNS for 12 weeks",
+        "intervention": "Oral intake of collagen peptide NS",
+        "intervention.dose": "an intake of 1650 mg per day of CPNS for 12 weeks",
+        "outcomes[0]": "Compared with the placebo group, skin desquamation, hydration, skin wrinkling, and elasticity were significantly improved after 4, 4, 12, and 12 weeks of administration, respectively."
+      }
+    },
+    {
+      "id": "seong-2024",
+      "pmid": "37822045",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Healthy adults (sex and age not reported in the abstract)", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "healthy", "n": 100},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Low-molecular-weight collagen peptides supplement", "dose": null, "coInterventions": []},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Overall, net and biological elasticity", "method": null, "direction": "improved", "comparison": "vs_placebo", "resultSummary": "Overall, net and biological elasticity were significantly improved compared with placebo at week 12."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "The abstract calls the product a supplement but does not state the route of this trial explicitly; oral intake is assumed.", "origin": "pipeline"}],
+      "evidence": {
+        "design": "A randomized, double-blinded, placebo-controlled study was conducted to clinically evaluate the impact of low-molecular-weight collagen peptides on the human skin.",
+        "comparator": "Healthy adult participants (n = 100) were randomly assigned to receive a test product containing low-molecular-weight collagen peptides or a placebo.",
+        "population.n": "Healthy adult participants (n = 100) were randomly assigned",
+        "duration": "were measured at baseline and after 4, 8, and 12 weeks.",
+        "intervention": "Low-molecular-weight collagen peptides supplement promotes a healthy skin",
+        "outcomes[0]": "Parameters of skin elasticity, including overall elasticity, net elasticity, and biological elasticity, were also significantly improved in the test group at Week 12 as compared with the placebo group."
+      }
+    },
+    {
+      "id": "vleminckx-2024",
+      "pmid": "39143887",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Healthy East Asian women aged 43 to 65 years", "sex": "female", "ageMin": 43, "ageMax": 65, "healthStatus": "healthy", "n": 85},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Collagen peptide dietary supplement", "dose": "5 g daily", "doseValues": [5], "coInterventions": []},
+      "duration": {"value": 84, "unit": "day"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity", "method": null, "direction": "unclear", "comparison": "within_group_only", "resultSummary": "Elasticity improved within the collagen group by day 28 and within the placebo group by day 84. The abstract reports no between-group elasticity difference at the end of the study."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "Both groups used a standardised face cream before and during supplementation.", "origin": "source"}],
+      "evidence": {
+        "design": "Influence of collagen peptide supplementation on visible signs of skin and nail health and -aging in an East Asian population: A double blind, randomized, placebo-controlled trial",
+        "comparator": "randomly assigned to the collagen supplement (CP, 5 g) or placebo (maltodextrin, 5 g) group",
+        "population.n": "Eighty-five healthy women, aged from 43 to 65 years old, were randomly assigned",
+        "population.age": "Eighty-five healthy women, aged from 43 to 65 years old, were randomly assigned",
+        "duration": "At baseline, day 28 and day 84, the following hallmarks of skin and nail aging were assessed",
+        "intervention": "The primary objective of this study was to assess the effect of a collagen peptide dietary supplement on skin aging in the East Asian population.",
+        "intervention.dose": "the collagen supplement (CP, 5 g) or placebo (maltodextrin, 5 g) group",
+        "outcomes[0]": "Positive effects on skin elasticity, wrinkle visibility, nail color, and overall beauty perception were already observed within 28 days of supplementation in the CP group, while the same effects in the placebo group were only observed after 84 days.",
+        "limitations": "the volunteers in both groups used a specific face cream for 28 days prior to and throughout the supplementation period"
+      }
+    },
+    {
+      "id": "wang-2025",
+      "pmid": "41311286",
+      "registryIds": ["NCT06847035"],
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Healthy women", "sex": "female", "ageMin": null, "ageMax": null, "healthStatus": "healthy", "n": 77},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Bioactive collagen peptides (BCP)", "dose": "5000 mg/day", "doseValues": [5000], "coInterventions": []},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity (measured; result not reported in the abstract)", "method": null, "direction": "unclear", "comparison": "not_stated", "resultSummary": "Elasticity was measured, but the abstract reports significant differences from placebo only for dermal density, hydration and transepidermal water loss."}
+      ],
+      "funding": {"industryInvolvement": "yes", "statement": "Three authors are employees of Shanghai Meifute Biotechnology Co. Ltd."},
+      "limitations": [],
+      "evidence": {
+        "design": "A randomized, double-blind, placebo-controlled trial was conducted involving 77 healthy female participants aged.",
+        "comparator": "Subjects received either 5000 mg/day of BCP or placebo for 12 weeks, followed by a 4-week washout period.",
+        "population.n": "involving 77 healthy female participants",
+        "duration": "Subjects received either 5000 mg/day of BCP or placebo for 12 weeks",
+        "intervention": "Twelve weeks of oral BCP supplementation",
+        "intervention.dose": "Subjects received either 5000 mg/day of BCP or placebo",
+        "outcomes[0]": [
+          "Skin parameters-including hydration, transepidermal water loss (TEWL), elasticity, and dermal/epidermal thickness and density-were measured at baseline, Week 8, Week 12, and Week 16 using non-invasive techniques.",
+          "BCP significantly improved dermal density, hydration, and TEWL compared to placebo after 12 weeks (p < 0.05)."
+        ],
+        "funding": {"quote": "Yu Wang, Yanfeng Ma, and Yue Zhou are employees of Shanghai Meifute Biotechnology Co. Ltd.", "kind": "pubmed_coi", "id": "41311286"}
+      }
+    },
+    {
+      "id": "tak-2020",
+      "pmid": "33521019",
+      "registryIds": ["NCT03505684"],
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Women aged 40 to 60 years", "sex": "female", "ageMin": 40, "ageMax": 60, "healthStatus": "not_reported", "n": 84},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Collagen tripeptide (CTP) from Nile tilapia skin", "dose": "1,000 mg daily", "doseValues": [1000], "coInterventions": []},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity (measured; result not reported in the abstract)", "method": null, "direction": "unclear", "comparison": "not_stated", "resultSummary": "Elasticity was assessed, but the abstract reports between-group differences only for transepidermal water loss and hydration."}
+      ],
+      "funding": {"industryInvolvement": "yes", "statement": "Three authors are employed by Amicogen Inc."},
+      "limitations": [{"text": "74 of 82 participants completed the trial.", "origin": "source"}],
+      "evidence": {
+        "design": "Effect of Collagen Tripeptide and Adjusting for Climate Change on Skin Hydration in Middle-Aged Women: A Randomized, Double-Blind, Placebo-Controlled Trial",
+        "comparator": "Participants were randomized to receive placebo or 1,000 mg CTP daily for 12 weeks.",
+        "population.n": "A randomized controlled trial was conducted with 84 women between 40 and 60 years of age.",
+        "population.age": "A randomized controlled trial was conducted with 84 women between 40 and 60 years of age.",
+        "duration": "Participants were randomized to receive placebo or 1,000 mg CTP daily for 12 weeks.",
+        "intervention": "oral ingestion of CTP from the Skin of Nile Tilapia (Oreochromis niloticus) is well-tolerated",
+        "intervention.dose": "Participants were randomized to receive placebo or 1,000 mg CTP daily for 12 weeks.",
+        "outcomes[0]": [
+          "Skin hydration, wrinkling, and elasticity were assessed at baseline and after 6 and 12 weeks",
+          "Compared with the control group, trans-epidermal water loss was reduced more in the CTP group after 12 weeks (P < 0.05)."
+        ],
+        "funding": {"quote": "DKS, AHK, and JIK is currently employed by Amicogen Inc. Biotech R & D center.", "kind": "pubmed_coi", "id": "33521019"},
+        "limitations": "Of the 82 participants, 74 completed the trial without adverse effects."
+      }
+    },
+    {
+      "id": "zague-2025",
+      "pmid": "40518844",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Women aged 45 to 60 years", "sex": "female", "ageMin": 45, "ageMax": 60, "healthStatus": "not_reported", "n": 85},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Collagen oligopeptides (Col-OP)", "dose": "2.5 g daily", "doseValues": [2.5], "coInterventions": []},
+      "duration": {"value": 84, "unit": "day"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity", "method": "Cutometer", "direction": "improved", "comparison": "vs_placebo", "resultSummary": "Firmness and elasticity improved significantly compared with placebo (P < .05); hydration did not."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [],
+      "evidence": {
+        "design": "a double-blind, randomized, placebo-controlled study with 85 women aged 45-60 years examined the effects of daily 2.5 g Col-OP supplementation over 84 days",
+        "comparator": "a double-blind, randomized, placebo-controlled study",
+        "population.n": "a double-blind, randomized, placebo-controlled study with 85 women aged 45-60 years",
+        "population.age": "with 85 women aged 45-60 years",
+        "duration": "daily 2.5 g Col-OP supplementation over 84 days",
+        "intervention": "Oral Collagen Oligopeptides as a Modulator of Skin Health",
+        "intervention.dose": "daily 2.5 g Col-OP supplementation over 84 days",
+        "outcomes[0]": [
+          "Clinically, Col-OP significantly enhanced skin firmness and elasticity compared with placebo (P < .05), while improvements in skin hydration did not achieve statistical significance.",
+          "measuring skin hydration (Corneometer®), firmness, and elasticity (Cutometer®)"
+        ]
+      }
+    },
+    {
+      "id": "morakul-2024",
+      "pmid": "39075819",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Women", "sex": "female", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": 72},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Tuna collagen peptides", "dose": null, "coInterventions": []},
+      "duration": {"value": 8, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity", "method": null, "direction": "improved", "comparison": "vs_placebo", "resultSummary": "Test and placebo groups differed significantly at 8 weeks for all parameters, including elasticity, except facial transepidermal water loss."}
+      ],
+      "funding": {"industryInvolvement": "yes", "statement": "Supported by a national research programme and Thai Union Group PCL."},
+      "limitations": [],
+      "evidence": {
+        "design": "A randomized, placebo-controlled, double-blind clinical trial was conducted on 72 women",
+        "comparator": "randomly assigned to receive either tuna collagen peptides (n = 36) or a placebo (n = 36) orally for 8 weeks",
+        "population.n": "A randomized, placebo-controlled, double-blind clinical trial was conducted on 72 women",
+        "duration": "or a placebo (n = 36) orally for 8 weeks",
+        "intervention": "randomly assigned to receive either tuna collagen peptides (n = 36) or a placebo (n = 36) orally for 8 weeks",
+        "outcomes[0]": [
+          "The test and placebo groups showed statistically significant differences at 8 weeks for all parameters except for the TEWL at the face.",
+          "the test group experienced a significant increase in skin hydration, elasticity, and density, along with a decrease in TEWL compared to the baseline."
+        ],
+        "funding": {"quote": "This research paper is supported by the Office of National Higher Education Science Research and Innovation Policy Council through the Program Management Unit for Competitiveness and Thai Union Group PCL.", "kind": "pubmed_coi", "id": "39075819"}
+      }
+    },
+    {
+      "id": "evans-2021",
+      "pmid": "32799362",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "triple-blind",
+      "comparator": "placebo",
+      "population": {"description": "Women aged 45 to 60 years", "sex": "female", "ageMin": 45, "ageMax": 60, "healthStatus": "not_reported", "n": null},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Vinh Wellness Collagen (hydrolyzed freshwater fish collagen)", "dose": null, "coInterventions": []},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Cheek skin elasticity (Cutometer) and self-rated elasticity", "method": "Cutometer", "direction": "unclear", "comparison": "within_group_only", "resultSummary": "Instrument-measured elasticity improved from baseline only in a planned age subgroup (45-54 years). The abstract reports self-rated elasticity improving more than placebo but no between-group instrument result."}
+      ],
+      "funding": {"industryInvolvement": "yes", "statement": "Funded by Vinh Hoan Corporation."},
+      "limitations": [{"text": "Sample size is not stated in the abstract.", "origin": "pipeline"}],
+      "evidence": {
+        "design": "The objective of this randomized, triple-blind, placebo-controlled study was to evaluate the safety and efficacy of a hydrolyzed marine collagen (Vinh Wellness Collagen, VWC) on aspects of skin health and quality in women between 45 and 60 years of age.",
+        "comparator": "randomized, triple-blind, placebo-controlled study",
+        "population.age": "in women between 45 and 60 years of age",
+        "duration": "Outcomes were assessed at weeks 0 (baseline), 6, and 12.",
+        "intervention": "The results of this study support the use of fish-derived hydrolyzed collagen for the improvement of skin health in an aging population.",
+        "outcomes[0]": [
+          "A planned subgroup analysis based on age showed women 45-54 years had a significant 20% and 10% improvement in cheek skin elasticity from baseline to week 6 (P = .016) and 12 (P = .022), respectively.",
+          "At week 12, participants in the VWC group reported greater percentage improvements in overall skin score (9%) and wrinkle (15%), elasticity (23%), hydration (14%), radiance (22%), and firmness (25%) scores vs placebo."
+        ],
+        "funding": {"quote": "Vinh Hoan Corporation", "kind": "pubmed_grants", "id": "32799362"}
+      }
+    },
+    {
+      "id": "choi-2014",
+      "pmid": "24131075",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": null,
+      "comparator": "untreated_control",
+      "population": {"description": "Healthy volunteers", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "healthy", "n": 32},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Collagen tripeptide supplement", "dose": "3 g daily", "doseValues": [3], "coInterventions": []},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Cutometer change from baseline", "method": "Cutometer", "direction": "improved", "comparison": "vs_untreated_control", "resultSummary": "Change from baseline in cutometer readings differed significantly from the no-supplement group (p = 0.005)."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [
+        {"text": "The control group received no supplement rather than a placebo, so participants and assessors may not have been blinded.", "origin": "pipeline"},
+        {"text": "32 participants were split across four groups.", "origin": "pipeline"}
+      ],
+      "evidence": {
+        "design": "Effects of collagen tripeptide supplement on skin properties: a prospective, randomized, controlled study.",
+        "comparator": "Thirty-two healthy volunteers were randomized to receive either no supplement (Group A), CP 3 g (Group B), CP 3 g, and vitamin C 500 mg (Group C), or vitamin C 500 mg (Group D) daily for 12 weeks.",
+        "population.n": "Thirty-two healthy volunteers were randomized",
+        "duration": "or vitamin C 500 mg (Group D) daily for 12 weeks.",
+        "intervention": "We investigated to evaluate the effect of daily collagen peptide (CP) supplement on skin properties.",
+        "intervention.dose": "no supplement (Group A), CP 3 g (Group B)",
+        "outcomes[0]": "There were statistically significant differences in cutometer from baseline between Groups A and B (p = 0.005) and Groups A and C (p = 0.015)."
+      }
+    },
+    {
+      "id": "chen-2023",
+      "pmid": "37970760",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "active_comparator",
+      "population": {"description": "Healthy adults aged 22 to 30", "sex": "not_reported", "ageMin": 22, "ageMax": 30, "healthStatus": "healthy", "n": 30},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "Collagen peptides rich in X-Hyp or X-Hyp-Gly", "dose": "5 grams daily", "doseValues": [5], "coInterventions": []},
+      "duration": {"value": 42, "unit": "day"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "R2 and R7 (Cutometer)", "method": "Cutometer", "direction": "improved", "comparison": "within_group_only", "resultSummary": "Elasticity rose from baseline in the intervention group. The control group took a different collagen hydrolysate, so this trial cannot separate collagen from no collagen."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [],
+      "evidence": {
+        "design": "A double-blind, randomized study was conducted on 30 healthy adult participants aged between 22 and 30.",
+        "comparator": "Normal collagen hydrolysates were used as the control, and each participant received a daily powdered drink containing either 5 grams of collagen peptides or hydrolysates (n = 15 in each group) for a period of 42 days.",
+        "population.n": "A double-blind, randomized study was conducted on 30 healthy adult participants",
+        "population.age": "healthy adult participants aged between 22 and 30",
+        "duration": "for a period of 42 days",
+        "intervention": "This study aimed to evaluate the effects of oral supplementation with collagen peptides rich in X-Hyp or X-Hyp-Gly on skin properties in a clinical setting.",
+        "intervention.dose": "a daily powdered drink containing either 5 grams of collagen peptides or hydrolysates",
+        "outcomes[0]": "Skin elasticity was evaluated using the Cutometer, revealing a significant increase in the intervention group's skin elasticity (R2 values: 0.86 to 0.92, P < 0.001; R7 values: 0.77 to 0.84, P < 0.001)."
+      }
+    },
+    {
+      "id": "bolke-2019",
+      "pmid": "31627309",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "blind",
+      "comparator": "placebo",
+      "population": {"description": "Healthy women aged 35 years or older", "sex": "female", "ageMin": 35, "ageMax": null, "healthStatus": "healthy", "n": 72},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "ELASTEN (drinking ampoules)", "dose": "2.5 g collagen peptides daily", "doseValues": [2.5], "coInterventions": ["acerola fruit extract", "vitamin C", "zinc", "biotin", "vitamin E complex"]},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity", "method": "Cutometry", "direction": "improved", "comparison": "vs_placebo", "resultSummary": "Differences from placebo were statistically significant for all test parameters, including elasticity."}
+      ],
+      "funding": {"industryInvolvement": "yes", "statement": "Funded by Quiris Healthcare, the product's maker."},
+      "limitations": [{"text": "The product combines collagen peptides with vitamins, zinc and plant extract, so the effect of collagen alone cannot be separated.", "origin": "pipeline"}],
+      "evidence": {
+        "design": "The purpose of this randomized, placebo-controlled, blind study was to investigate the effects of the drinkable nutraceutical ELASTEN® (QUIRIS Healthcare, Gütersloh, Germany) on skin aging and skin health.",
+        "comparator": "They received either the food supplement (n = 36) or a placebo (n = 36) for twelve weeks.",
+        "population.n": "This controlled interventional trial was performed on 72 healthy women aged 35 years or older.",
+        "population.age": "72 healthy women aged 35 years or older",
+        "duration": "They received either the food supplement (n = 36) or a placebo (n = 36) for twelve weeks.",
+        "intervention": "Drinking ampoules provides a blend of 2.5 g of collagen peptides, acerola fruit extract, vitamin C, zinc, biotin, and a native vitamin E complex.",
+        "intervention.dose": "a blend of 2.5 g of collagen peptides",
+        "outcomes[0]": [
+          "The differences between the verum group and the placebo group were statistically significant for all test parameters.",
+          "cutometry (elasticity)"
+        ],
+        "funding": {"quote": "This research was funded by Quiris Healthcare, Germany.", "kind": "europepmc_fulltext", "id": "PMC6835901"}
+      }
+    },
+    {
+      "id": "wisutthathum-2026",
+      "pmid": "43047132",
+      "design": "randomized_controlled_trial",
+      "species": "human",
+      "blinding": "double-blind",
+      "comparator": "placebo",
+      "population": {"description": "Thai adults aged 30-60 with mild-to-moderate facial wrinkles", "sex": "not_reported", "ageMin": 30, "ageMax": 60, "healthStatus": "healthy", "n": 140},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": "HYCOS collagen drink", "dose": null, "coInterventions": ["glutathione", "vitamin E"]},
+      "duration": {"value": 12, "unit": "week"},
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Gross (R2), net (R5) and overall (R7) elasticity", "method": "Cutometer", "direction": "improved", "comparison": "vs_placebo", "resultSummary": "R2, R5 and R7 improved more than placebo after 12 weeks (p < 0.05)."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "The product combines hydrolyzed collagen with glutathione and vitamin E.", "origin": "pipeline"}],
+      "evidence": {
+        "design": "A 12-week double-blind, randomized placebo-controlled trial was conducted in 140 Thai participants aged 30-60 with mild-to-moderate facial wrinkles.",
+        "comparator": "Participants were received either HYCOS collagen (hydrolyzed collagen with Glutathione and Vitamin E) or a placebo drink.",
+        "population.n": "conducted in 140 Thai participants aged 30-60",
+        "population.age": "140 Thai participants aged 30-60 with mild-to-moderate facial wrinkles",
+        "duration": "A 12-week double-blind, randomized placebo-controlled trial",
+        "intervention": [
+          "Participants were received either HYCOS collagen (hydrolyzed collagen with Glutathione and Vitamin E) or a placebo drink.",
+          "Oral collagen supplements are widely marketed for improving skin aging parameters"
+        ],
+        "outcomes[0]": "The test product group demonstrated greater improvements in skin elasticity; gross elasticity (R2), net elasticity (R5), and overall elasticity (R7) compared with placebo (p < 0.05)."
+      }
+    },
+    {
+      "id": "oba-2013",
+      "pmid": "23815353",
+      "design": "animal_study",
+      "species": "animal",
+      "blinding": null,
+      "comparator": "untreated_control",
+      "population": {"description": "Hairless mice exposed to UVB", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": null},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": null, "dose": null, "coInterventions": []},
+      "duration": null,
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Dorsal skin elasticity after repeated UVB exposure", "method": null, "direction": "improved", "comparison": "vs_untreated_control", "resultSummary": "In mice, collagen hydrolysate improved skin elasticity reduced by repeated UVB exposure."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "Animal model of UV damage; it does not show an effect in people.", "origin": "pipeline"}],
+      "evidence": {
+        "design": "Here, we investigated the loss of epidermal barrier function and skin elasticity induced by UVB irradiation in hairless mice fed collagen hydrolysate.",
+        "comparator": "Repeated UVB irradiation decreased skin elasticity and dermal hyaluronic acid (HA) content in control mice",
+        "intervention": "Mice were orally administered collagen hydrolysate",
+        "outcomes[0]": "collagen hydrolysate significantly suppressed both the increase in TEWL and the decrease in stratum corneum water content and improved skin elasticity and dermal HA content."
+      }
+    },
+    {
+      "id": "pu-2023",
+      "pmid": "37432180",
+      "design": "systematic_review_meta_analysis",
+      "species": "human",
+      "blinding": null,
+      "comparator": "pooled_controls",
+      "population": {"description": "Participants of 26 randomized controlled trials", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": 1721},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": null, "dose": null, "coInterventions": []},
+      "duration": null,
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Pooled skin elasticity", "method": null, "direction": "improved", "comparison": "pooled_vs_control", "resultSummary": "Pooled elasticity improved compared with placebo (test for overall effect Z = 4.49, p < 0.00001). The authors identified several biases in the included trials."}
+      ],
+      "funding": {"industryInvolvement": "no", "statement": "Funded by Taipei Municipal Wanfang Hospital; authors declare no conflict of interest."},
+      "riskOfBias": {"status": "reported_by_source", "statement": "The authors identified several biases in the included RCTs."},
+      "limitations": [],
+      "evidence": {
+        "design": "This paper presents a systematic review and meta-analysis of 26 randomized controlled trials (RCTs) involving 1721 patients",
+        "comparator": "compared to the placebo group",
+        "population.n": "26 randomized controlled trials (RCTs) involving 1721 patients",
+        "intervention": "Effects of Oral Collagen for Skin Anti-Aging: A Systematic Review and Meta-Analysis",
+        "outcomes[0]": "and elasticity (test for overall effect: Z = 4.49, p < 0.00001) compared to the placebo group",
+        "riskOfBias": "The study also identified several biases in the included RCTs.",
+        "funding": [
+          {"quote": "This research was funded by Taipei Municipal Wanfang Hospital (managed by Taipei Medical University), grant number 111TMU-WFH-06.", "kind": "europepmc_fulltext", "id": "PMC10180699"},
+          {"quote": "The authors declare no conflict of interest.", "kind": "pubmed_coi", "id": "37432180"}
+        ]
+      }
+    },
+    {
+      "id": "danessa-2025",
+      "pmid": "40826844",
+      "design": "systematic_review_meta_analysis",
+      "species": "human",
+      "blinding": null,
+      "comparator": "pooled_controls",
+      "population": {"description": "Participants of ten randomized controlled trials, mostly women", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": 646},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": null, "dose": "1-10 g/day across trials", "coInterventions": ["other ingredients in some of the pooled products (the review pooled 'collagen-based supplements')"]},
+      "duration": null,
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Pooled skin elasticity", "method": null, "direction": "improved", "comparison": "pooled_vs_control", "resultSummary": "Pooled elasticity favoured collagen (SMD 0.61, CI 0.21 to 1.02).", "effect": {"metric": "SMD", "value": 0.61, "ciLower": 0.21, "ciUpper": 1.02, "ciLevel": null}}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "riskOfBias": {"status": "reported_by_source", "statement": "Risk of bias was generally unclear and publication bias could not be assessed."},
+      "limitations": [
+        {"text": "Moderate heterogeneity (I2 = 55.5-56.5%) may limit generalisability.", "origin": "source"},
+        {"text": "Findings are more applicable to females.", "origin": "source"}
+      ],
+      "evidence": {
+        "design": "It includes ten randomised controlled trials (RCTs) with a total of 646 participants.",
+        "comparator": "It includes ten randomised controlled trials (RCTs)",
+        "population.n": "It includes ten randomised controlled trials (RCTs) with a total of 646 participants.",
+        "intervention": [
+          "Oral administration of collagen supplement in a dose ranging from 1-10 g/day was statistically effective in increasing the skin hydration and elasticity.",
+          "To assess the impact of collagen-based supplements on the signs of skin ageing and determine the effective dosage."
+        ],
+        "outcomes[0]": "collagen supplements were statistically effective in increasing skin hydration (SMD 1.25 (CI: 0.77-1.74)) and elasticity (SMD 0.61 (CI: 0.21-1.02))",
+        "riskOfBias": "The risk of bias was generally unclear, and publication bias could not be assessed due to the small number of studies.",
+        "limitations": [
+          "Moderate heterogeneity (I2 = 55.5-56.5%) may limit generalisability.",
+          "The findings are more applicable to females."
+        ]
+      }
+    },
+    {
+      "id": "batool-2026",
+      "pmid": "43047141",
+      "design": "systematic_review_meta_analysis",
+      "species": "human",
+      "blinding": null,
+      "comparator": "pooled_controls",
+      "population": {"description": "Healthy adults in 35 randomized controlled trials", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "healthy", "n": 2534},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": null, "dose": null, "coInterventions": []},
+      "duration": null,
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Pooled instrumental skin elasticity", "method": null, "direction": "improved", "comparison": "pooled_vs_control", "resultSummary": "Pooled elasticity favoured collagen (SMD 0.62, 95% CI 0.15 to 1.10); the authors report elasticity gains required at least 12 weeks.", "effect": {"metric": "SMD", "value": 0.62, "ciLower": 0.15, "ciUpper": 1.1, "ciLevel": 0.95}}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "Previous syntheses were limited by severe methodological heterogeneity; wrinkle, roughness and density effects in this one were judged statistical artifacts.", "origin": "source"}],
+      "evidence": {
+        "design": "Thirty-five randomized controlled trials comprising 2534 participants were included.",
+        "comparator": "Randomized controlled trials evaluating oral collagen supplementation in healthy adults were included.",
+        "population.n": "Thirty-five randomized controlled trials comprising 2534 participants were included.",
+        "intervention": "Randomized controlled trials evaluating oral collagen supplementation in healthy adults were included.",
+        "outcomes[0]": [
+          "skin elasticity (SMD = 0.62; 95% CI: 0.15-1.10)",
+          "with elasticity and barrier improvements requiring at least 12 weeks of supplementation"
+        ],
+        "limitations": [
+          "previous evidence syntheses have been limited by severe methodological heterogeneity",
+          "apparent improvements in structural parameters, specifically skin wrinkles, roughness, and dermal density, were statistical artifacts driven by high-leverage outliers and severe inter-study heterogeneity"
+        ]
+      }
+    },
+    {
+      "id": "grimes-2026",
+      "pmid": "43047302",
+      "design": "meta_research_reanalysis",
+      "species": "human",
+      "blinding": null,
+      "comparator": "pooled_controls",
+      "population": {"description": "Primary collagen trials included in earlier meta-analyses", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": null},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": null, "dose": null, "coInterventions": []},
+      "duration": null,
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin-aging parameters including elasticity (the abstract does not give an elasticity-only result)", "method": null, "direction": "no_significant_difference", "comparison": "pooled_vs_control", "nullIsInformative": false, "resultSummary": "Re-analysing two major meta-analyses, the authors found inaccurate data reporting and inappropriate pooling of measures; a dose-adjusted meta-regression found no evidence of benefit."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [
+        {"text": "The abstract reports skin-aging outcomes together, not an elasticity-specific estimate.", "origin": "pipeline"},
+        {"text": "Finding no evidence of benefit is not the same as showing there is no effect.", "origin": "pipeline"}
+      ],
+      "evidence": {
+        "design": "To investigate major existing meta-analyses on oral collagen supplementation and perform a technical re-analysis of both methodology and reported results, as well as a full meta-regression of constituent collagen studies accounting for dose effects to ascertain evidence quality.",
+        "comparator": "Meta-regression of collagen studies accounting for dose variations in primary studies found no evidence of benefit from collagen supplementation.",
+        "intervention": "To investigate major existing meta-analyses on oral collagen supplementation",
+        "outcomes[0]": [
+          "In both identified meta-analyses, we find inaccurate reporting of data from primary studies and inappropriate combinations of measures likely to give rise to spurious results.",
+          "Meta-regression of collagen studies accounting for dose variations in primary studies found no evidence of benefit from collagen supplementation.",
+          "with various trials finding conflicting results on skin parameters such as reduction in wrinkle depth, increases in hydration and elasticity"
+        ]
+      }
+    },
+    {
+      "id": "nukaly-2026",
+      "pmid": "41924746",
+      "design": "systematic_review_meta_analysis",
+      "species": "human",
+      "blinding": null,
+      "comparator": "pooled_controls",
+      "population": {"description": "Participants of 19 randomized trials of oral and topical peptides", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "not_reported", "n": 1341},
+      "intervention": {"substanceId": "peptides_various", "formulation": "various_peptides", "route": "mixed", "productName": null, "dose": null, "coInterventions": []},
+      "duration": null,
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Pooled skin elasticity", "method": null, "direction": "mixed", "comparison": "pooled_vs_control", "resultSummary": "Effects on elasticity were inconsistent across trials of oral and topical peptides."}
+      ],
+      "funding": {"industryInvolvement": "not_reported", "statement": null},
+      "limitations": [{"text": "Pools oral and topical peptides of several kinds, not oral collagen alone.", "origin": "pipeline"}],
+      "evidence": {
+        "design": "Randomized controlled trials (RCTs) assessing peptide effects on skin aging parameters were included.",
+        "comparator": "Randomized controlled trials (RCTs) assessing peptide effects on skin aging parameters were included.",
+        "population.n": "Nineteen RCTs involving 1,341 participants were analyzed.",
+        "intervention": "This systematic review and meta-analysis (SRMA) evaluates the efficacy and safety of oral and topical peptides in improving hydration, elasticity, wrinkles, and brightness.",
+        "outcomes[0]": "While effects on elasticity and density were inconsistent, peptides were well tolerated"
+      }
+    },
+    {
+      "id": "bassila-2026",
+      "pmid": "42342959",
+      "design": "systematic_review",
+      "species": "human",
+      "blinding": null,
+      "comparator": "mixed_controls",
+      "population": {"description": "Adults in 25 randomized trials (13 to 236 participants each); seven trials enrolled people with chronic disease", "sex": "not_reported", "ageMin": null, "ageMax": null, "healthStatus": "mixed", "n": null},
+      "intervention": {"substanceId": "collagen_hydrolysate", "formulation": "hydrolyzed_collagen_peptides", "route": "oral", "productName": null, "dose": null, "coInterventions": []},
+      "duration": null,
+      "outcomes": [
+        {"endpointId": "skin_elasticity", "measure": "Skin elasticity (descriptive synthesis, no pooled estimate)", "method": null, "direction": "improved", "comparison": "pooled_vs_control", "resultSummary": "Elasticity improved over placebo in 10 of 13 trials; most included trials were rated at high risk of bias."}
+      ],
+      "funding": {"industryInvolvement": "unclear", "statement": "One author is an employee of Lumanity and reports no conflict specific to the review."},
+      "riskOfBias": {"status": "reported_by_source", "statement": "The majority of included trials were rated as having a high risk of bias."},
+      "limitations": [{"text": "Descriptive synthesis; trials compared with placebo or active comparators.", "origin": "source"}],
+      "evidence": {
+        "design": "This systematic literature review (SLR) synthesizes the findings from randomized controlled trials (RCTs) evaluating the efficacy, safety, and quality of life (QoL) outcomes of HC supplementation in adults.",
+        "comparator": "to identify RCTs assessing oral HC versus placebo or active comparators",
+        "intervention": "Oral hydrolyzed collagen (HC) supplementation is widely recommended for improving age-related skin changes.",
+        "outcomes[0]": "HC supplementation demonstrated significant improvements over placebo in key skin parameters: skin hydration (improved in 10 of 15 trials), skin elasticity (10 of 13 trials), and wrinkle depth or volume (9 of 10 trials).",
+        "riskOfBias": "The majority of included trials were rated as having a high risk of bias.",
+        "funding": {"quote": "M.S. is an employee of Lumanity. He does not have any conflicts of interest specifically related to the present review.", "kind": "pubmed_coi", "id": "42342959"},
+        "limitations": "Results regarding TEWL were less consistent."
+      }
+    }
+  ],
+  "excluded": [
+    {"pmid": "35223163", "reason": "Narrative review of oral and topical collagen without its own pooled analysis; it does not add data beyond the trials it cites."},
+    {"pmid": "41809116", "reason": "Umbrella review that re-pools existing meta-analyses across skin, bone and muscle outcomes; the meta-analyses themselves are assessed directly to avoid counting the same trials twice."}
+  ]
+}

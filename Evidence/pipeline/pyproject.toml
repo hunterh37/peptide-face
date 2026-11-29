@@ -1,0 +1,27 @@
+[project]
+name = "peptide-evidence-pipeline"
+version = "0.1.0"
+description = "Development-time evidence retrieval and bundle preparation for PeptideFace claim comparison. Public research data only; never handles personal data."
+requires-python = ">=3.10"
+dependencies = [
+  # The hackathon starter's PubMed / Europe PMC / ClinicalTrials.gov clients,
+  # pinned to an exact commit so retrieval behaviour cannot drift underneath us.
+  "pephack @ git+https://github.com/sergeicu/peptide-evidence-hack@6db89675784e4aff02e4c6ada758a9070534c54c",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pe-pipeline = "pe_pipeline.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

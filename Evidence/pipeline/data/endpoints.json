@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "endpoints": [
+    {
+      "id": "skin_elasticity",
+      "label": "Skin elasticity",
+      "category": "skin_biomechanics",
+      "unit": null,
+      "improvementDirection": "increase",
+      "measurementMethods": [
+        "Suction-based skin elasticity meters such as the Cutometer, reporting parameters such as R2 (gross elasticity), R5 (net elasticity) and R7 (biological elasticity)",
+        "Other instrument-based viscoelasticity measurements on facial or forearm skin"
+      ],
+      "metricRoles": [],
+      "notMeasurableExplanation": "Studies measure skin elasticity with an instrument applied to the skin, usually in a clinic. No Apple Health data type measures skin mechanics, so resting heart rate, sleep or step data cannot show whether skin elasticity changed."
+    },
+    {
+      "id": "skin_hydration",
+      "label": "Skin hydration",
+      "category": "skin_biophysics",
+      "unit": null,
+      "improvementDirection": "increase",
+      "measurementMethods": [
+        "Corneometry (capacitance of the outer skin layer)",
+        "Transepidermal water loss meters"
+      ],
+      "metricRoles": [],
+      "notMeasurableExplanation": "Skin hydration is measured with skin-contact instruments. No Apple Health data type measures it."
+    },
+    {
+      "id": "resting_heart_rate",
+      "label": "Resting heart rate",
+      "category": "cardiovascular",
+      "unit": "count/min",
+      "improvementDirection": "decrease",
+      "measurementMethods": [
+        "Wearable-estimated resting heart rate (for example the daily estimate Apple Watch writes to Health)",
+        "Resting pulse measured in a clinic"
+      ],
+      "metricRoles": [
+        {
+          "metricId": "resting_heart_rate",
+          "role": "direct",
+          "rationale": "Same physiological quantity. A wearable's daily estimate is not identical to a clinic measurement."
+        },
+        {
+          "metricId": "step_count",
+          "role": "context",
+          "rationale": "A change in physical activity can shift resting heart rate on its own, so it is shown next to the result but never used as the result."
+        }
+      ],
+      "notMeasurableExplanation": null
+    },
+    {
+      "id": "sleep_duration",
+      "label": "Sleep duration",
+      "category": "sleep",
+      "unit": "min",
+      "improvementDirection": "increase",
+      "measurementMethods": [
+        "Wearable sleep staging (time asleep)",
+        "Polysomnography",
+        "Sleep diaries"
+      ],
+      "metricRoles": [
+        {
+          "metricId": "sleep_analysis",
+          "role": "direct",
+          "rationale": "Time asleep derived from Apple Health sleep samples. Consumer sleep tracking is an estimate and differs from polysomnography."
+        },
+        {
+          "metricId": "step_count",
+          "role": "context",
+          "rationale": "Activity changes can affect sleep, so they are shown as context only."
+        }
+      ],
+      "notMeasurableExplanation": null
+    },
+    {
+      "id": "daily_step_count",
+      "label": "Daily step count",
+      "category": "activity",
+      "unit": "count",
+      "improvementDirection": "increase",
+      "measurementMethods": [
+        "Phone or wearable pedometer"
+      ],
+      "metricRoles": [
+        {
+          "metricId": "step_count",
+          "role": "direct",
+          "rationale": "Daily step totals from Apple Health, using one source per day so devices are not double counted."
+        }
+      ],
+      "notMeasurableExplanation": null
+    }
+  ],
+  "notes": "improvementDirection: which direction studies call 'improved' for this endpoint. It is used only to read study findings against a claim's stated direction, never as a health judgement about an individual."
+}

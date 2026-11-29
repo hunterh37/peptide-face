@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "claims": [
+    {
+      "id": "collagen-oral-skin-elasticity",
+      "text": "Taking hydrolyzed collagen peptides by mouth every day for 8 to 12 weeks improves skin elasticity in adults.",
+      "compound": {
+        "substanceId": "collagen_hydrolysate",
+        "formulation": "hydrolyzed_collagen_peptides",
+        "route": "oral"
+      },
+      "endpoint": {"endpointId": "skin_elasticity", "claimedDirection": "increase"},
+      "population": {"description": "Adults", "sex": "any", "ageMin": 18, "ageMax": null},
+      "timeHorizon": {"minDays": 56, "maxDays": 84, "description": "8 to 12 weeks of daily intake"},
+      "assessable": true,
+      "vaguenessReasons": [],
+      "isSynthetic": false,
+      "searches": {
+        "pubmed": {
+          "query": "(\"collagen peptide\"[tiab] OR \"collagen peptides\"[tiab] OR \"collagen hydrolysate\"[tiab] OR \"collagen hydrolysates\"[tiab] OR \"hydrolyzed collagen\"[tiab] OR \"hydrolysed collagen\"[tiab] OR \"collagen tripeptide\"[tiab] OR \"collagen supplement\"[tiab] OR \"collagen supplementation\"[tiab] OR \"oral collagen\"[tiab]) AND skin[tiab] AND elasticity[tiab]",
+          "retmax": 200
+        },
+        "europepmc": {
+          "query": "(TITLE_ABS:\"collagen peptide\" OR TITLE_ABS:\"collagen peptides\" OR TITLE_ABS:\"collagen hydrolysate\" OR TITLE_ABS:\"hydrolyzed collagen\" OR TITLE_ABS:\"hydrolysed collagen\" OR TITLE_ABS:\"collagen tripeptide\" OR TITLE_ABS:\"collagen supplementation\" OR TITLE_ABS:\"oral collagen\") AND TITLE_ABS:skin AND TITLE_ABS:elasticity",
+          "maxResults": 200
+        },
+        "clinicaltrials": {"intervention": "collagen", "outcome": "elasticity", "maxResults": 200}
+      }
+    },
+    {
+      "id": "collagen-vague-skin-health",
+      "text": "Collagen is good for your skin.",
+      "compound": {
+        "substanceId": "collagen_hydrolysate",
+        "formulation": "unspecified",
+        "route": "unspecified"
+      },
+      "endpoint": null,
+      "population": null,
+      "timeHorizon": null,
+      "assessable": false,
+      "vaguenessReasons": [
+        "It names no measurable outcome (\"good for\" is not an endpoint).",
+        "It names no population, route, formulation, dose or time horizon.",
+        "No study result could confirm or refute it as written."
+      ],
+      "isSynthetic": false,
+      "searches": null
+    }
+  ]
+}
