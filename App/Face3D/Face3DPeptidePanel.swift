@@ -31,7 +31,8 @@ struct Face3DLiveControls: View {
 
 /// Vertical peptide list beside the 3D volume. Tap loads the vial; Apply renders it on the head.
 struct Face3DPeptidePanel: View {
-    @State private var model = Face3DModel.current
+    private var hub = Face3DHub.shared
+    private var model: Face3DModel? { hub.model }
     private let peptides = Peptide.all.filter { $0.profile != nil }
         .sorted { ($0.evidenceScore ?? 0, $0.popularity) > ($1.evidenceScore ?? 0, $1.popularity) }
 
@@ -39,17 +40,23 @@ struct Face3DPeptidePanel: View {
         if let model {
             content(model)
         } else {
-            Text("Open the 3D face first").foregroundStyle(.secondary).padding()
+            VStack(spacing: 12) {
+                Image(systemName: "cube.transparent").font(.system(size: 54))
+                Text("Open 3D from Home").font(.title.bold())
+            }.foregroundStyle(.secondary).padding()
         }
     }
 
     private func content(_ model: Face3DModel) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("ON FACE").font(.caption.weight(.bold)).tracking(1.4).foregroundStyle(.secondary)
-                Text(model.title).font(.screenTitle)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("ON FACE").font(.caption.weight(.bold)).tracking(1.6).foregroundStyle(.secondary)
+                Text(model.title).font(.system(size: 40, weight: .black, design: .serif))
+                    .contentTransition(.opacity).animation(.snappy, value: model.title)
+                    .lineLimit(1).minimumScaleFactor(0.5)
             }
-            Face3DLiveControls(model: model)
+            Face3DReadout(model: model)
+            Face3DLiveControls(model: model).controlSize(.large)
             Text("Drag the vial onto the face, or tap Apply.").font(.footnote).foregroundStyle(.secondary)
             ScrollView {
                 LazyVStack(spacing: 8) {
@@ -85,6 +92,30 @@ struct Face3DPeptidePanel: View {
         .hoverEffect()
         .onTapGesture { model.vial = p }
         .accessibilityLabel("\(p.name), \(loaded ? "in vial" : "tap to load vial")")
+    }
+}
+
+/// Large live numbers for the effect at the current slider values.
+struct Face3DReadout: View {
+    var model: Face3DModel
+    var body: some View {
+        let items = model.readout
+        if !items.isEmpty {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
+                ForEach(items, id: \.0) { name, v in
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(String(format: "%+.0f%%", v)).font(.system(size: 34, weight: .heavy).monospacedDigit())
+                            .contentTransition(.numericText(value: v))
+                            .foregroundStyle(v == 0 ? Color.secondary : Color.green)
+                        Text(name.uppercased()).font(.caption.weight(.bold)).tracking(1.2).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .animation(.snappy, value: model.liveWeeks)
+            .animation(.snappy, value: model.strength)
+            .padding(16)
+            .background(.thinMaterial, in: .rect(cornerRadius: 20))
+        }
     }
 }
 

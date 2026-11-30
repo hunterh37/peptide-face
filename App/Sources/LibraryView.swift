@@ -99,11 +99,11 @@ struct LibraryView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(weeks == 0 ? "WEEK 0 BASELINE" : "WEEK \(weeks)")
                         .font(.caption.weight(.bold)).tracking(1.4).foregroundStyle(.white.opacity(0.75))
-                    Text("See your face in 6 months")
+                    Text(featured.first.map { "\($0.name) on your face, 6 months" } ?? "See your face in 6 months")
                         .font(.screenTitle).foregroundStyle(.white)
                     HStack(spacing: 10) {
                         Button { simulate = featured.first } label: {
-                            Label("Simulate", systemImage: "sparkles")
+                            Label("Simulate \(featured.first?.name ?? "")", systemImage: "sparkles")
                                 .font(.subheadline.weight(.semibold)).foregroundStyle(.black)
                                 .padding(.horizontal, 16).padding(.vertical, 10)
                                 .background(Capsule().fill(.white))

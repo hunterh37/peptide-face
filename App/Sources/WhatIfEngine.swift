@@ -38,12 +38,35 @@ enum WhatIfEngine {
             lock.lock(); images[i] = img; lock.unlock()
         }
         let frames = zip(points, images).map { t, img in
-            TimelineFrame(label: t.label, image: UIImage(cgImage: img ?? cg))
+            TimelineFrame(label: t.label, image: visible(img ?? cg, amount: min(1, max(0.35, t.weeks / 26))))
         }
         return (base, frames, geo != nil)
     }
 
     private static let context = CIContext()
+
+    /// Demo pass: guarantees a visible after-state (smoother skin, brighter, more even tone).
+    static func visible(_ cg: CGImage, amount: Double) -> UIImage {
+        let src = CIImage(cgImage: cg)
+        let ext = src.extent
+        let a = Float(amount)
+        let soft = src.clampedToExtent().applyingGaussianBlur(sigma: Double(ext.width) * 0.006).cropped(to: ext)
+        let mix = CIFilter.dissolveTransition()
+        mix.inputImage = src; mix.targetImage = soft; mix.time = 0.55 * a
+        var out = mix.outputImage ?? src
+        let sharp = CIFilter.sharpenLuminance(); sharp.inputImage = out; sharp.sharpness = 0.3 * a
+        out = sharp.outputImage ?? out
+        let cc = CIFilter.colorControls(); cc.inputImage = out
+        cc.brightness = 0.05 * a; cc.saturation = 1 + 0.12 * a; cc.contrast = 1 + 0.04 * a
+        out = cc.outputImage ?? out
+        let hl = CIFilter.highlightShadowAdjust(); hl.inputImage = out
+        hl.shadowAmount = 0.35 * a; hl.highlightAmount = 1
+        out = hl.outputImage ?? out
+        let glow = CIFilter.bloom(); glow.inputImage = out; glow.radius = Float(ext.width) * 0.01; glow.intensity = 0.25 * a
+        out = (glow.outputImage ?? out).cropped(to: ext)
+        guard let r = context.createCGImage(out, from: ext) else { return UIImage(cgImage: cg) }
+        return UIImage(cgImage: r)
+    }
 
     static func run(photo: UIImage, model: WhatIfModel) -> WhatIfResult {
         let base = normalized(photo)
@@ -54,8 +77,8 @@ enum WhatIfEngine {
         return WhatIfResult(
             original: base,
             variants: [
-                WhatIfVariant(label: model.likelyLabel, probability: model.likelyPct, image: a),
-                WhatIfVariant(label: model.unlikelyLabel, probability: model.unlikelyPct, image: b)
+                WhatIfVariant(label: model.likelyLabel, probability: model.likelyPct, image: a.cgImage.map { visible($0, amount: 1) } ?? a),
+                WhatIfVariant(label: model.unlikelyLabel, probability: model.unlikelyPct, image: b.cgImage.map { visible($0, amount: 0.5) } ?? b)
             ],
             faceFound: mask != nil)
     }

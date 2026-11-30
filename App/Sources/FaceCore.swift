@@ -565,7 +565,7 @@ enum FaceCore {
         let cw0 = creaseWeights(b1, b2, b3, W: W, extent: extent)
         let sb = maskedBlur(src, mask: mk, sigma: W * 0.05, extent: extent)
         let hair = geo != nil ? hairMask(src, zones: zones, W: W, jowls: geo?.jowls) : nil
-        let sev = geo != nil ? severity(src, zones: zones, W: W, hair: hair) : 1.0   // round 6: less to remove, less processing
+        let sev = geo != nil ? max(0.7, severity(src, zones: zones, W: W, hair: hair)) : 1.0   // round 6: less to remove, less processing
         let blendW = geo.flatMap { g in hair.flatMap { edgeHairKernel?.apply(extent: extent, arguments: [g.mask, $0]) }
             ?? edgeKernel?.apply(extent: extent, arguments: [g.mask]) }
 

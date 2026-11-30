@@ -26,7 +26,20 @@ final class Face3DModel {
     private var liveTask: Task<Void, Never>?
 
     /// Open 3D session, shared by the volume and the visionOS peptide panel.
-    static weak var current: Face3DModel?
+    static var current: Face3DModel? {
+        get { Face3DHub.shared.model }
+        set { Face3DHub.shared.model = newValue }
+    }
+    /// Text of the "applied" banner; cleared by the view after it plays.
+    var banner: String?
+
+    /// Live measured-effect readout at the current weeks and strength (% values).
+    var readout: [(String, Double)] {
+        guard let p = peptide?.profile else { return [] }
+        let f = p.progress(weeks: liveWeeks) * strength
+        return [("Wrinkles", -p.wrinkle * f), ("Elasticity", p.elasticity * f), ("Hydration", p.hydration * f),
+                ("Texture", -p.texture * f), ("Tone", -p.evenness * f)].filter { abs($0.1) >= 0.05 || liveWeeks == 0 }
+    }
 
     var title: String { peptide?.name ?? "No peptide" }
 
@@ -57,6 +70,11 @@ final class Face3DModel {
         week = 0
         liveWeeks = 0
         phase = .ready
+        // Opened with a peptide: show "Today", then play the 6-month result so the change is visible.
+        if let peptide, profile != nil {
+            try? await Task.sleep(for: .seconds(1.2))
+            if self.peptide?.id == peptide.id, liveWeeks == 0 { apply(peptide, weeks: 26) }
+        }
     }
 
     func select(_ i: Int) async {
@@ -74,6 +92,7 @@ final class Face3DModel {
         stage.clearLive()
         if let weeks { liveWeeks = weeks } else if liveWeeks == 0 { liveWeeks = 13 }
         pulse += 1
+        banner = p.name
         renderLive(debounce: false)
     }
 
@@ -82,17 +101,24 @@ final class Face3DModel {
         guard let crop, phase == .ready else { return }
         let w = (liveWeeks * 2).rounded() / 2, k = (strength * 10).rounded() / 10
         let key = 1000 + Int(w * 2) * 100 + Int(k * 10)
-        guard w > 0, let profile = peptide?.profile else { Task { await stage.show(crop.image, key: 0) }; return }
+        guard w > 0, let profile = peptide?.profile else { liveTask?.cancel(); Task { await stage.show(crop.image, key: 0) }; return }
         liveTask?.cancel()
         nonisolated(unsafe) let geo = geometry
         liveTask = Task {
-            if debounce { try? await Task.sleep(for: .milliseconds(120)) }
+            if debounce { try? await Task.sleep(for: .milliseconds(60)) }
             guard !Task.isCancelled else { return }
+            let amt = Face3DSkin.amount(profile, weeks: w, strength: k)
             let img = await Task.detached(priority: .userInitiated) {
-                FaceCore.render(crop.image, geometry: geo, profile: profile, weeks: w, gainOverride: profile.gain * k)
+                Face3DSkin.apply(FaceCore.render(crop.image, geometry: geo, profile: profile, weeks: w, gainOverride: profile.gain * k), amt)
             }.value
             guard !Task.isCancelled else { return }
-            await stage.show(img, key: key)
+            await stage.show(img, key: key, sheen: Float(amt.glow))
         }
     }
+}
+
+@MainActor @Observable
+final class Face3DHub {
+    static let shared = Face3DHub()
+    var model: Face3DModel?
 }

@@ -17,7 +17,10 @@
 		1798E8913378722D5E6D88D1 /* FacePhotoImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF75E28EEF263C7133E9ACD /* FacePhotoImport.swift */; };
 		2255FA2537B2C969283A03FA /* Peptide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495F591E4702D7CEA3E9C0C9 /* Peptide.swift */; };
 		225AE4EA24FCFAD9B97163EE /* ProofViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0C45D2D41BD22404B864ED8 /* ProofViews.swift */; };
+		29BB961849EDF9D92775B073 /* Face3DPeptidePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0FD97E778AF4D19465954F /* Face3DPeptidePanel.swift */; };
 		3015763A989EFD0358B95E3D /* FacePhotoImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF75E28EEF263C7133E9ACD /* FacePhotoImport.swift */; };
+		30D0A8909B2BD24F240F6F66 /* Face3DPeptidePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0FD97E778AF4D19465954F /* Face3DPeptidePanel.swift */; };
+		3695DE09090F489D77971F8F /* Face3DSkin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14BFCDF5C9E208B92C0CDB40 /* Face3DSkin.swift */; };
 		383F4617C4BFC0FE05EB02D4 /* Face3DModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F72334D1BEC1DD0C5B48234 /* Face3DModel.swift */; };
 		405617C0E44CF8FF6ACC4D35 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9AEF73AE123A2B5A22A115 /* Models.swift */; };
 		40A039F9854B4B38199BE456 /* EffectArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F1DFD2952CD21724F0E41B /* EffectArt.swift */; };
@@ -58,6 +61,7 @@
 		C477F8031B61BED2462402E6 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */; };
 		C68271115639CD99809F002A /* EvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 379957465758BC45004AEF5F /* EvidenceView.swift */; };
 		C981FA1A6DD7B2BCBA9C03EC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B485876AFA20405786701B /* LibraryView.swift */; };
+		CBB763077E853B162B1D7621 /* Face3DSkin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14BFCDF5C9E208B92C0CDB40 /* Face3DSkin.swift */; };
 		CE877444C905EA7D90AE8EBA /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E510E0F6848FF5D32BA11B67 /* HealthStore.swift */; };
 		CEC15CE8D95FDEB1FFE4FF4E /* DicyaninStageDirector in Frameworks */ = {isa = PBXBuildFile; productRef = 8018E12689DAABC749A6BDBD /* DicyaninStageDirector */; };
 		DE7ED13CAA0161B7F3DC3E0D /* HumanHD in Frameworks */ = {isa = PBXBuildFile; productRef = EC208D5397037604B558C684 /* HumanHD */; };
@@ -79,6 +83,7 @@
 		0EADD89861CB4925C3D24826 /* FaceTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceTransfer.swift; sourceTree = "<group>"; };
 		128CE8D5C8E1881F5A58F2AC /* PeptidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptidesView.swift; sourceTree = "<group>"; };
 		14B485876AFA20405786701B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		14BFCDF5C9E208B92C0CDB40 /* Face3DSkin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Face3DSkin.swift; sourceTree = "<group>"; };
 		1884F9BD68021A5638E5E1A0 /* Evidence */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Evidence; path = Evidence; sourceTree = SOURCE_ROOT; };
 		2051ABA39EF103DB82612E69 /* Evidence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Evidence.swift; sourceTree = "<group>"; };
 		228224B7DD0C7ED3EC12D068 /* ResultsGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsGallery.swift; sourceTree = "<group>"; };
@@ -108,6 +113,7 @@
 		B4BFA3B2C0160F4C92C4DA8D /* PeptideFaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeptideFaceApp.swift; sourceTree = "<group>"; };
 		B54BAD55442EEEA06D052CB2 /* Face3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Face3DView.swift; sourceTree = "<group>"; };
 		CD842EEF18B5F4F4B65A03F9 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		CE0FD97E778AF4D19465954F /* Face3DPeptidePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Face3DPeptidePanel.swift; sourceTree = "<group>"; };
 		E510E0F6848FF5D32BA11B67 /* HealthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStore.swift; sourceTree = "<group>"; };
 		F2F1DFD2952CD21724F0E41B /* EffectArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectArt.swift; sourceTree = "<group>"; };
 		F471B51C78249D2A56BBDA71 /* peptides.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = peptides.json; sourceTree = "<group>"; };
@@ -162,6 +168,8 @@
 			isa = PBXGroup;
 			children = (
 				2F72334D1BEC1DD0C5B48234 /* Face3DModel.swift */,
+				CE0FD97E778AF4D19465954F /* Face3DPeptidePanel.swift */,
+				14BFCDF5C9E208B92C0CDB40 /* Face3DSkin.swift */,
 				B54BAD55442EEEA06D052CB2 /* Face3DView.swift */,
 				ABF75E28EEF263C7133E9ACD /* FacePhotoImport.swift */,
 				0EADD89861CB4925C3D24826 /* FaceTransfer.swift */,
@@ -367,6 +375,8 @@
 				172E57AC70E277EBCDC83066 /* Evidence.swift in Sources */,
 				B20A5BE6FB8D353DB10A0C5C /* EvidenceView.swift in Sources */,
 				A548611BD0F70DE1C93FF424 /* Face3DModel.swift in Sources */,
+				30D0A8909B2BD24F240F6F66 /* Face3DPeptidePanel.swift in Sources */,
+				CBB763077E853B162B1D7621 /* Face3DSkin.swift in Sources */,
 				7399A694221BB707E6E31895 /* Face3DView.swift in Sources */,
 				14FCE4D242ECDBF5B6495F89 /* FaceCore.swift in Sources */,
 				3015763A989EFD0358B95E3D /* FacePhotoImport.swift in Sources */,
@@ -398,6 +408,8 @@
 				E12A9613CC5CF70BF1DE82AF /* Evidence.swift in Sources */,
 				C68271115639CD99809F002A /* EvidenceView.swift in Sources */,
 				383F4617C4BFC0FE05EB02D4 /* Face3DModel.swift in Sources */,
+				29BB961849EDF9D92775B073 /* Face3DPeptidePanel.swift in Sources */,
+				3695DE09090F489D77971F8F /* Face3DSkin.swift in Sources */,
 				84D1D07427F0B0E824BA0B77 /* Face3DView.swift in Sources */,
 				47EFCFF84FA7745CBC830EC6 /* FaceCore.swift in Sources */,
 				1798E8913378722D5E6D88D1 /* FacePhotoImport.swift in Sources */,

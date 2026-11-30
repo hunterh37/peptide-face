@@ -68,8 +68,8 @@ final class HumanFaceStage {
     }
 
     /// Swaps the shell texture to `image` (a week frame). `key` caches the texture.
-    func show(_ image: CGImage, key: Int) async {
-        guard let e = shellEntity, let m = try? await material(image, key: key) else { return }
+    func show(_ image: CGImage, key: Int, sheen: Float = 0) async {
+        guard let e = shellEntity, let m = try? await material(image, key: key, sheen: sheen) else { return }
         e.model?.materials = [m]
     }
 
@@ -82,7 +82,7 @@ final class HumanFaceStage {
         return (a.eyeL + a.eyeR) * 0.5 + SIMD3(0, -0.03, -0.02)
     }
 
-    private func material(_ image: CGImage, key: Int) async throws -> any RealityKit.Material {
+    private func material(_ image: CGImage, key: Int, sheen: Float = 0) async throws -> any RealityKit.Material {
         let tex: TextureResource
         if let t = cache[key] { tex = t } else {
             tex = try await TextureResource(image: image, options: .init(semantic: .color))
@@ -95,8 +95,9 @@ final class HumanFaceStage {
         m.baseColor = .init(tint: .init(white: CGFloat(1 - baked), alpha: 1), texture: .init(tex))
         m.emissiveColor = .init(texture: .init(tex))
         m.emissiveIntensity = baked * Self.emissiveScale
-        m.roughness = 0.55
-        m.specular = 0.35
+        // Hydration reads as a dewy sheen: smoother, more specular skin.
+        m.roughness = .init(floatLiteral: 0.55 - 0.25 * min(sheen, 1.2))
+        m.specular = .init(floatLiteral: 0.35 + 0.3 * min(sheen, 1.2))
         if let matte { m.blending = .transparent(opacity: .init(scale: 1, texture: .init(matte))) }
         m.faceCulling = .back
         return m

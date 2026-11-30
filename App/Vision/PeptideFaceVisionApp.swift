@@ -24,5 +24,14 @@ struct PeptideFaceVisionApp: App {
         }
         .windowStyle(.volumetric)
         .defaultSize(width: 0.6, height: 0.6, depth: 0.6, in: .meters)
+
+        WindowGroup(id: "face3d-panel", for: Int.self) { _ in
+            Face3DPeptidePanel()
+        }
+        .defaultSize(width: 460, height: 900)
+        .defaultWindowPlacement { _, context in
+            if let w = context.windows.first(where: { $0.id == "face3d" }) { return WindowPlacement(.trailing(w)) }
+            return WindowPlacement()
+        }
     }
 }

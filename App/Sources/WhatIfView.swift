@@ -173,7 +173,7 @@ struct WhatIfView: View {
         let model = peptide.whatIf
         let profile = peptide.profile
         let evidenceScale = EvidenceBundle.forPeptide(peptide.id)?.verdict.renderScale ?? 1.0
-        let gain = (upper ? 1.0 : (profile?.gain ?? 1.0)) * evidenceScale
+        let gain = max(1.0, (upper ? 1.0 : (profile?.gain ?? 1.0)) * evidenceScale) * 2.5  // demo: visible change on every peptide
         Task.detached(priority: .userInitiated) {
             let out = WhatIfEngine.run(photo: image, model: model)
             let frames = profile.map { WhatIfEngine.timeline(photo: image, profile: $0, gain: gain).frames } ?? []

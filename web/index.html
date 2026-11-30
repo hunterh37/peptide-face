@@ -131,8 +131,8 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:0 20px 24px}
 <footer>Simulation, not a prediction or medical advice. Effect sizes come from published trial ranges; renders capped to those ranges.</footer>
 <script src="peptides.js"></script>
 <script>
-const P=window.PEPTIDES, SUBJ=['venezuelan','man','oldman'];
-let subj='venezuelan', pep=P[1], slide=0, timer=null;
+const P=window.PEPTIDES, SUBJ=['mid','man','oldman','venezuelan'];
+let subj='mid', pep=P[1], slide=0, timer=null;
 const $=id=>document.getElementById(id);
 const frames=[0,4,13,26];
 function img(w){return w===0?`img/${subj}_before.jpg`:`img/${subj}_${pep.id}_w${w}.jpg`}
@@ -167,6 +167,8 @@ const S=[
  {v:'sim',tab:2,nav:'Simulate',step:'Step 3 · What if',h:'Drag through time on your own face.',p:'Slide the week to watch the change build; drag the divider to compare. The size of the change is capped to the trial range for that peptide, so a weak claim looks weak.',demo:true},
  {v:'ev',tab:1,nav:'Evidence',step:'Step 4 · Evidence',h:'The studies behind the render.',p:'Grade, dose, time to assess and the caveats, including small and industry-funded trials. Links go to the PubMed source.'},
  {v:'track',tab:3,nav:'Track',step:'Step 5 · Check in',h:'Then measure what happened.',p:'Weekly check-ins line up week 0 against now, next to the simulation, so results are judged on real photos.'}
+,
+ {v:'track',tab:3,nav:'Banner',step:'PeptideFace',h:'See it before you buy it.',p:'',finale:true}
 ];
 function go(i){
   slide=(i+S.length)%S.length; const s=S[slide];
@@ -177,6 +179,7 @@ function go(i){
   $('dots').innerHTML=S.map((_,k)=>`<i class="${k===slide?'on':''}"></i>`).join('');
   $('nav').innerHTML=S.map((x,k)=>`<button class="${k===slide?'on':''}" onclick="go(${k})">${x.nav}</button>`).join('');
   if(s.demo) sweepWeeks();
+  document.body.classList.toggle('fin',!!s.finale);
 }
 let sweepId;
 function sweepWeeks(){clearInterval(sweepId);let t=0;$('wk').value=0;setWeek(0);sweepId=setInterval(()=>{t+=1;$('wk').value=t;setWeek(t);if(t>=26)clearInterval(sweepId)},120)}
@@ -191,7 +194,9 @@ $('wk').oninput=e=>{clearInterval(sweepId);setWeek(+e.target.value)};
 $('next').onclick=()=>go(slide+1);$('prev').onclick=()=>go(slide-1);
 $('auto').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('auto').textContent='Autoplay'}else{timer=setInterval(()=>go(slide+1),6500);$('auto').textContent='Stop'}};
 onkeydown=e=>{if(e.key==='ArrowRight'||e.key===' ')go(slide+1);if(e.key==='ArrowLeft')go(slide-1)};
-render();go(0);
+render();go(+(location.hash.slice(1)||0));
 </script>
+<div id="fin" onclick="go(0)"><img src="img/banner.png" alt="PeptideFace"></div>
+<style>#fin{position:fixed;inset:0;background:#fcfbf8;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .8s;z-index:99}#fin img{max-width:100%;max-height:100%}body.fin #fin{opacity:1;pointer-events:auto}</style>
 </body>
 </html>
